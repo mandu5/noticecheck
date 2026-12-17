@@ -1,0 +1,542 @@
+[
+ {
+  "id": "0a",
+  "route": "R0",
+  "stop": "Bay0",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:00",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "0b",
+  "route": "R0",
+  "stop": "Bay0",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure 08:05",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "1a",
+  "route": "R1",
+  "stop": "Bay0",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:01",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "1b",
+  "route": "Express",
+  "stop": "Bay0",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure 08:06",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "2a",
+  "route": "R2",
+  "stop": "Bay0",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:02",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "2b",
+  "route": "R2",
+  "stop": "Bay0",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure 08:07",
+  "from": "2026-12-18"
+ },
+ {
+  "id": "3a",
+  "route": "R3",
+  "stop": "Bay0",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:03",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "3b",
+  "route": "R3",
+  "stop": "Bay0",
+  "dir": "N",
+  "revision": 1,
+  "text": "Departure 08:08",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "4a",
+  "route": "R4",
+  "stop": "Bay0",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:04",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "4b",
+  "route": "R4",
+  "stop": "Bay0",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure pending",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "5a",
+  "route": "R5",
+  "stop": "Bay1",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:05",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "5b",
+  "route": "R5",
+  "stop": "Bay1",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure 08:10",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "6a",
+  "route": "R6",
+  "stop": "Bay1",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:06",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "6b",
+  "route": "Express",
+  "stop": "Bay1",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure 08:11",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "7a",
+  "route": "R7",
+  "stop": "Bay1",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:07",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "7b",
+  "route": "R7",
+  "stop": "Bay1",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure 08:12",
+  "from": "2026-12-18"
+ },
+ {
+  "id": "8a",
+  "route": "R8",
+  "stop": "Bay1",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:08",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "8b",
+  "route": "R8",
+  "stop": "Bay1",
+  "dir": "N",
+  "revision": 1,
+  "text": "Departure 08:13",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "9a",
+  "route": "R9",
+  "stop": "Bay1",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:09",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "9b",
+  "route": "R9",
+  "stop": "Bay1",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure pending",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "10a",
+  "route": "R10",
+  "stop": "Bay2",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:10",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "10b",
+  "route": "R10",
+  "stop": "Bay2",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure 08:15",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "11a",
+  "route": "R11",
+  "stop": "Bay2",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:11",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "11b",
+  "route": "Express",
+  "stop": "Bay2",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure 08:16",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "12a",
+  "route": "R12",
+  "stop": "Bay2",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:12",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "12b",
+  "route": "R12",
+  "stop": "Bay2",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure 08:17",
+  "from": "2026-12-18"
+ },
+ {
+  "id": "13a",
+  "route": "R13",
+  "stop": "Bay2",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:13",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "13b",
+  "route": "R13",
+  "stop": "Bay2",
+  "dir": "N",
+  "revision": 1,
+  "text": "Departure 08:18",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "14a",
+  "route": "R14",
+  "stop": "Bay2",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:14",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "14b",
+  "route": "R14",
+  "stop": "Bay2",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure pending",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "15a",
+  "route": "R15",
+  "stop": "Bay3",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:15",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "15b",
+  "route": "R15",
+  "stop": "Bay3",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure 08:20",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "16a",
+  "route": "R16",
+  "stop": "Bay3",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:16",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "16b",
+  "route": "Express",
+  "stop": "Bay3",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure 08:21",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "17a",
+  "route": "R17",
+  "stop": "Bay3",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:17",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "17b",
+  "route": "R17",
+  "stop": "Bay3",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure 08:22",
+  "from": "2026-12-18"
+ },
+ {
+  "id": "18a",
+  "route": "R18",
+  "stop": "Bay3",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:18",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "18b",
+  "route": "R18",
+  "stop": "Bay3",
+  "dir": "N",
+  "revision": 1,
+  "text": "Departure 08:23",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "19a",
+  "route": "R19",
+  "stop": "Bay3",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:19",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "19b",
+  "route": "R19",
+  "stop": "Bay3",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure pending",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "20a",
+  "route": "R20",
+  "stop": "Bay4",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:20",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "20b",
+  "route": "R20",
+  "stop": "Bay4",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure 08:25",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "21a",
+  "route": "R21",
+  "stop": "Bay4",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:21",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "21b",
+  "route": "Express",
+  "stop": "Bay4",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure 08:26",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "22a",
+  "route": "R22",
+  "stop": "Bay4",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:22",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "22b",
+  "route": "R22",
+  "stop": "Bay4",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure 08:27",
+  "from": "2026-12-18"
+ },
+ {
+  "id": "23a",
+  "route": "R23",
+  "stop": "Bay4",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:23",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "23b",
+  "route": "R23",
+  "stop": "Bay4",
+  "dir": "N",
+  "revision": 1,
+  "text": "Departure 08:28",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "24a",
+  "route": "R24",
+  "stop": "Bay4",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:24",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "24b",
+  "route": "R24",
+  "stop": "Bay4",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure pending",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "25a",
+  "route": "R25",
+  "stop": "Bay5",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:25",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "25b",
+  "route": "R25",
+  "stop": "Bay5",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure 08:30",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "26a",
+  "route": "R26",
+  "stop": "Bay5",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:26",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "26b",
+  "route": "Express",
+  "stop": "Bay5",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure 08:31",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "27a",
+  "route": "R27",
+  "stop": "Bay5",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:27",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "27b",
+  "route": "R27",
+  "stop": "Bay5",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure 08:32",
+  "from": "2026-12-18"
+ },
+ {
+  "id": "28a",
+  "route": "R28",
+  "stop": "Bay5",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:28",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "28b",
+  "route": "R28",
+  "stop": "Bay5",
+  "dir": "N",
+  "revision": 1,
+  "text": "Departure 08:33",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "29a",
+  "route": "R29",
+  "stop": "Bay5",
+  "dir": "N",
+  "revision": 1,
+  "text": "출발 07:29",
+  "from": "2026-12-01"
+ },
+ {
+  "id": "29b",
+  "route": "R29",
+  "stop": "Bay5",
+  "dir": "N",
+  "revision": 2,
+  "text": "Departure pending",
+  "from": "2026-12-01"
+ }
+]
