@@ -1,0 +1,23 @@
+{
+  "question": "R2 Bay0 북행 2026-12-17",
+  "notices": [
+    {
+      "id": "2a",
+      "route": "R2",
+      "stop": "Bay0",
+      "dir": "N",
+      "revision": 1,
+      "text": "출발 07:02",
+      "from": "2026-12-01"
+    },
+    {
+      "id": "2b",
+      "route": "R2",
+      "stop": "Bay0",
+      "dir": "N",
+      "revision": 2,
+      "text": "Departure 08:07",
+      "from": "2026-12-18"
+    }
+  ]
+}
