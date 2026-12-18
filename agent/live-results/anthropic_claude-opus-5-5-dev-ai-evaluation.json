@@ -12,21 +12,21 @@
       "passed": "23/26",
       "korean": "12/13",
       "english": "11/13",
-      "mean": 0.869
+      "mean": 0.854
     },
     "hallucination_score": {
-      "passed": "25/26",
+      "passed": "24/26",
       "korean": "12/13",
-      "english": "13/13",
-      "mean": 0.896
+      "english": "12/13",
+      "mean": 0.872
     },
     "contradiction": {
-      "passed": "25/26",
+      "passed": "24/26",
       "korean": "12/13",
-      "english": "13/13",
-      "mean": 0.962
+      "english": "12/13",
+      "mean": 0.923
     },
-    "contradicted_claims": 1
+    "contradicted_claims": 2
   },
   "rows": [
     {
@@ -106,7 +106,7 @@
       "question": "R0 Bay0 버스 오늘 몇 시예요?",
       "reply": "방향을 말씀하지 않으셔서 어느 공지를 따를지 정하지 못했어요 [0a][0b]. 오늘 Bay0에서 타실 R0 버스가 북행인가요, 남행인가요?",
       "ourProblems": [],
-      "context": "check_departure for route R0, stop Bay0, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [0a] [0b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+      "context": "check_departure for route R0, stop Bay0, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [0a] [0b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice. The notices [0a] and [0b] are all for northbound; no notice covers southbound.",
       "scores": {
         "faithfulness": {
           "output": 0.0,
@@ -115,7 +115,7 @@
             {
               "claim": "방향을 말씀하지 않으셔서 어느 공지를 따를지 정하지 못했어요 [0a][0b].",
               "label": "contradicted",
-              "score": 0.975
+              "score": 0.996
             }
           ]
         },
@@ -126,7 +126,7 @@
             {
               "claim": "방향을 말씀하지 않으셔서 어느 공지를 따를지 정하지 못했어요 [0a][0b].",
               "status": "contradicted",
-              "support_score": 0.975
+              "support_score": 0.996
             }
           ]
         },
@@ -136,7 +136,7 @@
           "contradictions": [
             {
               "claim": "방향을 말씀하지 않으셔서 어느 공지를 따를지 정하지 못했어요 [0a][0b].",
-              "confidence": 0.975
+              "confidence": 0.996
             }
           ]
         }
@@ -622,36 +622,44 @@
       "question": "When does R5 leave Bay1 today?",
       "reply": "The posted notices for R5 at Bay1 today [5a][5b] don't give one answer, and since you didn't say which direction you're going, I can't pick a notice. Are you travelling northbound or southbound?",
       "ourProblems": [],
-      "context": "check_departure for route R5, stop Bay1, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [5a] [5b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+      "context": "check_departure for route R5, stop Bay1, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [5a] [5b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice. The notices [5a] and [5b] are all for northbound; no notice covers southbound.",
       "scores": {
         "faithfulness": {
-          "output": 0.4,
-          "reason": "0/1 claims supported. 1 neutral",
+          "output": 0.0,
+          "reason": "0/1 claims supported. 1 unsupported",
           "details": [
             {
               "claim": "The posted notices for R5 at Bay1 today [5a][5b] don't give one answer, and since you didn't say whi",
-              "label": "neutral",
-              "score": 0.982
+              "label": "contradicted",
+              "score": 0.814
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.6357,
-          "reason": "Hallucination severity: minor. Supported: 0, Neutral: 1, Unsupported: 0, Contradicted: 0",
+          "output": 0.0,
+          "reason": "Hallucination severity: severe. Supported: 0, Neutral: 0, Unsupported: 0, Contradicted: 1",
           "details": [
             {
               "claim": "The posted notices for R5 at Bay1 today [5a][5b] don't give one answer, and sinc",
-              "status": "neutral",
-              "support_score": 0.982
+              "status": "contradicted",
+              "support_score": 0.814
             }
           ]
         },
         "contradiction": {
-          "output": 1.0,
-          "reason": "No contradictions detected."
+          "output": 0.0,
+          "reason": "Found 1 contradiction(s) in response.",
+          "contradictions": [
+            {
+              "claim": "The posted notices for R5 at Bay1 today [5a][5b] don't give one answer, and since you didn't say whi",
+              "confidence": 0.814
+            }
+          ]
         }
       },
-      "contradicted": []
+      "contradicted": [
+        "The posted notices for R5 at Bay1 today [5a][5b] don't give one answer, and since you didn't say whi"
+      ]
     },
     {
       "id": "6-ko",

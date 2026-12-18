@@ -5,6 +5,7 @@ A notice whose direction is "*" serves a stop that runs in one direction only, s
 Optional aliases map the Korean and English names a notice uses to one route or stop ID. A traveler often names the
 direction by its end station ("오이도 방면", "toward Oido"); aliases["toward"][route] maps those names to N or S, and the
 query's "toward" sets the direction only when the direction itself is "?". An end station with no alias leaves it "?".
+When it asks for the direction, it also returns by_direction: the decision each direction in the notices would get.
 """
 from datetime import date
 import re,json,sys
@@ -47,7 +48,13 @@ def resolve_query(query, notices, aliases=None):
         trace.append([r['id'],reason])
     def result(action,rows,t=None):
         return dict(action=action,time=t,sources=[r['id'] for r in rows],trace=trace)
-    if direction=='?' and any(r['dir']!='*' for r in candidates): return result('clarify direction',candidates)
+    if direction=='?' and any(r['dir']!='*' for r in candidates):
+        # What each direction would get, so the reason can say whether times differ by direction (without the times).
+        decision=result('clarify direction',candidates)
+        named={'N':'north','S':'south'}
+        decision['by_direction']={d:{k:v for k,v in resolve_query(dict(query,direction=named[d]),notices,aliases).items() if k!='trace'}
+                                  for d in sorted({r['dir'] for r in candidates if r['dir'] in named})}
+        return decision
     if not candidates: return result('no evidence',[])
     latest=max(r['revision'] for r in candidates)
     selected=[r for r in candidates if r['revision']==latest]

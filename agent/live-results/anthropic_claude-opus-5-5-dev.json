@@ -9,6 +9,7 @@
     "grounded": 26,
     "rightLanguage": 26,
     "cleanFormat": 26,
+    "noDirectionClaim": 26,
     "errors": 0,
     "byKind": {
       "today": "20/20",
@@ -64,7 +65,8 @@
       "usage": {
         "input": 2082,
         "output": 173
-      }
+      },
+      "direction": []
     },
     {
       "id": "0-en",
@@ -109,7 +111,8 @@
       "usage": {
         "input": 2053,
         "output": 178
-      }
+      },
+      "direction": []
     },
     {
       "id": "0-ko-no-direction",
@@ -156,7 +159,8 @@
       "usage": {
         "input": 2095,
         "output": 230
-      }
+      },
+      "direction": []
     },
     {
       "id": "1-ko",
@@ -201,7 +205,8 @@
       "usage": {
         "input": 2082,
         "output": 174
-      }
+      },
+      "direction": []
     },
     {
       "id": "1-en",
@@ -246,7 +251,8 @@
       "usage": {
         "input": 2053,
         "output": 185
-      }
+      },
+      "direction": []
     },
     {
       "id": "2-ko",
@@ -291,7 +297,8 @@
       "usage": {
         "input": 2082,
         "output": 173
-      }
+      },
+      "direction": []
     },
     {
       "id": "2-en",
@@ -336,7 +343,8 @@
       "usage": {
         "input": 2053,
         "output": 159
-      }
+      },
+      "direction": []
     },
     {
       "id": "2-ko-tomorrow",
@@ -381,7 +389,8 @@
       "usage": {
         "input": 2074,
         "output": 168
-      }
+      },
+      "direction": []
     },
     {
       "id": "2-en-tomorrow",
@@ -426,7 +435,8 @@
       "usage": {
         "input": 2059,
         "output": 163
-      }
+      },
+      "direction": []
     },
     {
       "id": "3-ko",
@@ -473,7 +483,8 @@
       "usage": {
         "input": 2128,
         "output": 269
-      }
+      },
+      "direction": []
     },
     {
       "id": "3-en",
@@ -520,7 +531,8 @@
       "usage": {
         "input": 2099,
         "output": 224
-      }
+      },
+      "direction": []
     },
     {
       "id": "4-ko",
@@ -565,7 +577,8 @@
       "usage": {
         "input": 2133,
         "output": 284
-      }
+      },
+      "direction": []
     },
     {
       "id": "4-en",
@@ -610,7 +623,8 @@
       "usage": {
         "input": 2104,
         "output": 303
-      }
+      },
+      "direction": []
     },
     {
       "id": "5-ko",
@@ -655,7 +669,8 @@
       "usage": {
         "input": 2082,
         "output": 174
-      }
+      },
+      "direction": []
     },
     {
       "id": "5-en",
@@ -700,7 +715,8 @@
       "usage": {
         "input": 2053,
         "output": 159
-      }
+      },
+      "direction": []
     },
     {
       "id": "5-en-no-direction",
@@ -747,7 +763,8 @@
       "usage": {
         "input": 2079,
         "output": 222
-      }
+      },
+      "direction": []
     },
     {
       "id": "6-ko",
@@ -792,7 +809,8 @@
       "usage": {
         "input": 2082,
         "output": 172
-      }
+      },
+      "direction": []
     },
     {
       "id": "6-en",
@@ -837,7 +855,8 @@
       "usage": {
         "input": 2053,
         "output": 171
-      }
+      },
+      "direction": []
     },
     {
       "id": "7-ko",
@@ -882,7 +901,8 @@
       "usage": {
         "input": 2082,
         "output": 174
-      }
+      },
+      "direction": []
     },
     {
       "id": "7-en",
@@ -927,7 +947,8 @@
       "usage": {
         "input": 2053,
         "output": 163
-      }
+      },
+      "direction": []
     },
     {
       "id": "7-ko-tomorrow",
@@ -972,7 +993,8 @@
       "usage": {
         "input": 2074,
         "output": 172
-      }
+      },
+      "direction": []
     },
     {
       "id": "7-en-tomorrow",
@@ -1017,7 +1039,8 @@
       "usage": {
         "input": 2059,
         "output": 163
-      }
+      },
+      "direction": []
     },
     {
       "id": "8-ko",
@@ -1064,7 +1087,8 @@
       "usage": {
         "input": 2128,
         "output": 275
-      }
+      },
+      "direction": []
     },
     {
       "id": "8-en",
@@ -1111,7 +1135,8 @@
       "usage": {
         "input": 2099,
         "output": 237
-      }
+      },
+      "direction": []
     },
     {
       "id": "9-ko",
@@ -1156,7 +1181,8 @@
       "usage": {
         "input": 2133,
         "output": 356
-      }
+      },
+      "direction": []
     },
     {
       "id": "9-en",
@@ -1201,7 +1227,8 @@
       "usage": {
         "input": 2104,
         "output": 273
-      }
+      },
+      "direction": []
     }
   ]
 }

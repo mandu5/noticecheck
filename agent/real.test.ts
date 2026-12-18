@@ -95,3 +95,13 @@ test("real board: the tool says where the train ends when the timetable does", a
   const limousine = await run({ route: "6703", stop: "삼성역", direction: "?", date: REAL_TODAY, trip: "first" });
   assert.deepEqual(limousine, { action: "answer", time: "04:17", sources: ["K6524-2"] });
 });
+
+test("real board: asked without a direction, the reason says whether the two directions differ", () => {
+  const ask = "The traveler did not say northbound or southbound, so the checker did not choose a notice.";
+  const last = checkDeparture("4호선", "불암산역", "?", REAL_TODAY, "last", REAL);
+  assert.equal(reasonFor(last, REAL_TODAY, REAL), `${ask} Northbound uses [SM2222082-1] and southbound uses [SM2222082-2], and they give different times.`);
+  const first = checkDeparture("4호선", "불암산역", "?", REAL_TODAY, "first", REAL);
+  assert.equal(reasonFor(first, REAL_TODAY, REAL), `${ask} Northbound uses [SM2222082-3] and southbound uses [SM2222082-4], and they give the same time.`);
+  // The reason never carries a time, so the reply cannot pick one up from it.
+  assert.doesNotMatch(reasonFor(last, REAL_TODAY, REAL)! + reasonFor(first, REAL_TODAY, REAL)!, /\d:\d/);
+});

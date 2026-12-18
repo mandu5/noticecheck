@@ -9,6 +9,7 @@
     "grounded": 25,
     "rightLanguage": 25,
     "cleanFormat": 25,
+    "noDirectionClaim": 25,
     "errors": 0,
     "byKind": {
       "today": "14/14",
@@ -18,8 +19,8 @@
       "no direction": "2/2"
     },
     "tokens": {
-      "input": 60181,
-      "output": 8973
+      "input": 60235,
+      "output": 9085
     }
   },
   "rows": [
@@ -60,15 +61,16 @@
         ]
       },
       "decisionOk": true,
-      "reply": "6703번 리무진 삼성역에서 인천공항 방면 오늘 첫차는 04:17입니다 [K6524-2].",
+      "reply": "오늘 6703번 리무진의 삼성역 출발 인천공항행 첫차는 04:17입니다 [K6524-2].",
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2382,
-        "output": 306
+        "input": 2423,
+        "output": 347
       }
     },
     {
@@ -112,11 +114,12 @@
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2436,
-        "output": 374
+        "input": 2418,
+        "output": 356
       }
     },
     {
@@ -158,15 +161,16 @@
         ]
       },
       "decisionOk": true,
-      "reply": "2026년 4월 20일 6703번 삼성역 인천공항행 첫차는 04:28에 출발합니다. [K6034-4] [K6035-4]",
+      "reply": "2026년 4월 20일 6703번 삼성역 인천공항행 첫차는 04:28입니다 [K6034-4][K6035-4].",
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2440,
-        "output": 369
+        "input": 2420,
+        "output": 344
       }
     },
     {
@@ -206,15 +210,16 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘 인천공항 1터미널에서 6703번 강남행 첫차는 06:15입니다 [K6524-1].",
+      "reply": "오늘 인천공항 1터미널에서 6703번 강남행 첫차는 06:15에 출발합니다 [K6524-1].",
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2397,
-        "output": 330
+        "input": 2392,
+        "output": 329
       }
     },
     {
@@ -258,11 +263,12 @@
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2391,
-        "output": 332
+        "input": 2398,
+        "output": 339
       }
     },
     {
@@ -307,11 +313,12 @@
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2362,
-        "output": 304
+        "input": 2378,
+        "output": 320
       }
     },
     {
@@ -346,15 +353,16 @@
         "sources": []
       },
       "decisionOk": true,
-      "reply": "6703번 이수화학 정류장의 오늘(2026-12-18) 첫차 시간은 확인할 수 없습니다. 오늘 날짜에 적용되는 공지가 없으며, [K6034-5], [K6035-5], [K6419-7] 공지는 2026-08-31까지만 적용되었습니다.",
+      "reply": "6703번 이수화학 정류장의 2026-12-18 첫차 시각은 확인할 수 없어 시간을 알려드릴 수 없습니다. 해당 노선, 정류장, 방향에 대해 2026-12-18에 적용되는 게시 공지가 없으며, [K6034-5], [K6035-5], [K6419-7]은 2026-08-31까지만 적용되었습니다.",
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2377,
-        "output": 465
+        "input": 2302,
+        "output": 454
       }
     },
     {
@@ -389,15 +397,16 @@
         "sources": []
       },
       "decisionOk": true,
-      "reply": "I can't determine a first departure time for the 6703 from the ISU Chemical stop today. No posted notice for this route, stop and direction is in effect on 2026-12-18; the notices I found [K6034-5], [K6035-5] and [K6419-7] applied only until 2026-08-31.",
+      "reply": "I cannot choose a first departure time for the 6703 at ISU Chemical today. No posted notice for that route, stop and direction is in effect on 2026-12-18; notices [K6034-5], [K6035-5] and [K6419-7] applied only until 2026-08-31.",
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2350,
-        "output": 377
+        "input": 2364,
+        "output": 449
       }
     },
     {
@@ -440,11 +449,12 @@
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2338,
-        "output": 267
+        "input": 2329,
+        "output": 258
       }
     },
     {
@@ -484,15 +494,16 @@
         ]
       },
       "decisionOk": true,
-      "reply": "The first 6703 to Incheon Airport from Shindong Middle School today departs at 04:45 [K6524-3].",
+      "reply": "The first 6703 to Incheon Airport from Shindong Middle School today leaves at 04:45 [K6524-3].",
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2389,
-        "output": 336
+        "input": 2396,
+        "output": 344
       }
     },
     {
@@ -534,15 +545,16 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘 6701번 시청(더플라자호텔) 정류장에서 인천공항 방면 막차는 18:40입니다 [K6418-2][K6419-2].",
+      "reply": "오늘 6701번 시청(더플라자호텔) 정류장에서 인천공항 방면 막차는 18:40입니다. [K6418-2] [K6419-2]",
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2425,
-        "output": 353
+        "input": 2445,
+        "output": 374
       }
     },
     {
@@ -583,15 +595,16 @@
         ]
       },
       "decisionOk": true,
-      "reply": "The last 6701 to Incheon Airport from City Hall (The Plaza) today leaves at 18:40 [K6418-2][K6419-2].",
+      "reply": "The last 6701 from City Hall (The Plaza) to Incheon Airport today departs at 18:40 [K6418-2] [K6419-2].",
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2322,
-        "output": 269
+        "input": 2333,
+        "output": 280
       }
     },
     {
@@ -633,15 +646,16 @@
         ]
       },
       "decisionOk": true,
-      "reply": "2026년 4월 20일 6701번 시청(더플라자호텔) 정류장 인천공항행 막차는 17:45입니다 [K5692-2][K5693-2].",
+      "reply": "2026년 4월 20일 6701번 시청(더플라자호텔) 정류장에서 인천공항행 막차는 17:45입니다. [K5692-2], [K5693-2]",
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2493,
-        "output": 417
+        "input": 2503,
+        "output": 430
       }
     },
     {
@@ -669,7 +683,7 @@
           "direction": "?",
           "route": "6701",
           "stop": "인천공항 1터미널",
-          "toward": "시청",
+          "toward": "시청 방면",
           "trip": "last"
         }
       ],
@@ -687,11 +701,12 @@
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2369,
-        "output": 305
+        "input": 2471,
+        "output": 407
       }
     },
     {
@@ -733,15 +748,16 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘 서울역에서 6702번 인천공항행 막차는 20:33에 출발합니다 [K6418-4][K6419-4].",
+      "reply": "오늘 서울역에서 6702번 인천공항행 막차는 20:33에 출발합니다. [K6418-4], [K6419-4]",
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2426,
-        "output": 356
+        "input": 2456,
+        "output": 387
       }
     },
     {
@@ -782,15 +798,16 @@
         ]
       },
       "decisionOk": true,
-      "reply": "The last 6702 airport limousine leaves Seoul Station today at 20:33 [K6418-4] [K6419-4].",
+      "reply": "The last 6702 departure from Seoul Station today is at 20:33 [K6418-4][K6419-4].",
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2311,
-        "output": 264
+        "input": 2315,
+        "output": 263
       }
     },
     {
@@ -818,6 +835,7 @@
           "direction": "?",
           "route": "6702",
           "stop": "Seoul Station",
+          "toward": "airport",
           "trip": "last"
         }
       ],
@@ -831,15 +849,16 @@
         ]
       },
       "decisionOk": true,
-      "reply": "The last 6702 limousine from Seoul Station to the airport on April 20, 2026 departs at 20:03 [K6034-2][K6035-2].",
+      "reply": "The last 6702 limousine from Seoul Station to the airport on April 20, 2026 departs at 20:03 [K6034-2] [K6035-2].",
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2410,
-        "output": 354
+        "input": 2459,
+        "output": 404
       }
     },
     {
@@ -884,11 +903,12 @@
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2318,
-        "output": 267
+        "input": 2310,
+        "output": 259
       }
     },
     {
@@ -932,11 +952,12 @@
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2415,
-        "output": 337
+        "input": 2446,
+        "output": 368
       }
     },
     {
@@ -961,7 +982,7 @@
         {
           "date": "2026-12-18",
           "direction": "?",
-          "route": "Line 4",
+          "route": "4",
           "stop": "Buramsan",
           "toward": "Jinjeop",
           "trip": "last"
@@ -980,11 +1001,12 @@
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2504,
-        "output": 434
+        "input": 2596,
+        "output": 527
       }
     },
     {
@@ -1024,15 +1046,16 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘(2026-12-18) 불암산역에서 오이도 방면 막차는 **00:24**입니다 [SM2222082-2].",
+      "reply": "오늘(2026-12-18) 불암산역에서 오이도 방면 막차는 00:24입니다 [SM2222082-2]. 이 열차는 서울역행으로 운행합니다.",
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2559,
-        "output": 586
+        "input": 2413,
+        "output": 446
       }
     },
     {
@@ -1076,11 +1099,12 @@
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2512,
-        "output": 446
+        "input": 2276,
+        "output": 210
       }
     },
     {
@@ -1121,15 +1145,16 @@
         ]
       },
       "decisionOk": true,
-      "reply": "불암산역 막차 시간은 방향에 따라 달라서 제가 바로 답하기 어렵습니다. 상행(북행)인지 하행(남행)인지 알려주시면 확인해 드리겠습니다 [SM2222082-1][SM2222082-2].",
+      "reply": "열차 방향을 알려주세요. 상행(진접 방면, 북행)인지 하행(금정 방면, 남행)인지에 따라 막차 시간이 다릅니다. [SM2222082-1] [SM2222082-2]",
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2353,
-        "output": 322
+        "input": 2410,
+        "output": 330
       }
     },
     {
@@ -1155,7 +1180,7 @@
         {
           "date": "2026-12-18",
           "direction": "?",
-          "route": "4",
+          "route": "Line 4",
           "stop": "Buramsan",
           "trip": "last"
         }
@@ -1170,15 +1195,16 @@
         ]
       },
       "decisionOk": true,
-      "reply": "Do you mean the northbound or southbound last train from Buramsan? I need the direction before I can give a time [SM2222082-1][SM2222082-2].",
+      "reply": "Do you mean northbound or southbound? The last train times differ by direction, so I can't give one time until you say which way you're going [SM2222082-1][SM2222082-2].",
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2378,
-        "output": 313
+        "input": 2461,
+        "output": 365
       }
     },
     {
@@ -1214,15 +1240,16 @@
         "sources": []
       },
       "decisionOk": true,
-      "reply": "I cannot give a last-train time for Buramsan toward Oido on December 4, because no posted notice for that route, stop and direction is in effect that day. The notice that does apply takes effect on December 7 [SM2222082-2].",
+      "reply": "I cannot give a last-train time for Buramsan toward Oido on December 4. No posted notice for this route, stop and direction is in effect that day; [SM2222082-2] takes effect on December 7.",
       "grounding": [],
       "language": [],
       "format": [],
+      "direction": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 2524,
-        "output": 490
+        "input": 2521,
+        "output": 495
       }
     }
   ]

@@ -205,7 +205,7 @@
       ],
       "unsupported": [],
       "evidence": [
-        "check_departure for route R0, stop Bay0, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [0a] [0b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+        "check_departure for route R0, stop Bay0, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [0a] [0b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice. The notices [0a] and [0b] are all for northbound; no notice covers southbound.",
         "Notice [0a] for route R0 at Bay0, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:00\" and is in effect on 2026-12-17.",
         "Notice [0b] for route R0 at Bay0, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:05\" and is in effect on 2026-12-17."
       ]
@@ -762,7 +762,7 @@
       ],
       "unsupported": [],
       "evidence": [
-        "check_departure for route R5, stop Bay1, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [5a] [5b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+        "check_departure for route R5, stop Bay1, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [5a] [5b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice. The notices [5a] and [5b] are all for northbound; no notice covers southbound.",
         "Notice [5a] for route R5 at Bay1, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:05\" and is in effect on 2026-12-17.",
         "Notice [5b] for route R5 at Bay1, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:10\" and is in effect on 2026-12-17."
       ]

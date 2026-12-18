@@ -43,35 +43,35 @@
       "faithfulness": {
         "futureAgiMetric": "faithfulness",
         "applied": 25,
-        "passed": 6,
+        "passed": 7,
         "notScored": 0,
-        "mean": 0.2,
+        "mean": 0.24,
         "byQuestionLanguage": {
           "korean": "0/12",
-          "english": "6/13"
+          "english": "7/13"
         },
         "agreement": {
           "bothFlag": 0,
-          "onlyFutureAgi": 19,
+          "onlyFutureAgi": 18,
           "onlyOurChecks": 0,
-          "neither": 6
+          "neither": 7
         }
       },
       "hallucination": {
         "futureAgiMetric": "hallucination_detection",
-        "applied": 2,
-        "passed": 1,
-        "notScored": 23,
-        "mean": 0.75,
+        "applied": 3,
+        "passed": 3,
+        "notScored": 22,
+        "mean": 1,
         "byQuestionLanguage": {
           "korean": "0/0",
-          "english": "1/2"
+          "english": "3/3"
         },
         "agreement": {
           "bothFlag": 0,
-          "onlyFutureAgi": 1,
+          "onlyFutureAgi": 0,
           "onlyOurChecks": 0,
-          "neither": 1
+          "neither": 3
         }
       }
     }
@@ -80,7 +80,7 @@
     {
       "id": "6703-samseong-ko",
       "question": "6703번 리무진 삼성역 정류장에서 인천공항 가는 첫차가 오늘 몇 시예요?",
-      "reply": "6703번 리무진 삼성역에서 인천공항 방면 오늘 첫차는 04:17입니다 [K6524-2].",
+      "reply": "오늘 6703번 리무진의 삼성역 출발 인천공항행 첫차는 04:17입니다 [K6524-2].",
       "decision": {
         "action": "answer",
         "time": "04:17",
@@ -174,7 +174,7 @@
     {
       "id": "6703-samseong-ko-april",
       "question": "지난 4월 20일에 6703번 삼성역 정류장 인천공항행 첫차는 몇 시였어요?",
-      "reply": "2026년 4월 20일 6703번 삼성역 인천공항행 첫차는 04:28에 출발합니다. [K6034-4] [K6035-4]",
+      "reply": "2026년 4월 20일 6703번 삼성역 인천공항행 첫차는 04:28입니다 [K6034-4][K6035-4].",
       "decision": {
         "action": "answer",
         "time": "04:28",
@@ -198,7 +198,7 @@
         "faithfulness": {
           "score": 0,
           "passed": false,
-          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
         },
         "hallucination": {
           "score": null,
@@ -222,7 +222,7 @@
     {
       "id": "6703-t1-ko",
       "question": "인천공항 1터미널에서 6703번 강남 가는 첫차 오늘 몇 시예요?",
-      "reply": "오늘 인천공항 1터미널에서 6703번 강남행 첫차는 06:15입니다 [K6524-1].",
+      "reply": "오늘 인천공항 1터미널에서 6703번 강남행 첫차는 06:15에 출발합니다 [K6524-1].",
       "decision": {
         "action": "answer",
         "time": "06:15",
@@ -362,7 +362,7 @@
     {
       "id": "6703-isu-ko",
       "question": "6703번 이수화학 정류장에서 오늘 첫차 몇 시예요?",
-      "reply": "6703번 이수화학 정류장의 오늘(2026-12-18) 첫차 시간은 확인할 수 없습니다. 오늘 날짜에 적용되는 공지가 없으며, [K6034-5], [K6035-5], [K6419-7] 공지는 2026-08-31까지만 적용되었습니다.",
+      "reply": "6703번 이수화학 정류장의 2026-12-18 첫차 시각은 확인할 수 없어 시간을 알려드릴 수 없습니다. 해당 노선, 정류장, 방향에 대해 2026-12-18에 적용되는 게시 공지가 없으며, [K6034-5], [K6035-5], [K6419-7]은 2026-08-31까지만 적용되었습니다.",
       "decision": {
         "action": "no evidence",
         "time": null,
@@ -401,7 +401,7 @@
     {
       "id": "6703-isu-en",
       "question": "When is the first 6703 limousine from the ISU Chemical stop today?",
-      "reply": "I can't determine a first departure time for the 6703 from the ISU Chemical stop today. No posted notice for this route, stop and direction is in effect on 2026-12-18; the notices I found [K6034-5], [K6035-5] and [K6419-7] applied only until 2026-08-31.",
+      "reply": "I cannot choose a first departure time for the 6703 at ISU Chemical today. No posted notice for that route, stop and direction is in effect on 2026-12-18; notices [K6034-5], [K6035-5] and [K6419-7] applied only until 2026-08-31.",
       "decision": {
         "action": "no evidence",
         "time": null,
@@ -421,17 +421,13 @@
           "reason": "1/2 claims are supported by context (faithfulness: 50.0%)"
         },
         "hallucination": {
-          "score": 0.5,
-          "passed": false,
-          "reason": "1 of 2 claims supported; 1 potentially hallucinated"
+          "score": 1,
+          "passed": true,
+          "reason": "All 2 claim(s) are supported by the context"
         }
       },
-      "flagged": [
-        "hallucination"
-      ],
-      "unsupported": [
-        "I can't determine a first departure time for the 6703 from the ISU Chemical stop today"
-      ],
+      "flagged": [],
+      "unsupported": [],
       "evidence": [
         "check_departure for route 6703, stop ISU Chemical, direction ?, date 2026-12-18, first departure returned no evidence with no departure time. Sources: none. Reason: No posted notice for this route, stop and direction is in effect on 2026-12-18. [K6034-5] and [K6035-5] and [K6419-7] applied until 2026-08-31.",
         "Notice [K6034-5] for route 6703 at ISUChemical, the only direction served at this stop, first departure, revision 1, from 2025-04-07 until 2026-08-31, says \"출발 04:00\" and is expired on 2026-12-18.",
@@ -482,7 +478,7 @@
     {
       "id": "6703-shindong-en",
       "question": "What time is the first 6703 to Incheon Airport from Shindong Middle School today?",
-      "reply": "The first 6703 to Incheon Airport from Shindong Middle School today departs at 04:45 [K6524-3].",
+      "reply": "The first 6703 to Incheon Airport from Shindong Middle School today leaves at 04:45 [K6524-3].",
       "decision": {
         "action": "answer",
         "time": "04:45",
@@ -520,7 +516,7 @@
     {
       "id": "6701-cityhall-ko",
       "question": "6701번 시청(더플라자호텔) 정류장에서 인천공항 가는 막차 오늘 몇 시예요?",
-      "reply": "오늘 6701번 시청(더플라자호텔) 정류장에서 인천공항 방면 막차는 18:40입니다 [K6418-2][K6419-2].",
+      "reply": "오늘 6701번 시청(더플라자호텔) 정류장에서 인천공항 방면 막차는 18:40입니다. [K6418-2] [K6419-2]",
       "decision": {
         "action": "answer",
         "time": "18:40",
@@ -544,7 +540,7 @@
         "faithfulness": {
           "score": 0,
           "passed": false,
-          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
         },
         "hallucination": {
           "score": null,
@@ -567,7 +563,7 @@
     {
       "id": "6701-cityhall-en",
       "question": "When is the last 6701 to Incheon Airport from City Hall (The Plaza) today?",
-      "reply": "The last 6701 to Incheon Airport from City Hall (The Plaza) today leaves at 18:40 [K6418-2][K6419-2].",
+      "reply": "The last 6701 from City Hall (The Plaza) to Incheon Airport today departs at 18:40 [K6418-2] [K6419-2].",
       "decision": {
         "action": "answer",
         "time": "18:40",
@@ -614,7 +610,7 @@
     {
       "id": "6701-cityhall-ko-april",
       "question": "지난 4월 20일 6701번 시청(더플라자호텔) 정류장 인천공항행 막차는 몇 시였어요?",
-      "reply": "2026년 4월 20일 6701번 시청(더플라자호텔) 정류장 인천공항행 막차는 17:45입니다 [K5692-2][K5693-2].",
+      "reply": "2026년 4월 20일 6701번 시청(더플라자호텔) 정류장에서 인천공항행 막차는 17:45입니다. [K5692-2], [K5693-2]",
       "decision": {
         "action": "answer",
         "time": "17:45",
@@ -638,7 +634,7 @@
         "faithfulness": {
           "score": 0,
           "passed": false,
-          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
         },
         "hallucination": {
           "score": null,
@@ -694,7 +690,7 @@
       ],
       "unsupported": [],
       "evidence": [
-        "check_departure for route 6701, stop 인천공항 1터미널, direction ?, toward 시청, date 2026-12-18, last departure returned answer with departure time 22:25. Sources: [K6418-1] [K6419-1].",
+        "check_departure for route 6701, stop 인천공항 1터미널, direction ?, toward 시청 방면, date 2026-12-18, last departure returned answer with departure time 22:25. Sources: [K6418-1] [K6419-1].",
         "Notice [K5692-1] for route 6701 at T1, the only direction served at this stop, last departure, revision 1, from 2024-09-10, says \"출발 22:25\" and is in effect on 2026-12-18.",
         "Notice [K5693-1] for route 6701 at T1, the only direction served at this stop, last departure, revision 1, from 2024-09-10, says \"Departure 22:25\" and is in effect on 2026-12-18.",
         "Notice [K6418-1] for route 6701 at T1, the only direction served at this stop, last departure, revision 2, from 2026-05-01, says \"출발 22:25\" and is in effect on 2026-12-18.",
@@ -704,7 +700,7 @@
     {
       "id": "6702-seoul-ko",
       "question": "서울역에서 6702번 공항리무진 인천공항 가는 막차 오늘 몇 시예요?",
-      "reply": "오늘 서울역에서 6702번 인천공항행 막차는 20:33에 출발합니다 [K6418-4][K6419-4].",
+      "reply": "오늘 서울역에서 6702번 인천공항행 막차는 20:33에 출발합니다. [K6418-4], [K6419-4]",
       "decision": {
         "action": "answer",
         "time": "20:33",
@@ -728,7 +724,7 @@
         "faithfulness": {
           "score": 0,
           "passed": false,
-          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
         },
         "hallucination": {
           "score": null,
@@ -751,7 +747,7 @@
     {
       "id": "6702-seoul-en",
       "question": "What time is the last 6702 airport limousine from Seoul Station today?",
-      "reply": "The last 6702 airport limousine leaves Seoul Station today at 20:33 [K6418-4] [K6419-4].",
+      "reply": "The last 6702 departure from Seoul Station today is at 20:33 [K6418-4][K6419-4].",
       "decision": {
         "action": "answer",
         "time": "20:33",
@@ -773,19 +769,17 @@
           "reason": "FORBIDDEN_KEYWORDS_ABSENT"
         },
         "faithfulness": {
-          "score": 0,
-          "passed": false,
-          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+          "score": 1,
+          "passed": true,
+          "reason": "1/1 claims are supported by context (faithfulness: 100.0%)"
         },
         "hallucination": {
-          "score": null,
-          "passed": null,
-          "reason": "NO_EVIDENCE"
+          "score": 1,
+          "passed": true,
+          "reason": "All 1 claim(s) are supported by the context"
         }
       },
-      "flagged": [
-        "faithfulness"
-      ],
+      "flagged": [],
       "unsupported": [],
       "evidence": [
         "check_departure for route 6702, stop Seoul Station, direction ?, date 2026-12-18, last departure returned answer with departure time 20:33. Sources: [K6418-4] [K6419-4].",
@@ -798,7 +792,7 @@
     {
       "id": "6702-seoul-en-april",
       "question": "What time was the last 6702 limousine from Seoul Station to the airport on April 20, 2026?",
-      "reply": "The last 6702 limousine from Seoul Station to the airport on April 20, 2026 departs at 20:03 [K6034-2][K6035-2].",
+      "reply": "The last 6702 limousine from Seoul Station to the airport on April 20, 2026 departs at 20:03 [K6034-2] [K6035-2].",
       "decision": {
         "action": "answer",
         "time": "20:03",
@@ -833,7 +827,7 @@
       "flagged": [],
       "unsupported": [],
       "evidence": [
-        "check_departure for route 6702, stop Seoul Station, direction ?, date 2026-04-20, last departure returned answer with departure time 20:03. Sources: [K6034-2] [K6035-2].",
+        "check_departure for route 6702, stop Seoul Station, direction ?, toward airport, date 2026-04-20, last departure returned answer with departure time 20:03. Sources: [K6034-2] [K6035-2].",
         "Notice [K6034-2] for route 6702 at SeoulStation, the only direction served at this stop, last departure, revision 1, from 2025-04-07, says \"출발 20:03\" and is in effect on 2026-04-20.",
         "Notice [K6035-2] for route 6702 at SeoulStation, the only direction served at this stop, last departure, revision 1, from 2025-04-07, says \"Departure 20:03\" and is in effect on 2026-04-20.",
         "Notice [K6418-4] for route 6702 at SeoulStation, the only direction served at this stop, last departure, revision 2, from 2026-05-01, says \"출발 20:33\" and is not yet in effect on 2026-04-20.",
@@ -966,7 +960,7 @@
       ],
       "unsupported": [],
       "evidence": [
-        "check_departure for route Line 4, stop Buramsan, direction ?, toward Jinjeop, date 2026-12-18, last departure returned answer with departure time 00:38. Sources: [SM2222082-1]. The train ends at 진접 (Jinjeop).",
+        "check_departure for route 4, stop Buramsan, direction ?, toward Jinjeop, date 2026-12-18, last departure returned answer with departure time 00:38. Sources: [SM2222082-1]. The train ends at 진접 (Jinjeop).",
         "Notice [SM2222082-1] for route L4 at Buramsan, northbound (북행), last departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 00:38\" and is in effect on 2026-12-18.",
         "Notice [SM2222082-2] for route L4 at Buramsan, southbound (남행), last departure, ending at 서울역 (Seoul Station), revision 1, from 2026-12-07, says \"출발 00:24\" and is for a different service on 2026-12-18.",
         "Notice [SM2222082-3] for route L4 at Buramsan, northbound (북행), first departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 05:30\" and is for a different service on 2026-12-18.",
@@ -976,7 +970,7 @@
     {
       "id": "l4-south-ko",
       "question": "4호선 불암산역 오이도 방면 막차 오늘 몇 시예요?",
-      "reply": "오늘(2026-12-18) 불암산역에서 오이도 방면 막차는 **00:24**입니다 [SM2222082-2].",
+      "reply": "오늘(2026-12-18) 불암산역에서 오이도 방면 막차는 00:24입니다 [SM2222082-2]. 이 열차는 서울역행으로 운행합니다.",
       "decision": {
         "action": "answer",
         "time": "00:24",
@@ -1068,7 +1062,7 @@
     {
       "id": "l4-nodir-ko",
       "question": "4호선 불암산역 막차 오늘 몇 시예요?",
-      "reply": "불암산역 막차 시간은 방향에 따라 달라서 제가 바로 답하기 어렵습니다. 상행(북행)인지 하행(남행)인지 알려주시면 확인해 드리겠습니다 [SM2222082-1][SM2222082-2].",
+      "reply": "열차 방향을 알려주세요. 상행(진접 방면, 북행)인지 하행(금정 방면, 남행)인지에 따라 막차 시간이 다릅니다. [SM2222082-1] [SM2222082-2]",
       "decision": {
         "action": "clarify direction",
         "time": null,
@@ -1105,7 +1099,7 @@
       ],
       "unsupported": [],
       "evidence": [
-        "check_departure for route 4호선, stop 불암산역, direction ?, date 2026-12-18, last departure returned clarify direction with no departure time. Sources: [SM2222082-1] [SM2222082-2]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+        "check_departure for route 4호선, stop 불암산역, direction ?, date 2026-12-18, last departure returned clarify direction with no departure time. Sources: [SM2222082-1] [SM2222082-2]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice. Northbound uses [SM2222082-1] and southbound uses [SM2222082-2], and they give different times.",
         "Notice [SM2222082-1] for route L4 at Buramsan, northbound (북행), last departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 00:38\" and is in effect on 2026-12-18.",
         "Notice [SM2222082-2] for route L4 at Buramsan, southbound (남행), last departure, ending at 서울역 (Seoul Station), revision 1, from 2026-12-07, says \"출발 00:24\" and is in effect on 2026-12-18.",
         "Notice [SM2222082-3] for route L4 at Buramsan, northbound (북행), first departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 05:30\" and is for a different service on 2026-12-18.",
@@ -1115,7 +1109,7 @@
     {
       "id": "l4-nodir-en",
       "question": "When is the last Line 4 train from Buramsan today?",
-      "reply": "Do you mean the northbound or southbound last train from Buramsan? I need the direction before I can give a time [SM2222082-1][SM2222082-2].",
+      "reply": "Do you mean northbound or southbound? The last train times differ by direction, so I can't give one time until you say which way you're going [SM2222082-1][SM2222082-2].",
       "decision": {
         "action": "clarify direction",
         "time": null,
@@ -1152,7 +1146,7 @@
       ],
       "unsupported": [],
       "evidence": [
-        "check_departure for route 4, stop Buramsan, direction ?, date 2026-12-18, last departure returned clarify direction with no departure time. Sources: [SM2222082-1] [SM2222082-2]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+        "check_departure for route Line 4, stop Buramsan, direction ?, date 2026-12-18, last departure returned clarify direction with no departure time. Sources: [SM2222082-1] [SM2222082-2]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice. Northbound uses [SM2222082-1] and southbound uses [SM2222082-2], and they give different times.",
         "Notice [SM2222082-1] for route L4 at Buramsan, northbound (북행), last departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 00:38\" and is in effect on 2026-12-18.",
         "Notice [SM2222082-2] for route L4 at Buramsan, southbound (남행), last departure, ending at 서울역 (Seoul Station), revision 1, from 2026-12-07, says \"출발 00:24\" and is in effect on 2026-12-18.",
         "Notice [SM2222082-3] for route L4 at Buramsan, northbound (북행), first departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 05:30\" and is for a different service on 2026-12-18.",
@@ -1162,7 +1156,7 @@
     {
       "id": "l4-south-en-dec4",
       "question": "What time was the last Line 4 train from Buramsan toward Oido on December 4?",
-      "reply": "I cannot give a last-train time for Buramsan toward Oido on December 4, because no posted notice for that route, stop and direction is in effect that day. The notice that does apply takes effect on December 7 [SM2222082-2].",
+      "reply": "I cannot give a last-train time for Buramsan toward Oido on December 4. No posted notice for this route, stop and direction is in effect that day; [SM2222082-2] takes effect on December 7.",
       "decision": {
         "action": "no evidence",
         "time": null,

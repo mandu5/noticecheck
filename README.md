@@ -16,13 +16,13 @@ Use ROUTE STOP DIRECTION YYYY-MM-DD with single-token route and stop identifiers
 The evaluator regenerates demo.json and writes runs.json. It compares a last-notice baseline with deterministic rules on 30 synthetic notice pairs in two direction languages. The test split uses 20 pairs with the same five templates as development. These checks do not measure real-world accuracy. This prototype has no live transit feed.
 
 ## Omega agent
-`agent/` wraps the checker in a [Future AGI Omega](https://github.com/future-agi/omega) agent (`@future-agi/omega-core` 1.4.2). The model reads a traveler's question in Korean or English and calls one tool, `check_departure`. Omega validates the call against the tool's JSON Schema, and the tool runs `notice.py`. The time and the notice IDs therefore come from the rules, not the model. When the checker gives no time, the tool also returns the checker's reason, built from its own trace. Three checks then read the reply. `groundingProblems` checks that it repeats the checked time, cites every source ID and states no time when the checker declined. `languageProblems` checks that a Korean question gets a Korean reply and an English question an English one. `formatProblems` rejects internal markup and stray characters.
+`agent/` wraps the checker in a [Future AGI Omega](https://github.com/future-agi/omega) agent (`@future-agi/omega-core` 1.4.2). The model reads a traveler's question in Korean or English and calls one tool, `check_departure`. Omega validates the call against the tool's JSON Schema, and the tool runs `notice.py`. The time and the notice IDs therefore come from the rules, not the model. When the checker gives no time, the tool also returns the checker's reason, built from its own trace. When it asks for the direction, the reason says which directions the notices cover and whether their times differ, without the times. Four checks then read the reply. `groundingProblems` checks that it repeats the checked time, cites every source ID and states no time when the checker declined. `languageProblems` checks that a Korean question gets a Korean reply and an English question an English one. `formatProblems` rejects internal markup and stray characters. `directionProblems` flags a reply that says times differ by direction unless the checker found that they do.
 
 Use Node.js 22.18 or later.
 
     cd agent && npm install
     npm run replay     # five scenarios, no API key, network blocked
-    npm test           # 30 tests
+    npm test           # 32 tests
     npm run evals      # Future AGI evals on the saved replies, offline
     ANTHROPIC_API_KEY=... npm run live -- anthropic:claude-opus-5-5 test
 
@@ -31,16 +31,16 @@ The replay mode serves recorded model replies in Anthropic's Messages wire forma
 To ask one question, run `npm run ask -- "R2 Bay0 북행 버스 오늘 몇 시?" anthropic:claude-opus-5-5` with that vendor's key set. The agent sets `providerDefaults: false` so no billed provider extras are turned on.
 
 ## Live results
-`npm run live` asks a real model 52 questions from the test split (pairs 10-29). Each pair gets a Korean and an English question about today. Four pairs also get questions about tomorrow, when the newer notice takes effect, and four questions give no direction. A run counts as correct only when the model called `check_departure` with the right route, stop, direction and date, the checker's decision matches the expected one, and the reply passes all three checks. Prompt changes were made on the dev split (pairs 0-9, 26 questions), never on the test split.
+`npm run live` asks a real model 52 questions from the test split (pairs 10-29). Each pair gets a Korean and an English question about today. Four pairs also get questions about tomorrow, when the newer notice takes effect, and four questions give no direction. A run counts as correct only when the model called `check_departure` with the right route, stop, direction and date, the checker's decision matches the expected one, and the reply passes all four checks. Prompt changes were made on the dev split (pairs 0-9, 26 questions), never on the test split.
 
-| Model | Correct | Right query | Grounded | Right language | Clean format |
-|---|---|---|---|---|---|
-| Claude Opus 5.5 | 52/52 | 52/52 | 52/52 | 52/52 | 52/52 |
-| Claude Haiku 5.5 | 52/52 | 52/52 | 52/52 | 52/52 | 52/52 |
+| Model | Correct | Right query | Grounded | Right language | Clean format | No unsupported direction claim |
+|---|---|---|---|---|---|---|
+| Claude Opus 5.5 | 52/52 | 52/52 | 52/52 | 52/52 | 52/52 | 52/52 |
+| Claude Haiku 5.5 | 52/52 | 52/52 | 52/52 | 52/52 | 52/52 | 52/52 |
 
-These runs include the fix described below and were measured at commit e6710ef, before the tool changes for real notices; after those changes only the dev split was re-run (see "Real notices"). Before the fix, Opus scored 52/52 and Haiku 51/52; those replies are in `agent/live-results/before-reason/`. Both models scored 26/26 on the dev split before and after. Each question took two model calls, about 1,950 input and 200 output tokens. Every reply is saved in `agent/live-results/`, and `npm run live -- --rescore <file>` re-applies the current checks to saved replies without calling the model.
+These runs were measured on 2026-12-18 after both fixes described below. The runs before the direction fix are in `agent/live-results/before-direction/`, and the runs before the reason fix are in `agent/live-results/before-reason/` (Opus 52/52, Haiku 51/52 then). Each question took two model calls, about 1,950 input and 200 output tokens. Every reply is saved in `agent/live-results/`, and `npm run live -- --rescore <file>` re-applies the current checks to saved replies without calling the model.
 
-We read every reply, not only the scores. On the dev split this showed Haiku answering three Korean questions in English and one English question twice in both languages, and Opus once putting internal control text before its answer. The prompt now asks for one reply in the traveler's language with no tags, and the language and format checks were added for these cases. Before the fix, Haiku also put a stray token ("ló") before one test reply, which the format check catches. These changes came from reading replies; the fix below came from a Future AGI eval. One problem the checks do not cover remains: when a question gives no direction, replies sometimes add that times depend on direction, which no notice says (5 of 6 Haiku replies and 2 of 6 Opus replies on dev and test). One Opus reply also put [29b] next to "the older notice", although 29b is the newer one.
+We read every reply, not only the scores. On the dev split this showed Haiku answering three Korean questions in English and one English question twice in both languages, and Opus once putting internal control text before its answer. The prompt now asks for one reply in the traveler's language with no tags, and the language and format checks were added for these cases. Before the fix, Haiku also put a stray token ("ló") before one test reply, which the format check catches. These changes came from reading replies; the reason fix below came from a Future AGI eval. Replies to questions with no direction also used to add that times depend on direction, which no notice said; a check and a fix for that are described below. In the runs before it, one Opus reply also put [29b] next to "the older notice", although 29b is the newer one; the latest runs have no such reply.
 
 ## Future AGI evals and trace
 `npm run evals` scores every saved reply with the local evaluators of Future AGI's Agent Learning Kit (`@future-agi/agent-learning-kit` 0.4.1, `LocalEvaluator`). They need no Future AGI key and call no model, and the command blocks network access with Omega's network guard. The evidence for each reply is the checker's decision and reason plus every notice posted for that route and stop. Scores go to `agent/live-results/*-fagi-evals.json`.
@@ -49,10 +49,10 @@ We read every reply, not only the scores. On the dev split this showed Haiku ans
 |---|---|---|---|
 | `contains_all` | the checked time and every source as [id] | 52/52 | 52/52 |
 | `contains_none` | times on posted notices that the checker did not return | 44/44 | 44/44 |
-| `hallucination_detection` | the evidence | 8/8, 44 not scored | 8/8, 44 not scored |
-| `faithfulness` | the evidence | 9/52 | 10/52 |
+| `hallucination_detection` | the evidence | 7/9, 43 not scored | 7/7, 45 not scored |
+| `faithfulness` | the evidence | 8/52 | 9/52 |
 
-The two string evals give the same verdict as our checks on every test reply. The two lexical metrics cannot serve as checks here. Their tokenizer keeps only ASCII letters and digits, so a Korean reply is judged on its IDs and numbers alone (`hallucination_detection` gives Korean replies no score). `faithfulness` also scores short, correct English replies low whenever the route has more posted notices. We report them and read what they flag.
+These are the latest test replies; the scores of earlier replies are kept next to them in `before-direction/` and `before-reason/`. The two string evals give the same verdict as our checks on every test reply. The two sentences `hallucination_detection` flags are true: an Opus reply saying the notices disagree, and one saying the notices cover only northbound. The two lexical metrics cannot serve as checks here. Their tokenizer keeps only ASCII letters and digits, so a Korean reply is judged on its IDs and numbers alone (`hallucination_detection` gives Korean replies no score). `faithfulness` also scores short, correct English replies low whenever the route has more posted notices. We report them and read what they flag.
 
 **What the evals found.** Before the fix, `hallucination_detection` flagged all 14 English replies it could score on dev and test, all of them replies that decline to give a time. We read each one. Two Haiku replies said "The only notice I found is [9b]" and "The only related notice I found is [14b]", but the older notices 9a and 14a exist, and a third said "The notice I found is [24b]". Five replies said the Korean and English notices conflict, which is true on this board but was not in anything the tool returned. The other six flagged sentences were true. Reading the Korean replies, which the metric cannot score, found one more: a Haiku reply said it found no notice for R29 while citing 29b. The cause: `check_departure` returned no reason when it gave no time, so the model wrote its own.
 
@@ -65,7 +65,23 @@ The two string evals give the same verdict as our checks on every test reply. Th
 | Haiku 5.5, test split | 51/52 | 52/52 |
 | Opus 5.5, test split | 52/52 | 52/52 |
 
-The change did not help questions without a direction: replies adding "times depend on direction" went from 3 of 12 to 7 of 12. We also tried a variant without a reason for those questions, on Haiku only. It did not help either (4 of 6) and answered one Korean question in English, so we kept this version.
+The change did not help questions without a direction: replies adding "times depend on direction" went from 3 of 12 to 7 of 12. We also tried a variant without a reason for those questions, on Haiku only. It did not help either (4 of 6) and answered one Korean question in English, so we kept this version and fixed the direction claim separately.
+
+**Times that depend on direction.** We read all 16 replies to questions with no direction on dev, test and real. On the synthetic board every notice is northbound, so "times depend on direction" had no support, yet 5 of 6 Haiku replies and 2 of 6 Opus replies on dev and test said it. On the real board the claim is true: the last Line 4 trains from Buramsan leave at 00:38 northbound and 00:24 southbound. One Haiku reply said so there, but nothing the tool returned told it.
+
+`directionProblems` now flags a sentence that says times differ by direction, in English or Korean ("depend on direction", "different times depending on direction", 방향에 따라 … 달라, 북행인지 남행인지에 따라 시간이 다릅니다). It lets the sentence pass only when the checker found notices for both directions with different decisions. For that, `notice.py` also returns, when it asks for the direction, what each direction would get. The unit tests use saved replies as true and false cases. On all saved replies the check flags exactly the 7 above, and 3 among the replies saved before the reason fix, but not the true one on the real board. While tuning on dev we tightened the Korean patterns after one false flag: 북행인지 남행인지에 따라 확인할 수 있으며 says only that the answer needs the direction.
+
+The fix is in the reason, not the prompt. When the checker asks for the direction, the tool now says what is known per direction, without times: `The notices [0a] and [0b] are all for northbound; no notice covers southbound.` or `Northbound uses [SM2222082-1] and southbound uses [SM2222082-2], and they give different times.` We tuned on dev only, asking its two no-direction questions five times per model. None of the 20 replies made the claim. Then we re-measured test and real with both models.
+
+| With the direction check | Before | After |
+|---|---|---|
+| Haiku 5.5: unsupported direction claims, dev and test | 5 of 6 | 0 of 6 |
+| Opus 5.5: unsupported direction claims, test | 2 of 4 | 0 of 4 |
+| Opus 5.5: same, dev questions asked five times each | 0 of 2 (asked once) | 0 of 10 |
+| Haiku 5.5: test, dev, real | 48/52, 25/26, 25/25 | 52/52, 26/26, 25/25 |
+| Opus 5.5: test, real | 50/52, 25/25 | 52/52, 25/25 |
+
+After the fix the synthetic replies say the notices cover only northbound, and all four real replies say the last-train times differ by direction, which the reason now supports. The check reads wording, so a phrasing it does not know can slip past; we read all 16 replies after the fix and found none. One Haiku reply named the southbound Line 4 direction 「금정 방면」 (toward Geumjeong), which no tool output said; the timetable names Oido. Opus's full dev split was not re-run after this fix, to stay within budget. These runs used 195,989 input and 20,372 output tokens on Opus 5.5 and 258,503 input and 28,976 output tokens on Haiku 5.5, about $1.23 at list prices.
 
 **Trace of one full run.** `npm run trace` asks the model once and prints each step of the run. Omega's own trace records every step with its time, token counts and finish reason. By design it records no text. `trace.ts` passes an in-memory trace sink to the run. It joins those events with the question, tool arguments, checker output and reply. Then it adds our checks and the Future AGI scores.
 
@@ -89,15 +105,15 @@ The spans are in `agent/traces/opus-l4-last-oido.traceai.json`. The same spans, 
     HF_HOME=.venv-fi/hf .venv-fi/bin/python -c "from transformers import pipeline; pipeline('text-classification', model='cross-encoder/nli-deberta-v3-base')"
     .venv-fi/bin/python fi_evals.py
 
-The context is what `check_departure` returned to the model. We first passed every notice for the route and stop as separate passages, as `npm run evals` does. These metrics let a contradiction from any one passage win, so a correct 04:17 was "contradicted" by the 2025 notice that said 04:28. That happened to 18 of 30 claims in Opus's real replies and 48 of 68 in its test replies. With the tool output as the context:
+The context is what `check_departure` returned to the model. We first passed every notice for the route and stop as separate passages, as `npm run evals` does. These metrics let a contradiction from any one passage win, so a correct 04:17 was "contradicted" by the 2025 notice that said 04:28. That happened to 18 of 30 claims in Opus's real replies and 48 of 68 in its test replies (replies before the direction fix). With the tool output as the context, on the latest replies:
 
 | ai-evaluation metric (pass at 0.5) | Opus real | Haiku real | Opus test | Haiku test |
 |---|---|---|---|---|
-| Faithfulness | 20/25 | 17/25 | 47/52 | 45/52 |
-| HallucinationScore | 23/25 | 23/25 | 51/52 | 48/52 |
-| Claims marked contradicted | 2 | 3 | 1 | 4 |
+| Faithfulness | 21/25 | 20/25 | 51/52 | 42/52 |
+| HallucinationScore | 23/25 | 22/25 | 52/52 | 50/52 |
+| Claims marked contradicted | 2 | 4 | 0 | 4 |
 
-We read all 10 contradicted claims. All are in Korean replies, and the NLI model was trained on English. Three are the problem noted above: a reply adding that times depend on direction (방향에 따라 달라서). The other seven are true. No English claim was marked contradicted. The English replies below 0.5 restate the traveler's own words, such as "airport limousine", which the tool output does not contain, so the model calls them neutral. Without the `nli` extra the library falls back to word overlap. That fallback marks a claim contradicted whenever it holds a number the passage lacks, such as a date, so we do not use it.
+We read all 10 contradicted claims, and all are true. Eight are in Korean replies, and the NLI model was trained on English. The two English ones say a Line 4 train runs all the way to Jinjeop and that the Line 4 notice takes effect on December 7, which the tool output says in other words. Before the direction fix, 3 of the 10 contradicted claims were replies adding that times depend on direction. The English replies below 0.5 restate the traveler's own words, such as "airport limousine", which the tool output does not contain, so the model calls them neutral. Without the `nli` extra the library falls back to word overlap. That fallback marks a claim contradicted whenever it holds a number the passage lacks, such as a date, so we do not use it.
 
 **Future AGI platform.** On 2026-12-18 the hosted dashboard was on an early-access waitlist, so no trace or eval has been sent to it. With access, set `FI_API_KEY` and `FI_SECRET_KEY` and call `register()` in `traceai.ts` without `spanProcessors`; fi-core then exports the spans to Future AGI under the project `noticecheck`. `FI_BASE_URL` selects a self-hosted collector. The same keys enable `ai-evaluation`'s hosted evaluators. We have not run either path.
 
@@ -134,8 +150,8 @@ We read every reply. The first-run replies are in `agent/live-results/real-befor
 - While checking those answers against the timetable we found a gap in our own expected answers. The last southbound train from Buramsan (00:24) ends at Seoul Station, and the first one (05:30) ends at Sadang. The last train that reaches Oido leaves at 22:35. Each Line 4 record now keeps its train's end station, and the tool returns it as `ends_at`.
 - After those two changes, Haiku once shortened 4호선 to "4", which matched no route, and declined to give a time. Line 4 now also answers to the bare number, as 6701번 does to 6701.
 
-What this does not show. The first run is the held-out result. The later columns were measured on the same questions the fixes came from. Opus told the traveler where the train ends in both southbound answers; Haiku did not in either, and no check covers this yet. Eight pages and 25 questions are a small sample. Several other notices we found publish their timetables only as images, so we left them out. The Line 4 records come from the weekday timetable, and weekends are not modeled. After adding `toward`, Haiku scored 26/26 on the dev split again. Opus scored 26/26 on dev after the `trip` change but was not re-run after `toward`, to stay within budget.
+What this does not show. The first run is the held-out result. The later columns were measured on the same questions the fixes came from. In the latest run Opus told the traveler where the train ends in both southbound answers and Haiku in one of two (none before); no check covers this yet. Eight pages and 25 questions are a small sample. Several other notices we found publish their timetables only as images, so we left them out. The Line 4 records come from the weekday timetable, and weekends are not modeled. After adding `toward`, Haiku scored 26/26 on the dev split again. Opus scored 26/26 on dev after the `trip` change but was not re-run after `toward` or the direction fix, to stay within budget.
 
-Future AGI's local evaluators on the final real replies: `contains_all` 21/22 (Opus) and 22/22 (Haiku), where the one miss is the 20시 33분 reply; `contains_none` 21/21 for both. `hallucination_detection` scored 4 Opus and 2 Haiku English replies and flagged three sentences. Two were Opus saying the train goes all the way to Jinjeop or does not reach Oido, which follows from `ends_at` but is worded differently. The third was a true Haiku sentence declining to give a time.
+Future AGI's local evaluators on the latest real replies: `contains_all` 22/22 and `contains_none` 21/21 for both models. `hallucination_detection` scored 4 Opus and 3 Haiku English replies and flagged one sentence: Opus saying the first southbound train ends at Sadang and will not reach Oido, which follows from `ends_at` but is worded differently. On the earlier real replies `contains_all` missed Opus's 20시 33분, because it matches 20:33 literally.
 
-These runs used 166,584 input and 20,002 output tokens on Opus 5.5, and 290,144 input and 36,383 output tokens on Haiku 5.5, about $1.11 at list prices.
+The real-notice runs before the direction fix used 166,584 input and 20,002 output tokens on Opus 5.5, and 290,144 input and 36,383 output tokens on Haiku 5.5, about $1.11 at list prices.

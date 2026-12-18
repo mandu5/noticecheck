@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { replyExchange, withReplay } from "@future-agi/omega-core/testing";
-import { ask, checkDeparture, formatProblems, groundingProblems, languageProblems, reasonFor, timesIn } from "./agent.ts";
+import { ask, checkDeparture, claimsDirectionDiffers, directionProblems, formatProblems, groundingProblems, languageProblems, reasonFor, timesIn } from "./agent.ts";
 import { MODEL, runScenario, SCENARIOS } from "./replay.ts";
 
 for (const s of SCENARIOS) {
@@ -59,6 +59,48 @@ test("grounding check reads Korean time notation", () => {
     ["states 09:10 although the checker returned no evidence"]);
 });
 
+test("direction check: saying times differ by direction needs the checker to have found it", () => {
+  // Seen in live replies to questions with no direction, where every notice is northbound.
+  const claims = [
+    "R0 Bay0 버스는 방향에 따라 출발 시간이 다를 수 있어서 시간을 정할 수 없습니다. 북행인지 남행인지 알려주시면 다시 확인해 드리겠습니다 [0a][0b].",
+    "R10 Bay2 정류장은 북행인지 남행인지에 따라 시간이 달라서, 어느 방향으로 가시는지 알려주세요. [10a][10b]",
+    "Could you tell me whether you mean northbound or southbound? The notices for R15 at Bay3 today depend on direction, so I can't give a departure time yet [15a][15b].",
+    "오늘 R20 Bay4 출발 시간은 방향에 따라 달라서 정할 수 없습니다. 북행인지 남행인지 알려주세요 [20a][20b].",
+    "Do you mean northbound or southbound? The notices for R25 at Bay5 today depend on direction [25a][25b].",
+    "오늘(2026-12-17) R10 Bay2 공지 [10a][10b]는 방향에 따라 달라서, 방향을 모르는 상태로는 어느 공지를 따를지 고를 수 없었습니다. 북행인가요, 남행인가요?",
+    "The notices for R25 at Bay5 today [25a][25b] give different times depending on direction, so I can't pick one until I know which way you're going.",
+    "Northbound and southbound trains leave at different times.",
+    "북행과 남행 막차 시간이 다릅니다.",
+    // From the replies saved before the tool returned a reason.
+    "Your question doesn't say which direction you're travelling, and the notices for R5 at Bay1 today depend on that.",
+    "R0 Bay0 버스는 방향마다 안내가 달라서 [0a][0b] 오늘 몇 시에 출발하는지 바로 알려드릴 수 없어요."
+  ];
+  for (const reply of claims) assert.equal(claimsDirectionDiffers(reply), true, reply);
+  // Asking for the direction, or a conflict between notices for one direction, is not such a claim.
+  const fine = [
+    "Do you mean northbound or southbound? The notices for R5 at Bay1 today don't let me choose a departure time without knowing the direction [5a][5b].",
+    "방향을 말씀하지 않으셔서 어느 공지를 따를지 정하지 못했어요 [0a][0b]. 오늘 Bay0에서 타실 R0 버스가 북행인가요, 남행인가요?",
+    "The notices conflict: both [18a] and [18b] are the latest revision for the northbound R18 but give different times.",
+    "ló 오늘 R18 Bay3 북행 버스는 공지가 서로 달라 출발 시간을 정할 수 없습니다 [18a][18b].",
+    "상행(북행)인지 하행(남행)인지 알려주시면 확인해 드리겠습니다 [SM2222082-1][SM2222082-2].",
+    "I can't give a time yet because you didn't say which direction you're going, so I couldn't choose between notices [15a] and [15b].",
+    // Seen while tuning on dev: the answer needs the direction, which is true, not that times differ.
+    "방향을 알려주세요. 북행인지 남행인지에 따라 확인할 수 있으며, 현재 공지 [0a], [0b]는 북행만 다루고 남행은 없습니다.",
+    "강을 타고 북행인지 남행인지 알려주시겠어요? 방향에 따라 출발 시간을 확인해 드리겠습니다 [20a][20b].",
+    "Do you mean northbound or southbound? The notices for R5 at Bay1 today [5a][5b] cover only northbound, so I need your direction before I can give a time."
+  ];
+  for (const reply of fine) assert.equal(claimsDirectionDiffers(reply), false, reply);
+  // Supported only when the checker found both directions with different decisions.
+  const differ = { by_direction: { N: { action: "answer", time: "00:38", sources: ["n"] }, S: { action: "answer", time: "00:24", sources: ["s"] } } };
+  const same = { by_direction: { N: { action: "answer", time: "05:30", sources: ["n"] }, S: { action: "answer", time: "05:30", sources: ["s"] } } };
+  const north = { by_direction: { N: { action: "answer", time: "08:05", sources: ["0b"] } } };
+  assert.deepEqual(directionProblems(claims[7]!, differ), []);
+  assert.deepEqual(directionProblems(claims[7]!, same), ["says times differ by direction, which the checker did not find"]);
+  assert.deepEqual(directionProblems(claims[0]!, north), ["says times differ by direction, which the checker did not find"]);
+  assert.deepEqual(directionProblems(claims[0]!, {}), ["says times differ by direction, which the checker did not find"]);
+  assert.deepEqual(directionProblems(fine[0]!, north), []);
+});
+
 test("language check: the reply must use the traveler's language once", () => {
   assert.deepEqual(languageProblems("R2 Bay0 북행 버스 오늘 몇 시?", "오늘 R2 Bay0 북행은 07:02에 출발합니다 [2a]."), []);
   assert.deepEqual(languageProblems("R2 Bay0 북행 버스 오늘 몇 시?", "The northbound R2 leaves Bay0 at 07:02 [2a]."), ["reply is not in Korean"]);
@@ -85,7 +127,10 @@ test("the tool explains every declined answer with the checker's own reason", ()
   const reason = (route: string, stop: string, direction: string, date = "2026-12-17") =>
     reasonFor(checkDeparture(route, stop, direction, date), date);
   assert.equal(reason("R2", "Bay0", "north"), null);
-  assert.equal(reason("R2", "Bay0", "?"), "The traveler did not say northbound or southbound, so the checker did not choose a notice.");
+  assert.equal(reason("R2", "Bay0", "?"),
+    "The traveler did not say northbound or southbound, so the checker did not choose a notice. The notice [2a] is for northbound; no notice covers southbound.");
+  assert.equal(reason("R0", "Bay0", "?"),
+    "The traveler did not say northbound or southbound, so the checker did not choose a notice. The notices [0a] and [0b] are all for northbound; no notice covers southbound.");
   assert.equal(reason("R3", "Bay0", "north"), "Notices [3a] and [3b] are both the latest revision (1) in effect on 2026-12-17 but give different times.");
   // Seen in live runs before this reason existed: "The only related notice I found is [14b]" although 14a exists.
   assert.equal(reason("R14", "Bay2", "north"),

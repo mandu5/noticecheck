@@ -10,7 +10,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ask, canonical, checkDeparture, formatProblems, groundingProblems, languageProblems, REAL, SYNTHETIC, type Board } from "./agent.ts";
+import { ask, canonical, checkDeparture, directionProblems, formatProblems, groundingProblems, languageProblems, REAL, SYNTHETIC, type Board } from "./agent.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const TODAY = "2026-12-17";
@@ -82,7 +82,7 @@ async function runCase(c: Case, model: string) {
   const want = c.expected ?? checkDeparture(c.query.route, c.query.stop, c.query.direction, c.query.date);
   const expected = { action: want.action, time: want.time, sources: want.sources };
   try {
-    const { result, decision, grounding, language, format, problems } = await ask(c.question, model, today, undefined, board);
+    const { result, decision, grounding, language, format, direction, problems } = await ask(c.question, model, today, undefined, board);
     const calls = result.messages.flatMap((m) => m.toolCalls ?? []).filter((t) => t.name === "check_departure");
     const lastCall = calls.at(-1)?.arguments as Record<string, unknown> | undefined;
     const got = decision ? { action: decision.action, time: decision.time, sources: decision.sources } : null;
@@ -91,7 +91,7 @@ async function runCase(c: Case, model: string) {
       id: c.id, kind: c.kind, question: c.question, expectedQuery: c.query, expected,
       calls: calls.map((t) => t.arguments), queryOk: sameQuery(lastCall, c.query, board), decision: got, decisionOk,
       reply: typeof result.content === "string" ? result.content : JSON.stringify(result.content),
-      grounding, language, format, problems, correct: decisionOk && problems.length === 0,
+      grounding, language, format, direction, problems, correct: decisionOk && problems.length === 0,
       usage: { input: result.usage?.inputTokens ?? 0, output: result.usage?.outputTokens ?? 0 }
     };
   } catch (error) {
@@ -114,6 +114,7 @@ function summarize(model: string, split: string, rows: Row[]) {
     grounded: count((r) => "grounding" in r && r.grounding.length === 0),
     rightLanguage: count((r) => "language" in r && r.language.length === 0),
     cleanFormat: count((r) => "format" in r && r.format.length === 0),
+    noDirectionClaim: count((r) => "direction" in r && r.direction.length === 0),
     errors: count((r) => "error" in r), byKind,
     tokens: { input: rows.reduce((s, r) => s + r.usage.input, 0), output: rows.reduce((s, r) => s + r.usage.output, 0) }
   };
@@ -122,13 +123,17 @@ function summarize(model: string, split: string, rows: Row[]) {
 /** Re-applies the current checks to saved replies, so a new check can be scored without asking the model again. */
 function rescore(file: string) {
   const saved = JSON.parse(readFileSync(file, "utf8")) as { summary: { model: string; split: string }; rows: Row[] };
+  const board = saved.summary.split === "real" ? REAL : SYNTHETIC;
   const rows = saved.rows.map((r) => {
     if (!("reply" in r)) return r;
     const grounding = r.decision ? groundingProblems(r.reply, r.decision) : ["check_departure was not called"];
     const language = languageProblems(r.question, r.reply);
     const format = formatProblems(r.reply);
-    const problems = [...grounding, ...language, ...format];
-    return { ...r, grounding, language, format, problems, correct: r.decisionOk && problems.length === 0 };
+    // The per-direction decisions come from the checker, run again on the saved call.
+    const call = r.calls.at(-1) as Query | undefined;
+    const direction = call ? directionProblems(r.reply, checkDeparture(call.route, call.stop, call.direction, call.date, call.trip ?? undefined, board, call.toward)) : [];
+    const problems = [...grounding, ...language, ...format, ...direction];
+    return { ...r, grounding, language, format, direction, problems, correct: r.decisionOk && problems.length === 0 };
   });
   return { summary: summarize(saved.summary.model, saved.summary.split, rows), rows };
 }
@@ -144,9 +149,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (args[0] === "--rescore") {
     for (const file of args.slice(1)) report(file, rescore(file));
   } else {
+    // Options: --kind "<kind>" asks only that kind of question, --repeat N asks each N times (for tuning on dev),
+    // --out <suffix> adds a suffix to the result file so earlier results are kept.
+    const flag = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args.splice(i, 2)[1] : undefined; };
+    const kind = flag("--kind"), repeat = Number(flag("--repeat") ?? 1), out = flag("--out");
     const [model = "anthropic:claude-opus-5-5", split = "test", limit] = args;
-    const pool = split === "real" ? realCases() : cases().filter((c) => split === "all" || c.split === split);
-    const todo = pool.slice(0, limit ? Number(limit) : undefined);
+    const pool = (split === "real" ? realCases() : cases().filter((c) => split === "all" || c.split === split)).filter((c) => !kind || c.kind === kind);
+    const once = pool.slice(0, limit ? Number(limit) : undefined);
+    const todo = repeat > 1 ? once.flatMap((c) => Array.from({ length: repeat }, (_, n) => ({ ...c, id: `${c.id}#${n + 1}` }))) : once;
     const rows: Row[] = [];
     const queue = [...todo];
     await Promise.all(Array.from({ length: 4 }, async () => {
@@ -154,6 +164,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     }));
     rows.sort((a, b) => todo.findIndex((c) => c.id === a.id) - todo.findIndex((c) => c.id === b.id));
     mkdirSync(join(HERE, "live-results"), { recursive: true });
-    report(join(HERE, "live-results", `${model.replace(/[^\w.-]+/g, "_")}-${split}.json`), { summary: summarize(model, split, rows), rows });
+    const name = [model.replace(/[^\w.-]+/g, "_"), split, kind?.replace(/\W+/g, "-"), repeat > 1 ? `x${repeat}` : "", out].filter(Boolean).join("-");
+    report(join(HERE, "live-results", `${name}.json`), { summary: summarize(model, split, rows), rows });
   }
 }

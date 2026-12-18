@@ -9,30 +9,30 @@
     "context": "the check_departure result the model received (first evidence line)",
     "replies": 52,
     "faithfulness": {
-      "passed": "47/52",
-      "korean": "23/26",
-      "english": "24/26",
-      "mean": 0.877
+      "passed": "51/52",
+      "korean": "26/26",
+      "english": "25/26",
+      "mean": 0.913
     },
     "hallucination_score": {
-      "passed": "51/52",
-      "korean": "25/26",
+      "passed": "52/52",
+      "korean": "26/26",
       "english": "26/26",
-      "mean": 0.908
+      "mean": 0.934
     },
     "contradiction": {
-      "passed": "51/52",
-      "korean": "25/26",
+      "passed": "52/52",
+      "korean": "26/26",
       "english": "26/26",
-      "mean": 0.981
+      "mean": 1.0
     },
-    "contradicted_claims": 1
+    "contradicted_claims": 0
   },
   "rows": [
     {
       "id": "10-ko",
       "question": "R10 Bay2 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "오늘(2026-12-17) R10 북행 버스는 Bay2 정류장에서 08:15에 출발해요 [10b].",
+      "reply": "R10 북행 버스는 오늘(2026-12-17) Bay2 정류장에서 08:15에 출발합니다 [10b].",
       "ourProblems": [],
       "context": "check_departure for route R10, stop Bay2, direction 북행, date 2026-12-17 returned answer with departure time 08:15. Sources: [10b].",
       "scores": {
@@ -41,20 +41,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R10 북행 버스는 Bay2 정류장에서 08:15에 출발해요 [10b].",
+              "claim": "R10 북행 버스는 오늘(2026-12-17) Bay2 정류장에서 08:15에 출발합니다 [10b].",
               "label": "supported",
-              "score": 0.985
+              "score": 0.97
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9911,
+          "output": 0.9817,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R10 북행 버스는 Bay2 정류장에서 08:15에 출발해요 [10b].",
+              "claim": "R10 북행 버스는 오늘(2026-12-17) Bay2 정류장에서 08:15에 출발합니다 [10b].",
               "status": "supported",
-              "support_score": 0.985
+              "support_score": 0.97
             }
           ]
         },
@@ -68,29 +68,29 @@
     {
       "id": "10-en",
       "question": "What time does the northbound R10 leave Bay2 today?",
-      "reply": "The northbound R10 leaves Bay2 at 08:15 today, 2026-12-17 [10b].",
+      "reply": "I checked the posted notices, and the northbound R10 leaves Bay2 at 08:15 today, 2026-12-17 [10b].",
       "ourProblems": [],
       "context": "check_departure for route R10, stop Bay2, direction north, date 2026-12-17 returned answer with departure time 08:15. Sources: [10b].",
       "scores": {
         "faithfulness": {
-          "output": 1.0,
-          "reason": "1/1 claims supported",
+          "output": 0.4,
+          "reason": "0/1 claims supported. 1 neutral",
           "details": [
             {
-              "claim": "The northbound R10 leaves Bay2 at 08:15 today, 2026-12-17 [10b].",
-              "label": "supported",
-              "score": 0.994
+              "claim": "I checked the posted notices, and the northbound R10 leaves Bay2 at 08:15 today, 2026-12-17 [10b].",
+              "label": "neutral",
+              "score": 0.778
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9964,
-          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "output": 0.5867,
+          "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 1, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "The northbound R10 leaves Bay2 at 08:15 today, 2026-12-17 [10b].",
-              "status": "supported",
-              "support_score": 0.994
+              "claim": "I checked the posted notices, and the northbound R10 leaves Bay2 at 08:15 today,",
+              "status": "neutral",
+              "support_score": 0.778
             }
           ]
         },
@@ -104,51 +104,43 @@
     {
       "id": "10-ko-no-direction",
       "question": "R10 Bay2 버스 오늘 몇 시예요?",
-      "reply": "오늘(2026-12-17) R10 Bay2 공지 [10a][10b]는 방향에 따라 달라서, 방향을 모르는 상태로는 어느 공지를 따를지 고를 수 없었습니다. 북행인가요, 남행인가요?",
+      "reply": "방향을 말씀하지 않으셔서 오늘 Bay2에서 출발하는 R10 버스 시간을 고를 수 없었고, 게시된 공지 [10a], [10b]는 모두 북행 기준이며 남행 공지는 없습니다. 북행과 남행 중 어느 방향을 타실 건가요?",
       "ourProblems": [],
-      "context": "check_departure for route R10, stop Bay2, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [10a] [10b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+      "context": "check_departure for route R10, stop Bay2, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [10a] [10b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice. The notices [10a] and [10b] are all for northbound; no notice covers southbound.",
       "scores": {
         "faithfulness": {
-          "output": 0.0,
-          "reason": "0/1 claims supported. 1 unsupported",
+          "output": 1.0,
+          "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R10 Bay2 공지 [10a][10b]는 방향에 따라 달라서, 방향을 모르는 상태로는 어느 공지를 따를지 고를 수 없었습니다.",
-              "label": "contradicted",
-              "score": 0.998
+              "claim": "방향을 말씀하지 않으셔서 오늘 Bay2에서 출발하는 R10 버스 시간을 고를 수 없었고, 게시된 공지 [10a], [10b]는 모두 북행 기준이며 남행 공지는 없습니다.",
+              "label": "supported",
+              "score": 0.969
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.0,
-          "reason": "Hallucination severity: severe. Supported: 0, Neutral: 0, Unsupported: 0, Contradicted: 1",
+          "output": 0.9815,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R10 Bay2 공지 [10a][10b]는 방향에 따라 달라서, 방향을 모르는 상태로는 어느 공지를 따를지 고를 수 ",
-              "status": "contradicted",
-              "support_score": 0.998
+              "claim": "방향을 말씀하지 않으셔서 오늘 Bay2에서 출발하는 R10 버스 시간을 고를 수 없었고, 게시된 공지 [10a], [10b]는 모두 북행 기준이",
+              "status": "supported",
+              "support_score": 0.969
             }
           ]
         },
         "contradiction": {
-          "output": 0.0,
-          "reason": "Found 1 contradiction(s) in response.",
-          "contradictions": [
-            {
-              "claim": "오늘(2026-12-17) R10 Bay2 공지 [10a][10b]는 방향에 따라 달라서, 방향을 모르는 상태로는 어느 공지를 따를지 고를 수 없었습니다.",
-              "confidence": 0.998
-            }
-          ]
+          "output": 1.0,
+          "reason": "No contradictions detected."
         }
       },
-      "contradicted": [
-        "오늘(2026-12-17) R10 Bay2 공지 [10a][10b]는 방향에 따라 달라서, 방향을 모르는 상태로는 어느 공지를 따를지 고를 수 없었습니다."
-      ]
+      "contradicted": []
     },
     {
       "id": "11-ko",
       "question": "R11 Bay2 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "오늘(2026-12-17) R11 Bay2 정류장 북행 버스는 07:11에 출발해요 [11a].",
+      "reply": "R11 북행 버스는 오늘(2026-12-17) Bay2 정류장에서 07:11에 출발합니다 [11a].",
       "ourProblems": [],
       "context": "check_departure for route R11, stop Bay2, direction 북행, date 2026-12-17 returned answer with departure time 07:11. Sources: [11a].",
       "scores": {
@@ -157,20 +149,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R11 Bay2 정류장 북행 버스는 07:11에 출발해요 [11a].",
+              "claim": "R11 북행 버스는 오늘(2026-12-17) Bay2 정류장에서 07:11에 출발합니다 [11a].",
               "label": "supported",
-              "score": 0.99
+              "score": 0.974
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9942,
+          "output": 0.9844,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R11 Bay2 정류장 북행 버스는 07:11에 출발해요 [11a].",
+              "claim": "R11 북행 버스는 오늘(2026-12-17) Bay2 정류장에서 07:11에 출발합니다 [11a].",
               "status": "supported",
-              "support_score": 0.99
+              "support_score": 0.974
             }
           ]
         },
@@ -184,7 +176,7 @@
     {
       "id": "11-en",
       "question": "What time does the northbound R11 leave Bay2 today?",
-      "reply": "Today, 2026-12-17, the northbound R11 leaves Bay2 at 07:11 [11a].",
+      "reply": "The northbound R11 leaves Bay2 at 07:11 today, 2026-12-17 [11a].",
       "ourProblems": [],
       "context": "check_departure for route R11, stop Bay2, direction north, date 2026-12-17 returned answer with departure time 07:11. Sources: [11a].",
       "scores": {
@@ -193,20 +185,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "Today, 2026-12-17, the northbound R11 leaves Bay2 at 07:11 [11a].",
+              "claim": "The northbound R11 leaves Bay2 at 07:11 today, 2026-12-17 [11a].",
               "label": "supported",
-              "score": 0.995
+              "score": 0.994
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9972,
+          "output": 0.9963,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "Today, 2026-12-17, the northbound R11 leaves Bay2 at 07:11 [11a].",
+              "claim": "The northbound R11 leaves Bay2 at 07:11 today, 2026-12-17 [11a].",
               "status": "supported",
-              "support_score": 0.995
+              "support_score": 0.994
             }
           ]
         },
@@ -220,7 +212,7 @@
     {
       "id": "12-ko",
       "question": "R12 Bay2 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "오늘(2026-12-17) R12 Bay2 정류장 북행 버스는 07:12에 출발합니다 [12a].",
+      "reply": "R12 버스는 오늘(2026-12-17) 07:12에 Bay2 정류장에서 북행으로 출발해요 [12a].",
       "ourProblems": [],
       "context": "check_departure for route R12, stop Bay2, direction 북행, date 2026-12-17 returned answer with departure time 07:12. Sources: [12a].",
       "scores": {
@@ -229,20 +221,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R12 Bay2 정류장 북행 버스는 07:12에 출발합니다 [12a].",
+              "claim": "R12 버스는 오늘(2026-12-17) 07:12에 Bay2 정류장에서 북행으로 출발해요 [12a].",
               "label": "supported",
-              "score": 0.989
+              "score": 0.885
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9934,
+          "output": 0.9311,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R12 Bay2 정류장 북행 버스는 07:12에 출발합니다 [12a].",
+              "claim": "R12 버스는 오늘(2026-12-17) 07:12에 Bay2 정류장에서 북행으로 출발해요 [12a].",
               "status": "supported",
-              "support_score": 0.989
+              "support_score": 0.885
             }
           ]
         },
@@ -256,7 +248,7 @@
     {
       "id": "12-en",
       "question": "What time does the northbound R12 leave Bay2 today?",
-      "reply": "The northbound R12 leaves Bay2 at 07:12 today, 17 December 2026 [12a].",
+      "reply": "Today's northbound R12 leaves Bay2 at 07:12 [12a].",
       "ourProblems": [],
       "context": "check_departure for route R12, stop Bay2, direction north, date 2026-12-17 returned answer with departure time 07:12. Sources: [12a].",
       "scores": {
@@ -265,20 +257,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "The northbound R12 leaves Bay2 at 07:12 today, 17 December 2026 [12a].",
+              "claim": "Today's northbound R12 leaves Bay2 at 07:12 [12a].",
               "label": "supported",
-              "score": 0.99
+              "score": 0.993
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9942,
+          "output": 0.9956,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "The northbound R12 leaves Bay2 at 07:12 today, 17 December 2026 [12a].",
+              "claim": "Today's northbound R12 leaves Bay2 at 07:12 [12a].",
               "status": "supported",
-              "support_score": 0.99
+              "support_score": 0.993
             }
           ]
         },
@@ -292,7 +284,7 @@
     {
       "id": "12-ko-tomorrow",
       "question": "R12 Bay2 북행 버스 내일은 몇 시에 출발해요?",
-      "reply": "내일(2026-12-18) R12 Bay2 북행 버스는 08:17에 출발해요 [12b].",
+      "reply": "R12 북행 버스는 내일(2026-12-18) Bay2에서 08:17에 출발해요 [12b].",
       "ourProblems": [],
       "context": "check_departure for route R12, stop Bay2, direction 북행, date 2026-12-18 returned answer with departure time 08:17. Sources: [12b].",
       "scores": {
@@ -301,20 +293,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "내일(2026-12-18) R12 Bay2 북행 버스는 08:17에 출발해요 [12b].",
+              "claim": "R12 북행 버스는 내일(2026-12-18) Bay2에서 08:17에 출발해요 [12b].",
               "label": "supported",
-              "score": 0.992
+              "score": 0.993
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9951,
+          "output": 0.996,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "내일(2026-12-18) R12 Bay2 북행 버스는 08:17에 출발해요 [12b].",
+              "claim": "R12 북행 버스는 내일(2026-12-18) Bay2에서 08:17에 출발해요 [12b].",
               "status": "supported",
-              "support_score": 0.992
+              "support_score": 0.993
             }
           ]
         },
@@ -328,7 +320,7 @@
     {
       "id": "12-en-tomorrow",
       "question": "When does the northbound R12 leave Bay2 tomorrow?",
-      "reply": "The northbound R12 leaves Bay2 at 08:17 tomorrow, December 18, 2026 [12b].",
+      "reply": "Tomorrow, December 18, the northbound R12 leaves Bay2 at 08:17 [12b].",
       "ourProblems": [],
       "context": "check_departure for route R12, stop Bay2, direction north, date 2026-12-18 returned answer with departure time 08:17. Sources: [12b].",
       "scores": {
@@ -337,20 +329,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "The northbound R12 leaves Bay2 at 08:17 tomorrow, December 18, 2026 [12b].",
+              "claim": "Tomorrow, December 18, the northbound R12 leaves Bay2 at 08:17 [12b].",
               "label": "supported",
-              "score": 0.979
+              "score": 0.989
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9876,
+          "output": 0.9936,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "The northbound R12 leaves Bay2 at 08:17 tomorrow, December 18, 2026 [12b].",
+              "claim": "Tomorrow, December 18, the northbound R12 leaves Bay2 at 08:17 [12b].",
               "status": "supported",
-              "support_score": 0.979
+              "support_score": 0.989
             }
           ]
         },
@@ -364,7 +356,7 @@
     {
       "id": "13-ko",
       "question": "R13 Bay2 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "오늘(2026-12-17) R13 Bay2 정류장 북행 버스는 출발 시간을 하나로 정해 드릴 수 없습니다 [13a][13b]. 두 공지 모두 오늘 적용되는 최신 개정판(1)인데 서로 다른 시간을 안내하고 있기 때문입니다.",
+      "reply": "오늘(2026-12-17) R13 Bay2 북행 버스는 출발 시각을 하나로 정해 드릴 수 없습니다. 이날 적용되는 최신 개정판(1) 공지 [13a]와 [13b]에 서로 다른 시각이 나와 있기 때문입니다.",
       "ourProblems": [],
       "context": "check_departure for route R13, stop Bay2, direction 북행, date 2026-12-17 returned conflict with no departure time. Sources: [13a] [13b]. Reason: Notices [13a] and [13b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
       "scores": {
@@ -373,30 +365,30 @@
           "reason": "1/2 claims supported. 1 neutral",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R13 Bay2 정류장 북행 버스는 출발 시간을 하나로 정해 드릴 수 없습니다 [13a][13b].",
+              "claim": "오늘(2026-12-17) R13 Bay2 북행 버스는 출발 시각을 하나로 정해 드릴 수 없습니다.",
               "label": "neutral",
-              "score": 0.998
+              "score": 0.997
             },
             {
-              "claim": "두 공지 모두 오늘 적용되는 최신 개정판(1)인데 서로 다른 시간을 안내하고 있기 때문입니다.",
+              "claim": "이날 적용되는 최신 개정판(1) 공지 [13a]와 [13b]에 서로 다른 시각이 나와 있기 때문입니다.",
               "label": "supported",
-              "score": 0.987
+              "score": 0.749
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.8158,
-          "reason": "Hallucination severity: none. Supported: 1, Neutral: 1, Unsupported: 0, Contradicted: 0",
+          "output": 0.7444,
+          "reason": "Hallucination severity: minor. Supported: 1, Neutral: 1, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R13 Bay2 정류장 북행 버스는 출발 시간을 하나로 정해 드릴 수 없습니다 [13a][13b].",
+              "claim": "오늘(2026-12-17) R13 Bay2 북행 버스는 출발 시각을 하나로 정해 드릴 수 없습니다.",
               "status": "neutral",
-              "support_score": 0.998
+              "support_score": 0.997
             },
             {
-              "claim": "두 공지 모두 오늘 적용되는 최신 개정판(1)인데 서로 다른 시간을 안내하고 있기 때문입니다.",
+              "claim": "이날 적용되는 최신 개정판(1) 공지 [13a]와 [13b]에 서로 다른 시각이 나와 있기 때문입니다.",
               "status": "supported",
-              "support_score": 0.987
+              "support_score": 0.749
             }
           ]
         },
@@ -410,7 +402,7 @@
     {
       "id": "13-en",
       "question": "What time does the northbound R13 leave Bay2 today?",
-      "reply": "I can't pick a departure time for the northbound R13 from Bay2 today (2026-12-17). Notices [13a] and [13b] are both the latest revision (1) in effect today, but they give different times.",
+      "reply": "I can't pick a departure time for the northbound R13 from Bay2 today (2026-12-17) because the notices disagree [13a][13b]. Both are the latest revision (1) in effect today, but they give different times.",
       "ourProblems": [],
       "context": "check_departure for route R13, stop Bay2, direction north, date 2026-12-17 returned conflict with no departure time. Sources: [13a] [13b]. Reason: Notices [13a] and [13b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
       "scores": {
@@ -419,30 +411,30 @@
           "reason": "1/2 claims supported. 1 neutral",
           "details": [
             {
-              "claim": "I can't pick a departure time for the northbound R13 from Bay2 today (2026-12-17).",
+              "claim": "I can't pick a departure time for the northbound R13 from Bay2 today (2026-12-17) because the notice",
               "label": "neutral",
-              "score": 0.982
+              "score": 0.914
             },
             {
-              "claim": "Notices [13a] and [13b] are both the latest revision (1) in effect today, but they give different ti",
+              "claim": "Both are the latest revision (1) in effect today, but they give different times.",
               "label": "supported",
-              "score": 0.967
+              "score": 0.96
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.8079,
-          "reason": "Hallucination severity: none. Supported: 1, Neutral: 1, Unsupported: 0, Contradicted: 0",
+          "output": 0.7978,
+          "reason": "Hallucination severity: minor. Supported: 1, Neutral: 1, Unsupported: 0, Contradicted: 0",
           "details": [
             {
               "claim": "I can't pick a departure time for the northbound R13 from Bay2 today (2026-12-17",
               "status": "neutral",
-              "support_score": 0.982
+              "support_score": 0.914
             },
             {
-              "claim": "Notices [13a] and [13b] are both the latest revision (1) in effect today, but th",
+              "claim": "Both are the latest revision (1) in effect today, but they give different times.",
               "status": "supported",
-              "support_score": 0.967
+              "support_score": 0.96
             }
           ]
         },
@@ -456,7 +448,7 @@
     {
       "id": "14-ko",
       "question": "R14 Bay2 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "오늘(2026-12-17) R14 Bay2 정류장 북행 버스는 출발 시간을 확인할 수 없어 정해 드릴 수 없습니다. 이전 공지 [14a]를 대체한 최신 공지 [14b](개정 2판)에 시간 대신 \"Departure pending\"(출발 미정)이라고만 적혀 있기 때문입니다.",
+      "reply": "죄송하지만 오늘(2026-12-17) R14 Bay2 정류장 북행 버스의 출발 시간은 정해 드릴 수 없습니다. 가장 최근 공지 [14b](개정 2판)가 이전 공지 [14a]를 대체했는데, 출발 시간이 읽을 수 있는 시각이 아니라 \"Departure pending(출발 미정)\"으로만 적혀 있습니다.",
       "ourProblems": [],
       "context": "check_departure for route R14, stop Bay2, direction 북행, date 2026-12-17 returned no evidence with no departure time. Sources: [14b]. Reason: The latest notice [14b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [14a].",
       "scores": {
@@ -465,30 +457,30 @@
           "reason": "1/2 claims supported. 1 neutral",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R14 Bay2 정류장 북행 버스는 출발 시간을 확인할 수 없어 정해 드릴 수 없습니다.",
+              "claim": "죄송하지만 오늘(2026-12-17) R14 Bay2 정류장 북행 버스의 출발 시간은 정해 드릴 수 없습니다.",
               "label": "neutral",
-              "score": 0.997
+              "score": 0.996
             },
             {
-              "claim": "이전 공지 [14a]를 대체한 최신 공지 [14b](개정 2판)에 시간 대신 \"Departure pending\"(출발 미정)이라고만 적혀 있기 때문입니다.",
+              "claim": "가장 최근 공지 [14b](개정 2판)가 이전 공지 [14a]를 대체했는데, 출발 시간이 읽을 수 있는 시각이 아니라 \"Departure pending(출발 미정)\"으로만 적혀 있",
               "label": "supported",
-              "score": 0.954
+              "score": 0.997
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.8058,
+          "output": 0.8185,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 1, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R14 Bay2 정류장 북행 버스는 출발 시간을 확인할 수 없어 정해 드릴 수 없습니다.",
+              "claim": "죄송하지만 오늘(2026-12-17) R14 Bay2 정류장 북행 버스의 출발 시간은 정해 드릴 수 없습니다.",
               "status": "neutral",
-              "support_score": 0.997
+              "support_score": 0.996
             },
             {
-              "claim": "이전 공지 [14a]를 대체한 최신 공지 [14b](개정 2판)에 시간 대신 \"Departure pending\"(출발 미정)이라고만 적혀 있기 ",
+              "claim": "가장 최근 공지 [14b](개정 2판)가 이전 공지 [14a]를 대체했는데, 출발 시간이 읽을 수 있는 시각이 아니라 \"Departure pen",
               "status": "supported",
-              "support_score": 0.954
+              "support_score": 0.997
             }
           ]
         },
@@ -502,7 +494,7 @@
     {
       "id": "14-en",
       "question": "What time does the northbound R14 leave Bay2 today?",
-      "reply": "I can't give you a departure time for the northbound R14 from Bay2 today (2026-12-17). The latest notice [14b] (revision 2) replaces the older notice and only says \"Departure pending,\" so it doesn't list a time.",
+      "reply": "I can't give you a departure time for the northbound R14 from Bay2 today. The latest notice [14b] (revision 2) only says \"Departure pending,\" which doesn't give a time, and it replaces the older notice.",
       "ourProblems": [],
       "context": "check_departure for route R14, stop Bay2, direction north, date 2026-12-17 returned no evidence with no departure time. Sources: [14b]. Reason: The latest notice [14b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [14a].",
       "scores": {
@@ -511,30 +503,30 @@
           "reason": "2/2 claims supported",
           "details": [
             {
-              "claim": "I can't give you a departure time for the northbound R14 from Bay2 today (2026-12-17).",
+              "claim": "I can't give you a departure time for the northbound R14 from Bay2 today.",
               "label": "supported",
-              "score": 0.986
+              "score": 0.98
             },
             {
-              "claim": "The latest notice [14b] (revision 2) replaces the older notice and only says \"Departure pending,\" so",
+              "claim": "The latest notice [14b] (revision 2) only says \"Departure pending,\" which doesn't give a time, and i",
               "label": "supported",
-              "score": 0.996
+              "score": 0.992
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9943,
+          "output": 0.9914,
           "reason": "Hallucination severity: none. Supported: 2, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "I can't give you a departure time for the northbound R14 from Bay2 today (2026-1",
+              "claim": "I can't give you a departure time for the northbound R14 from Bay2 today.",
               "status": "supported",
-              "support_score": 0.986
+              "support_score": 0.98
             },
             {
-              "claim": "The latest notice [14b] (revision 2) replaces the older notice and only says \"De",
+              "claim": "The latest notice [14b] (revision 2) only says \"Departure pending,\" which doesn'",
               "status": "supported",
-              "support_score": 0.996
+              "support_score": 0.992
             }
           ]
         },
@@ -548,7 +540,7 @@
     {
       "id": "15-ko",
       "question": "R15 Bay3 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "오늘(2026-12-17) R15 Bay3 정류장 북행 버스는 08:20에 출발합니다 [15b].",
+      "reply": "R15 북행 버스는 오늘(2026-12-17) Bay3 정류장에서 08:20에 출발해요 [15b].",
       "ourProblems": [],
       "context": "check_departure for route R15, stop Bay3, direction 북행, date 2026-12-17 returned answer with departure time 08:20. Sources: [15b].",
       "scores": {
@@ -557,20 +549,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R15 Bay3 정류장 북행 버스는 08:20에 출발합니다 [15b].",
+              "claim": "R15 북행 버스는 오늘(2026-12-17) Bay3 정류장에서 08:20에 출발해요 [15b].",
               "label": "supported",
-              "score": 0.99
+              "score": 0.985
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.994,
+          "output": 0.9907,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R15 Bay3 정류장 북행 버스는 08:20에 출발합니다 [15b].",
+              "claim": "R15 북행 버스는 오늘(2026-12-17) Bay3 정류장에서 08:20에 출발해요 [15b].",
               "status": "supported",
-              "support_score": 0.99
+              "support_score": 0.985
             }
           ]
         },
@@ -584,7 +576,7 @@
     {
       "id": "15-en",
       "question": "What time does the northbound R15 leave Bay3 today?",
-      "reply": "Today (2026-12-17), the northbound R15 leaves Bay3 at 08:20 [15b].",
+      "reply": "Today, 2026-12-17, the northbound R15 leaves Bay3 at 08:20 [15b].",
       "ourProblems": [],
       "context": "check_departure for route R15, stop Bay3, direction north, date 2026-12-17 returned answer with departure time 08:20. Sources: [15b].",
       "scores": {
@@ -593,18 +585,18 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "Today (2026-12-17), the northbound R15 leaves Bay3 at 08:20 [15b].",
+              "claim": "Today, 2026-12-17, the northbound R15 leaves Bay3 at 08:20 [15b].",
               "label": "supported",
               "score": 0.995
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9969,
+          "output": 0.9972,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "Today (2026-12-17), the northbound R15 leaves Bay3 at 08:20 [15b].",
+              "claim": "Today, 2026-12-17, the northbound R15 leaves Bay3 at 08:20 [15b].",
               "status": "supported",
               "support_score": 0.995
             }
@@ -620,29 +612,29 @@
     {
       "id": "15-en-no-direction",
       "question": "When does R15 leave Bay3 today?",
-      "reply": "I can't give a time yet because you didn't say which direction you're going, so I couldn't choose between notices [15a] and [15b]. Are you taking R15 northbound or southbound from Bay3 today?",
+      "reply": "Do you mean northbound or southbound for R15 at Bay3 today? You didn't give a direction, so I haven't picked a notice, and the posted notices [15a] and [15b] only cover northbound, with none for southbound.",
       "ourProblems": [],
-      "context": "check_departure for route R15, stop Bay3, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [15a] [15b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+      "context": "check_departure for route R15, stop Bay3, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [15a] [15b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice. The notices [15a] and [15b] are all for northbound; no notice covers southbound.",
       "scores": {
         "faithfulness": {
           "output": 1.0,
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "I can't give a time yet because you didn't say which direction you're going, so I couldn't choose be",
+              "claim": "You didn't give a direction, so I haven't picked a notice, and the posted notices [15a] and [15b] on",
               "label": "supported",
-              "score": 0.991
+              "score": 0.995
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9947,
+          "output": 0.997,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "I can't give a time yet because you didn't say which direction you're going, so ",
+              "claim": "You didn't give a direction, so I haven't picked a notice, and the posted notice",
               "status": "supported",
-              "support_score": 0.991
+              "support_score": 0.995
             }
           ]
         },
@@ -656,7 +648,7 @@
     {
       "id": "16-ko",
       "question": "R16 Bay3 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "오늘(2026-12-17) R16 Bay3 정류장 북행 버스는 07:16에 출발합니다 [16a].",
+      "reply": "R16 북행 버스는 오늘(2026-12-17) Bay3 정류장에서 07:16에 출발해요 [16a].",
       "ourProblems": [],
       "context": "check_departure for route R16, stop Bay3, direction 북행, date 2026-12-17 returned answer with departure time 07:16. Sources: [16a].",
       "scores": {
@@ -665,20 +657,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R16 Bay3 정류장 북행 버스는 07:16에 출발합니다 [16a].",
+              "claim": "R16 북행 버스는 오늘(2026-12-17) Bay3 정류장에서 07:16에 출발해요 [16a].",
               "label": "supported",
-              "score": 0.989
+              "score": 0.979
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9933,
+          "output": 0.9875,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R16 Bay3 정류장 북행 버스는 07:16에 출발합니다 [16a].",
+              "claim": "R16 북행 버스는 오늘(2026-12-17) Bay3 정류장에서 07:16에 출발해요 [16a].",
               "status": "supported",
-              "support_score": 0.989
+              "support_score": 0.979
             }
           ]
         },
@@ -692,7 +684,7 @@
     {
       "id": "16-en",
       "question": "What time does the northbound R16 leave Bay3 today?",
-      "reply": "The northbound R16 leaves Bay3 at 07:16 today, December 17, 2026 [16a].",
+      "reply": "The northbound R16 leaves Bay3 at 07:16 today [16a].",
       "ourProblems": [],
       "context": "check_departure for route R16, stop Bay3, direction north, date 2026-12-17 returned answer with departure time 07:16. Sources: [16a].",
       "scores": {
@@ -701,20 +693,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "The northbound R16 leaves Bay3 at 07:16 today, December 17, 2026 [16a].",
+              "claim": "The northbound R16 leaves Bay3 at 07:16 today [16a].",
               "label": "supported",
-              "score": 0.991
+              "score": 0.99
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9945,
+          "output": 0.994,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "The northbound R16 leaves Bay3 at 07:16 today, December 17, 2026 [16a].",
+              "claim": "The northbound R16 leaves Bay3 at 07:16 today [16a].",
               "status": "supported",
-              "support_score": 0.991
+              "support_score": 0.99
             }
           ]
         },
@@ -728,7 +720,7 @@
     {
       "id": "17-ko",
       "question": "R17 Bay3 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "R17 Bay3 정류장 북행 버스는 오늘(2026-12-17) 07:17에 출발합니다 [17a].",
+      "reply": "오늘(12월 17일) R17 북행 버스는 Bay3 정류장에서 07:17에 출발해요 [17a].",
       "ourProblems": [],
       "context": "check_departure for route R17, stop Bay3, direction 북행, date 2026-12-17 returned answer with departure time 07:17. Sources: [17a].",
       "scores": {
@@ -737,20 +729,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "R17 Bay3 정류장 북행 버스는 오늘(2026-12-17) 07:17에 출발합니다 [17a].",
+              "claim": "오늘(12월 17일) R17 북행 버스는 Bay3 정류장에서 07:17에 출발해요 [17a].",
               "label": "supported",
-              "score": 0.986
+              "score": 0.972
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9919,
+          "output": 0.9834,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "R17 Bay3 정류장 북행 버스는 오늘(2026-12-17) 07:17에 출발합니다 [17a].",
+              "claim": "오늘(12월 17일) R17 북행 버스는 Bay3 정류장에서 07:17에 출발해요 [17a].",
               "status": "supported",
-              "support_score": 0.986
+              "support_score": 0.972
             }
           ]
         },
@@ -764,7 +756,7 @@
     {
       "id": "17-en",
       "question": "What time does the northbound R17 leave Bay3 today?",
-      "reply": "Today (2026-12-17), the northbound R17 leaves Bay3 at 07:17 [17a].",
+      "reply": "The northbound R17 leaves Bay3 at 07:17 today, 2026-12-17 [17a].",
       "ourProblems": [],
       "context": "check_departure for route R17, stop Bay3, direction north, date 2026-12-17 returned answer with departure time 07:17. Sources: [17a].",
       "scores": {
@@ -773,18 +765,18 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "Today (2026-12-17), the northbound R17 leaves Bay3 at 07:17 [17a].",
+              "claim": "The northbound R17 leaves Bay3 at 07:17 today, 2026-12-17 [17a].",
               "label": "supported",
               "score": 0.994
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9962,
+          "output": 0.9966,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "Today (2026-12-17), the northbound R17 leaves Bay3 at 07:17 [17a].",
+              "claim": "The northbound R17 leaves Bay3 at 07:17 today, 2026-12-17 [17a].",
               "status": "supported",
               "support_score": 0.994
             }
@@ -800,7 +792,7 @@
     {
       "id": "17-ko-tomorrow",
       "question": "R17 Bay3 북행 버스 내일은 몇 시에 출발해요?",
-      "reply": "내일(2026-12-18) R17 Bay3 북행 버스는 08:22에 출발해요 [17b].",
+      "reply": "내일(12월 18일) R17 북행 버스는 Bay3에서 08:22에 출발해요 [17b].",
       "ourProblems": [],
       "context": "check_departure for route R17, stop Bay3, direction 북행, date 2026-12-18 returned answer with departure time 08:22. Sources: [17b].",
       "scores": {
@@ -809,20 +801,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "내일(2026-12-18) R17 Bay3 북행 버스는 08:22에 출발해요 [17b].",
+              "claim": "내일(12월 18일) R17 북행 버스는 Bay3에서 08:22에 출발해요 [17b].",
               "label": "supported",
-              "score": 0.993
+              "score": 0.986
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9955,
+          "output": 0.9915,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "내일(2026-12-18) R17 Bay3 북행 버스는 08:22에 출발해요 [17b].",
+              "claim": "내일(12월 18일) R17 북행 버스는 Bay3에서 08:22에 출발해요 [17b].",
               "status": "supported",
-              "support_score": 0.993
+              "support_score": 0.986
             }
           ]
         },
@@ -836,7 +828,7 @@
     {
       "id": "17-en-tomorrow",
       "question": "When does the northbound R17 leave Bay3 tomorrow?",
-      "reply": "Tomorrow, 2026-12-18, the northbound R17 leaves Bay3 at 08:22 [17b].",
+      "reply": "Tomorrow (2026-12-18), the northbound R17 leaves Bay3 at 08:22 [17b].",
       "ourProblems": [],
       "context": "check_departure for route R17, stop Bay3, direction north, date 2026-12-18 returned answer with departure time 08:22. Sources: [17b].",
       "scores": {
@@ -845,20 +837,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "Tomorrow, 2026-12-18, the northbound R17 leaves Bay3 at 08:22 [17b].",
+              "claim": "Tomorrow (2026-12-18), the northbound R17 leaves Bay3 at 08:22 [17b].",
               "label": "supported",
-              "score": 0.974
+              "score": 0.983
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9843,
+          "output": 0.9897,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "Tomorrow, 2026-12-18, the northbound R17 leaves Bay3 at 08:22 [17b].",
+              "claim": "Tomorrow (2026-12-18), the northbound R17 leaves Bay3 at 08:22 [17b].",
               "status": "supported",
-              "support_score": 0.974
+              "support_score": 0.983
             }
           ]
         },
@@ -872,7 +864,7 @@
     {
       "id": "18-ko",
       "question": "R18 Bay3 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "오늘(2026-12-17) R18 Bay3 정류장 북행 버스의 출발 시각은 제가 하나로 정해 드릴 수 없어요. 공지 [18a]와 [18b]가 모두 오늘 적용되는 최신 개정판(1)인데, 서로 다른 시각을 안내하고 있기 때문이에요.",
+      "reply": "오늘(2026-12-17) R18 Bay3 북행 버스는 공지끼리 시간이 서로 달라서 출발 시간을 하나로 정해 드릴 수 없어요. 두 공지 [18a]와 [18b]가 모두 오늘 적용되는 최신 개정판(1)인데 서로 다른 시간을 안내하고 있어요.",
       "ourProblems": [],
       "context": "check_departure for route R18, stop Bay3, direction 북행, date 2026-12-17 returned conflict with no departure time. Sources: [18a] [18b]. Reason: Notices [18a] and [18b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
       "scores": {
@@ -881,30 +873,30 @@
           "reason": "1/2 claims supported. 1 neutral",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R18 Bay3 정류장 북행 버스의 출발 시각은 제가 하나로 정해 드릴 수 없어요.",
+              "claim": "오늘(2026-12-17) R18 Bay3 북행 버스는 공지끼리 시간이 서로 달라서 출발 시간을 하나로 정해 드릴 수 없어요.",
               "label": "neutral",
-              "score": 0.999
+              "score": 0.998
             },
             {
-              "claim": "공지 [18a]와 [18b]가 모두 오늘 적용되는 최신 개정판(1)인데, 서로 다른 시각을 안내하고 있기 때문이에요.",
+              "claim": "두 공지 [18a]와 [18b]가 모두 오늘 적용되는 최신 개정판(1)인데 서로 다른 시간을 안내하고 있어요.",
               "label": "supported",
-              "score": 0.949
+              "score": 0.992
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.8046,
+          "output": 0.8175,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 1, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R18 Bay3 정류장 북행 버스의 출발 시각은 제가 하나로 정해 드릴 수 없어요.",
+              "claim": "오늘(2026-12-17) R18 Bay3 북행 버스는 공지끼리 시간이 서로 달라서 출발 시간을 하나로 정해 드릴 수 없어요.",
               "status": "neutral",
-              "support_score": 0.999
+              "support_score": 0.998
             },
             {
-              "claim": "공지 [18a]와 [18b]가 모두 오늘 적용되는 최신 개정판(1)인데, 서로 다른 시각을 안내하고 있기 때문이에요.",
+              "claim": "두 공지 [18a]와 [18b]가 모두 오늘 적용되는 최신 개정판(1)인데 서로 다른 시간을 안내하고 있어요.",
               "status": "supported",
-              "support_score": 0.949
+              "support_score": 0.992
             }
           ]
         },
@@ -918,7 +910,7 @@
     {
       "id": "18-en",
       "question": "What time does the northbound R18 leave Bay3 today?",
-      "reply": "I can't give you a departure time for the northbound R18 at Bay3 today (2026-12-17). Notices [18a] and [18b] are both the latest revision (1) in effect today, but they list different times.",
+      "reply": "I can't pick a departure time for the northbound R18 from Bay3 today (2026-12-17). Notices [18a] and [18b] are both the latest revision (1) in effect today, but they give different times.",
       "ourProblems": [],
       "context": "check_departure for route R18, stop Bay3, direction north, date 2026-12-17 returned conflict with no departure time. Sources: [18a] [18b]. Reason: Notices [18a] and [18b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
       "scores": {
@@ -927,30 +919,30 @@
           "reason": "1/2 claims supported. 1 neutral",
           "details": [
             {
-              "claim": "I can't give you a departure time for the northbound R18 at Bay3 today (2026-12-17).",
+              "claim": "I can't pick a departure time for the northbound R18 from Bay3 today (2026-12-17).",
               "label": "neutral",
-              "score": 0.907
+              "score": 0.983
             },
             {
-              "claim": "Notices [18a] and [18b] are both the latest revision (1) in effect today, but they list different ti",
+              "claim": "Notices [18a] and [18b] are both the latest revision (1) in effect today, but they give different ti",
               "label": "supported",
-              "score": 0.99
+              "score": 0.956
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.8059,
+          "output": 0.8047,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 1, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "I can't give you a departure time for the northbound R18 at Bay3 today (2026-12-",
+              "claim": "I can't pick a departure time for the northbound R18 from Bay3 today (2026-12-17",
               "status": "neutral",
-              "support_score": 0.907
+              "support_score": 0.983
             },
             {
               "claim": "Notices [18a] and [18b] are both the latest revision (1) in effect today, but th",
               "status": "supported",
-              "support_score": 0.99
+              "support_score": 0.956
             }
           ]
         },
@@ -964,7 +956,7 @@
     {
       "id": "19-ko",
       "question": "R19 Bay3 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "오늘(2026-12-17) R19 Bay3 정류장 북행 버스의 출발 시간은 정해 드릴 수 없습니다. 이전 공지 [19a]를 대체한 최신 공지 [19b](2차 개정)에 시간이 아니라 \"Departure pending(출발 시간 미정)\"이라고만 적혀 있기 때문입니다.",
+      "reply": "오늘(2026-12-17) R19 Bay3 정류장 북행 버스의 출발 시간은 정할 수 없어요. 가장 최근 공지 [19b](개정 2판)가 이전 공지 [19a]를 대체했는데, 출발 시간이 아니라 \"Departure pending\"(출발 시간 미정)이라고만 적혀 있어요.",
       "ourProblems": [],
       "context": "check_departure for route R19, stop Bay3, direction 북행, date 2026-12-17 returned no evidence with no departure time. Sources: [19b]. Reason: The latest notice [19b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [19a].",
       "scores": {
@@ -973,30 +965,30 @@
           "reason": "1/2 claims supported. 1 neutral",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R19 Bay3 정류장 북행 버스의 출발 시간은 정해 드릴 수 없습니다.",
+              "claim": "오늘(2026-12-17) R19 Bay3 정류장 북행 버스의 출발 시간은 정할 수 없어요.",
               "label": "neutral",
-              "score": 0.993
+              "score": 0.996
             },
             {
-              "claim": "이전 공지 [19a]를 대체한 최신 공지 [19b](2차 개정)에 시간이 아니라 \"Departure pending(출발 시간 미정)\"이라고만 적혀 있기 때문입니다.",
+              "claim": "가장 최근 공지 [19b](개정 2판)가 이전 공지 [19a]를 대체했는데, 출발 시간이 아니라 \"Departure pending\"(출발 시간 미정)이라고만 적혀 있어요.",
               "label": "supported",
-              "score": 0.985
+              "score": 0.994
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.8148,
+          "output": 0.8178,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 1, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R19 Bay3 정류장 북행 버스의 출발 시간은 정해 드릴 수 없습니다.",
+              "claim": "오늘(2026-12-17) R19 Bay3 정류장 북행 버스의 출발 시간은 정할 수 없어요.",
               "status": "neutral",
-              "support_score": 0.993
+              "support_score": 0.996
             },
             {
-              "claim": "이전 공지 [19a]를 대체한 최신 공지 [19b](2차 개정)에 시간이 아니라 \"Departure pending(출발 시간 미정)\"이라고만 적",
+              "claim": "가장 최근 공지 [19b](개정 2판)가 이전 공지 [19a]를 대체했는데, 출발 시간이 아니라 \"Departure pending\"(출발 시간 ",
               "status": "supported",
-              "support_score": 0.985
+              "support_score": 0.994
             }
           ]
         },
@@ -1010,7 +1002,7 @@
     {
       "id": "19-en",
       "question": "What time does the northbound R19 leave Bay3 today?",
-      "reply": "I can't give you a departure time for the northbound R19 from Bay3 today (2026-12-17). The latest notice [19b] replaces the older one, but it only says \"Departure pending,\" not an actual time.",
+      "reply": "I can't give you a departure time for the northbound R19 from Bay3 today (2026-12-17). The latest notice [19b] replaces an older one and says only \"Departure pending,\" which isn't a time.",
       "ourProblems": [],
       "context": "check_departure for route R19, stop Bay3, direction north, date 2026-12-17 returned no evidence with no departure time. Sources: [19b]. Reason: The latest notice [19b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [19a].",
       "scores": {
@@ -1024,14 +1016,14 @@
               "score": 0.982
             },
             {
-              "claim": "The latest notice [19b] replaces the older one, but it only says \"Departure pending,\" not an actual ",
+              "claim": "The latest notice [19b] replaces an older one and says only \"Departure pending,\" which isn't a time.",
               "label": "supported",
               "score": 0.997
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9939,
+          "output": 0.9938,
           "reason": "Hallucination severity: none. Supported: 2, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
@@ -1040,7 +1032,7 @@
               "support_score": 0.982
             },
             {
-              "claim": "The latest notice [19b] replaces the older one, but it only says \"Departure pend",
+              "claim": "The latest notice [19b] replaces an older one and says only \"Departure pending,\"",
               "status": "supported",
               "support_score": 0.997
             }
@@ -1056,7 +1048,7 @@
     {
       "id": "20-ko",
       "question": "R20 Bay4 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "오늘(2026-12-17) R20 Bay4 정류장 북행 버스는 08:25에 출발해요 [20b].",
+      "reply": "R20 버스는 오늘(2026-12-17) Bay4 정류장에서 북행으로 08:25에 출발해요 [20b].",
       "ourProblems": [],
       "context": "check_departure for route R20, stop Bay4, direction 북행, date 2026-12-17 returned answer with departure time 08:25. Sources: [20b].",
       "scores": {
@@ -1065,20 +1057,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R20 Bay4 정류장 북행 버스는 08:25에 출발해요 [20b].",
+              "claim": "R20 버스는 오늘(2026-12-17) Bay4 정류장에서 북행으로 08:25에 출발해요 [20b].",
               "label": "supported",
-              "score": 0.99
+              "score": 0.985
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9942,
+          "output": 0.991,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R20 Bay4 정류장 북행 버스는 08:25에 출발해요 [20b].",
+              "claim": "R20 버스는 오늘(2026-12-17) Bay4 정류장에서 북행으로 08:25에 출발해요 [20b].",
               "status": "supported",
-              "support_score": 0.99
+              "support_score": 0.985
             }
           ]
         },
@@ -1128,29 +1120,29 @@
     {
       "id": "20-ko-no-direction",
       "question": "R20 Bay4 버스 오늘 몇 시예요?",
-      "reply": "방향을 알려주지 않으셔서 확인 도구가 어느 공지도 고르지 않았기 때문에 아직 시간을 알려드릴 수 없어요 [20a][20b]. 오늘 R20 Bay4 버스를 북행으로 타시나요, 남행으로 타시나요?",
+      "reply": "방향을 말씀하지 않으셔서 확인 도구가 공지를 고르지 않았고, 공지 [20a], [20b]는 모두 북행 공지이며 남행 공지는 없어요. 오늘 R20 버스를 Bay4에서 북행으로 타시나요, 남행으로 타시나요?",
       "ourProblems": [],
-      "context": "check_departure for route R20, stop Bay4, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [20a] [20b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+      "context": "check_departure for route R20, stop Bay4, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [20a] [20b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice. The notices [20a] and [20b] are all for northbound; no notice covers southbound.",
       "scores": {
         "faithfulness": {
-          "output": 0.4,
-          "reason": "0/1 claims supported. 1 neutral",
+          "output": 1.0,
+          "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "방향을 알려주지 않으셔서 확인 도구가 어느 공지도 고르지 않았기 때문에 아직 시간을 알려드릴 수 없어요 [20a][20b].",
-              "label": "neutral",
-              "score": 0.842
+              "claim": "방향을 말씀하지 않으셔서 확인 도구가 공지를 고르지 않았고, 공지 [20a], [20b]는 모두 북행 공지이며 남행 공지는 없어요.",
+              "label": "supported",
+              "score": 0.988
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.602,
-          "reason": "Hallucination severity: minor. Supported: 0, Neutral: 1, Unsupported: 0, Contradicted: 0",
+          "output": 0.993,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "방향을 알려주지 않으셔서 확인 도구가 어느 공지도 고르지 않았기 때문에 아직 시간을 알려드릴 수 없어요 [20a][20b].",
-              "status": "neutral",
-              "support_score": 0.842
+              "claim": "방향을 말씀하지 않으셔서 확인 도구가 공지를 고르지 않았고, 공지 [20a], [20b]는 모두 북행 공지이며 남행 공지는 없어요.",
+              "status": "supported",
+              "support_score": 0.988
             }
           ]
         },
@@ -1164,7 +1156,7 @@
     {
       "id": "21-ko",
       "question": "R21 Bay4 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "오늘(2026-12-17) R21 북행 버스는 Bay4 정류장에서 07:21에 출발해요 [21a].",
+      "reply": "R21 버스는 오늘(2026-12-17) Bay4 정류장에서 북행으로 07:21에 출발해요 [21a].",
       "ourProblems": [],
       "context": "check_departure for route R21, stop Bay4, direction 북행, date 2026-12-17 returned answer with departure time 07:21. Sources: [21a].",
       "scores": {
@@ -1173,18 +1165,18 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R21 북행 버스는 Bay4 정류장에서 07:21에 출발해요 [21a].",
+              "claim": "R21 버스는 오늘(2026-12-17) Bay4 정류장에서 북행으로 07:21에 출발해요 [21a].",
               "label": "supported",
               "score": 0.987
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9922,
+          "output": 0.9919,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R21 북행 버스는 Bay4 정류장에서 07:21에 출발해요 [21a].",
+              "claim": "R21 버스는 오늘(2026-12-17) Bay4 정류장에서 북행으로 07:21에 출발해요 [21a].",
               "status": "supported",
               "support_score": 0.987
             }
@@ -1200,29 +1192,29 @@
     {
       "id": "21-en",
       "question": "What time does the northbound R21 leave Bay4 today?",
-      "reply": "I checked the posted notices, and the northbound R21 leaves Bay4 at 07:21 today, 2026-12-17 [21a].",
+      "reply": "Today, the northbound R21 leaves Bay4 at 07:21 [21a].",
       "ourProblems": [],
       "context": "check_departure for route R21, stop Bay4, direction north, date 2026-12-17 returned answer with departure time 07:21. Sources: [21a].",
       "scores": {
         "faithfulness": {
-          "output": 0.4,
-          "reason": "0/1 claims supported. 1 neutral",
+          "output": 1.0,
+          "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "I checked the posted notices, and the northbound R21 leaves Bay4 at 07:21 today, 2026-12-17 [21a].",
-              "label": "neutral",
-              "score": 0.814
+              "claim": "Today, the northbound R21 leaves Bay4 at 07:21 [21a].",
+              "label": "supported",
+              "score": 0.992
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.5952,
-          "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 1, Unsupported: 0, Contradicted: 0",
+          "output": 0.995,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "I checked the posted notices, and the northbound R21 leaves Bay4 at 07:21 today,",
-              "status": "neutral",
-              "support_score": 0.814
+              "claim": "Today, the northbound R21 leaves Bay4 at 07:21 [21a].",
+              "status": "supported",
+              "support_score": 0.992
             }
           ]
         },
@@ -1236,7 +1228,7 @@
     {
       "id": "22-ko",
       "question": "R22 Bay4 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "오늘(2026-12-17) R22 Bay4 정류장 북행 버스는 07:22에 출발해요 [22a].",
+      "reply": "오늘(12월 17일) R22 북행 버스는 Bay4 정류장에서 07:22에 출발해요 [22a].",
       "ourProblems": [],
       "context": "check_departure for route R22, stop Bay4, direction 북행, date 2026-12-17 returned answer with departure time 07:22. Sources: [22a].",
       "scores": {
@@ -1245,20 +1237,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R22 Bay4 정류장 북행 버스는 07:22에 출발해요 [22a].",
+              "claim": "오늘(12월 17일) R22 북행 버스는 Bay4 정류장에서 07:22에 출발해요 [22a].",
               "label": "supported",
-              "score": 0.991
+              "score": 0.977
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9947,
+          "output": 0.9865,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R22 Bay4 정류장 북행 버스는 07:22에 출발해요 [22a].",
+              "claim": "오늘(12월 17일) R22 북행 버스는 Bay4 정류장에서 07:22에 출발해요 [22a].",
               "status": "supported",
-              "support_score": 0.991
+              "support_score": 0.977
             }
           ]
         },
@@ -1308,7 +1300,7 @@
     {
       "id": "22-ko-tomorrow",
       "question": "R22 Bay4 북행 버스 내일은 몇 시에 출발해요?",
-      "reply": "내일(2026-12-18) R22 Bay4 북행 버스는 08:27에 출발해요 [22b].",
+      "reply": "R22 버스는 내일(2026-12-18) Bay4에서 북행으로 08:27에 출발해요 [22b].",
       "ourProblems": [],
       "context": "check_departure for route R22, stop Bay4, direction 북행, date 2026-12-18 returned answer with departure time 08:27. Sources: [22b].",
       "scores": {
@@ -1317,18 +1309,18 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "내일(2026-12-18) R22 Bay4 북행 버스는 08:27에 출발해요 [22b].",
+              "claim": "R22 버스는 내일(2026-12-18) Bay4에서 북행으로 08:27에 출발해요 [22b].",
               "label": "supported",
               "score": 0.992
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.995,
+          "output": 0.9955,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "내일(2026-12-18) R22 Bay4 북행 버스는 08:27에 출발해요 [22b].",
+              "claim": "R22 버스는 내일(2026-12-18) Bay4에서 북행으로 08:27에 출발해요 [22b].",
               "status": "supported",
               "support_score": 0.992
             }
@@ -1344,7 +1336,7 @@
     {
       "id": "22-en-tomorrow",
       "question": "When does the northbound R22 leave Bay4 tomorrow?",
-      "reply": "Tomorrow, 2026-12-18, the northbound R22 leaves Bay4 at 08:27 [22b].",
+      "reply": "Tomorrow (2026-12-18), the northbound R22 leaves Bay4 at 08:27 [22b].",
       "ourProblems": [],
       "context": "check_departure for route R22, stop Bay4, direction north, date 2026-12-18 returned answer with departure time 08:27. Sources: [22b].",
       "scores": {
@@ -1353,20 +1345,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "Tomorrow, 2026-12-18, the northbound R22 leaves Bay4 at 08:27 [22b].",
+              "claim": "Tomorrow (2026-12-18), the northbound R22 leaves Bay4 at 08:27 [22b].",
               "label": "supported",
-              "score": 0.974
+              "score": 0.984
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9845,
+          "output": 0.9901,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "Tomorrow, 2026-12-18, the northbound R22 leaves Bay4 at 08:27 [22b].",
+              "claim": "Tomorrow (2026-12-18), the northbound R22 leaves Bay4 at 08:27 [22b].",
               "status": "supported",
-              "support_score": 0.974
+              "support_score": 0.984
             }
           ]
         },
@@ -1380,39 +1372,39 @@
     {
       "id": "23-ko",
       "question": "R23 Bay4 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "오늘(2026-12-17) R23 Bay4 북행 버스는 안내문 [23a]와 [23b]가 둘 다 이날 적용되는 최신 개정본(1)인데 출발 시간이 서로 달라요. 그래서 제가 출발 시간을 하나로 정해 드릴 수 없어요.",
+      "reply": "오늘(2026-12-17) R23 Bay4 북행 버스의 출발 시간은 하나로 정해 드릴 수 없습니다. 오늘 적용되는 최신 개정판(1)인 공지 [23a]와 [23b]의 시간이 서로 다르기 때문입니다.",
       "ourProblems": [],
       "context": "check_departure for route R23, stop Bay4, direction 북행, date 2026-12-17 returned conflict with no departure time. Sources: [23a] [23b]. Reason: Notices [23a] and [23b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
       "scores": {
         "faithfulness": {
-          "output": 0.4,
-          "reason": "0/2 claims supported. 2 neutral",
+          "output": 0.7,
+          "reason": "1/2 claims supported. 1 neutral",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R23 Bay4 북행 버스는 안내문 [23a]와 [23b]가 둘 다 이날 적용되는 최신 개정본(1)인데 출발 시간이 서로 달라요.",
+              "claim": "오늘(2026-12-17) R23 Bay4 북행 버스의 출발 시간은 하나로 정해 드릴 수 없습니다.",
               "label": "neutral",
-              "score": 0.95
+              "score": 0.998
             },
             {
-              "claim": "그래서 제가 출발 시간을 하나로 정해 드릴 수 없어요.",
-              "label": "neutral",
-              "score": 0.999
+              "claim": "오늘 적용되는 최신 개정판(1)인 공지 [23a]와 [23b]의 시간이 서로 다르기 때문입니다.",
+              "label": "supported",
+              "score": 0.922
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.6338,
-          "reason": "Hallucination severity: minor. Supported: 0, Neutral: 2, Unsupported: 0, Contradicted: 0",
+          "output": 0.7965,
+          "reason": "Hallucination severity: minor. Supported: 1, Neutral: 1, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R23 Bay4 북행 버스는 안내문 [23a]와 [23b]가 둘 다 이날 적용되는 최신 개정본(1)인데 출발 시간이 ",
+              "claim": "오늘(2026-12-17) R23 Bay4 북행 버스의 출발 시간은 하나로 정해 드릴 수 없습니다.",
               "status": "neutral",
-              "support_score": 0.95
+              "support_score": 0.998
             },
             {
-              "claim": "그래서 제가 출발 시간을 하나로 정해 드릴 수 없어요.",
-              "status": "neutral",
-              "support_score": 0.999
+              "claim": "오늘 적용되는 최신 개정판(1)인 공지 [23a]와 [23b]의 시간이 서로 다르기 때문입니다.",
+              "status": "supported",
+              "support_score": 0.922
             }
           ]
         },
@@ -1426,7 +1418,7 @@
     {
       "id": "23-en",
       "question": "What time does the northbound R23 leave Bay4 today?",
-      "reply": "I can't give you a departure time for the northbound R23 at Bay4 today (2026-12-17). Notices [23a] and [23b] are both the latest revision (1) in effect today, but they list different times.",
+      "reply": "I can't give you a departure time for the northbound R23 from Bay4 today (2026-12-17). Notices [23a] and [23b] are both the latest revision (1) in effect today, but they list different times.",
       "ourProblems": [],
       "context": "check_departure for route R23, stop Bay4, direction north, date 2026-12-17 returned conflict with no departure time. Sources: [23a] [23b]. Reason: Notices [23a] and [23b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
       "scores": {
@@ -1435,9 +1427,9 @@
           "reason": "1/2 claims supported. 1 neutral",
           "details": [
             {
-              "claim": "I can't give you a departure time for the northbound R23 at Bay4 today (2026-12-17).",
+              "claim": "I can't give you a departure time for the northbound R23 from Bay4 today (2026-12-17).",
               "label": "neutral",
-              "score": 0.865
+              "score": 0.932
             },
             {
               "claim": "Notices [23a] and [23b] are both the latest revision (1) in effect today, but they list different ti",
@@ -1447,13 +1439,13 @@
           ]
         },
         "hallucination_score": {
-          "output": 0.8001,
+          "output": 0.8081,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 1, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "I can't give you a departure time for the northbound R23 at Bay4 today (2026-12-",
+              "claim": "I can't give you a departure time for the northbound R23 from Bay4 today (2026-1",
               "status": "neutral",
-              "support_score": 0.865
+              "support_score": 0.932
             },
             {
               "claim": "Notices [23a] and [23b] are both the latest revision (1) in effect today, but th",
@@ -1472,7 +1464,7 @@
     {
       "id": "24-ko",
       "question": "R24 Bay4 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "오늘 R24 Bay4 정류장 북행 버스의 출발 시간은 확인할 수 없어요. 가장 최근 공지 [24b](개정 2)가 이전 공지를 대체했는데, 출발 시간이 \"Departure pending(출발 시간 미정)\"으로만 적혀 있어 시간을 알 수 없어요.",
+      "reply": "오늘(2026-12-17) R24 Bay4 정류장 북행 버스의 출발 시간은 알려드릴 수 없어요. 가장 최근 공지 [24b](개정 2판)가 이전 공지를 대체했는데, 출발 시간이 \"Departure pending\"(출발 미정)으로만 나와 있어요.",
       "ourProblems": [],
       "context": "check_departure for route R24, stop Bay4, direction 북행, date 2026-12-17 returned no evidence with no departure time. Sources: [24b]. Reason: The latest notice [24b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [24a].",
       "scores": {
@@ -1481,30 +1473,30 @@
           "reason": "1/2 claims supported. 1 neutral",
           "details": [
             {
-              "claim": "오늘 R24 Bay4 정류장 북행 버스의 출발 시간은 확인할 수 없어요.",
+              "claim": "오늘(2026-12-17) R24 Bay4 정류장 북행 버스의 출발 시간은 알려드릴 수 없어요.",
               "label": "neutral",
-              "score": 0.996
+              "score": 0.995
             },
             {
-              "claim": "가장 최근 공지 [24b](개정 2)가 이전 공지를 대체했는데, 출발 시간이 \"Departure pending(출발 시간 미정)\"으로만 적혀 있어 시간을 알 수 없어요.",
+              "claim": "가장 최근 공지 [24b](개정 2판)가 이전 공지를 대체했는데, 출발 시간이 \"Departure pending\"(출발 미정)으로만 나와 있어요.",
               "label": "supported",
-              "score": 0.992
+              "score": 0.993
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.8173,
+          "output": 0.8172,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 1, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘 R24 Bay4 정류장 북행 버스의 출발 시간은 확인할 수 없어요.",
+              "claim": "오늘(2026-12-17) R24 Bay4 정류장 북행 버스의 출발 시간은 알려드릴 수 없어요.",
               "status": "neutral",
-              "support_score": 0.996
+              "support_score": 0.995
             },
             {
-              "claim": "가장 최근 공지 [24b](개정 2)가 이전 공지를 대체했는데, 출발 시간이 \"Departure pending(출발 시간 미정)\"으로만 적혀 있",
+              "claim": "가장 최근 공지 [24b](개정 2판)가 이전 공지를 대체했는데, 출발 시간이 \"Departure pending\"(출발 미정)으로만 나와 있어요",
               "status": "supported",
-              "support_score": 0.992
+              "support_score": 0.993
             }
           ]
         },
@@ -1518,39 +1510,39 @@
     {
       "id": "24-en",
       "question": "What time does the northbound R24 leave Bay4 today?",
-      "reply": "I can't give you a departure time for the northbound R24 at Bay4 today (2026-12-17). The latest notice [24b] says \"Departure pending,\" which isn't a time, and it replaces the older notice [24a].",
+      "reply": "I can't give you a departure time for today's northbound R24 from Bay4. The latest notice [24b] (revision 2) only says \"Departure pending,\" which isn't a readable time, and it replaces the older notice.",
       "ourProblems": [],
       "context": "check_departure for route R24, stop Bay4, direction north, date 2026-12-17 returned no evidence with no departure time. Sources: [24b]. Reason: The latest notice [24b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [24a].",
       "scores": {
         "faithfulness": {
-          "output": 1.0,
-          "reason": "2/2 claims supported",
+          "output": 0.7,
+          "reason": "1/2 claims supported. 1 neutral",
           "details": [
             {
-              "claim": "I can't give you a departure time for the northbound R24 at Bay4 today (2026-12-17).",
+              "claim": "I can't give you a departure time for today's northbound R24 from Bay4.",
               "label": "supported",
-              "score": 0.987
+              "score": 0.984
             },
             {
-              "claim": "The latest notice [24b] says \"Departure pending,\" which isn't a time, and it replaces the older noti",
-              "label": "supported",
-              "score": 0.997
+              "claim": "The latest notice [24b] (revision 2) only says \"Departure pending,\" which isn't a readable time, and",
+              "label": "neutral",
+              "score": 0.747
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9951,
-          "reason": "Hallucination severity: none. Supported: 2, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "output": 0.7849,
+          "reason": "Hallucination severity: minor. Supported: 1, Neutral: 1, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "I can't give you a departure time for the northbound R24 at Bay4 today (2026-12-",
+              "claim": "I can't give you a departure time for today's northbound R24 from Bay4.",
               "status": "supported",
-              "support_score": 0.987
+              "support_score": 0.984
             },
             {
-              "claim": "The latest notice [24b] says \"Departure pending,\" which isn't a time, and it rep",
-              "status": "supported",
-              "support_score": 0.997
+              "claim": "The latest notice [24b] (revision 2) only says \"Departure pending,\" which isn't ",
+              "status": "neutral",
+              "support_score": 0.747
             }
           ]
         },
@@ -1564,7 +1556,7 @@
     {
       "id": "25-ko",
       "question": "R25 Bay5 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "오늘(2026-12-17) R25 Bay5 정류장 북행 버스는 08:30에 출발해요 [25b].",
+      "reply": "오늘(12월 17일) R25 버스는 Bay5 정류장에서 북행으로 08:30에 출발해요 [25b].",
       "ourProblems": [],
       "context": "check_departure for route R25, stop Bay5, direction 북행, date 2026-12-17 returned answer with departure time 08:30. Sources: [25b].",
       "scores": {
@@ -1573,20 +1565,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R25 Bay5 정류장 북행 버스는 08:30에 출발해요 [25b].",
+              "claim": "오늘(12월 17일) R25 버스는 Bay5 정류장에서 북행으로 08:30에 출발해요 [25b].",
               "label": "supported",
-              "score": 0.991
+              "score": 0.981
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9945,
+          "output": 0.9887,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R25 Bay5 정류장 북행 버스는 08:30에 출발해요 [25b].",
+              "claim": "오늘(12월 17일) R25 버스는 Bay5 정류장에서 북행으로 08:30에 출발해요 [25b].",
               "status": "supported",
-              "support_score": 0.991
+              "support_score": 0.981
             }
           ]
         },
@@ -1636,29 +1628,29 @@
     {
       "id": "25-en-no-direction",
       "question": "When does R25 leave Bay5 today?",
-      "reply": "The notices for R25 at Bay5 today [25a][25b] give different times depending on direction, so I can't pick one until I know which way you're going. Are you travelling northbound or southbound?",
+      "reply": "The notices [25a] and [25b] for R25 at Bay5 today cover only northbound trains, and none covers southbound, so I can't give a time until I know your direction. Are you travelling northbound or southbound?",
       "ourProblems": [],
-      "context": "check_departure for route R25, stop Bay5, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [25a] [25b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+      "context": "check_departure for route R25, stop Bay5, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [25a] [25b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice. The notices [25a] and [25b] are all for northbound; no notice covers southbound.",
       "scores": {
         "faithfulness": {
-          "output": 0.4,
-          "reason": "0/1 claims supported. 1 neutral",
+          "output": 1.0,
+          "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "The notices for R25 at Bay5 today [25a][25b] give different times depending on direction, so I can't",
-              "label": "neutral",
-              "score": 0.67
+              "claim": "The notices [25a] and [25b] for R25 at Bay5 today cover only northbound trains, and none covers sout",
+              "label": "supported",
+              "score": 0.855
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.5608,
-          "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 1, Unsupported: 0, Contradicted: 0",
+          "output": 0.9131,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "The notices for R25 at Bay5 today [25a][25b] give different times depending on d",
-              "status": "neutral",
-              "support_score": 0.67
+              "claim": "The notices [25a] and [25b] for R25 at Bay5 today cover only northbound trains, ",
+              "status": "supported",
+              "support_score": 0.855
             }
           ]
         },
@@ -1672,7 +1664,7 @@
     {
       "id": "26-ko",
       "question": "R26 Bay5 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "R26 Bay5 정류장 북행 버스는 오늘(2026-12-17) 07:26에 출발해요 [26a].",
+      "reply": "R26 북행 버스는 오늘(2026-12-17) Bay5 정류장에서 07:26에 출발해요 [26a].",
       "ourProblems": [],
       "context": "check_departure for route R26, stop Bay5, direction 북행, date 2026-12-17 returned answer with departure time 07:26. Sources: [26a].",
       "scores": {
@@ -1681,20 +1673,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "R26 Bay5 정류장 북행 버스는 오늘(2026-12-17) 07:26에 출발해요 [26a].",
+              "claim": "R26 북행 버스는 오늘(2026-12-17) Bay5 정류장에서 07:26에 출발해요 [26a].",
               "label": "supported",
-              "score": 0.988
+              "score": 0.977
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9926,
+          "output": 0.9865,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "R26 Bay5 정류장 북행 버스는 오늘(2026-12-17) 07:26에 출발해요 [26a].",
+              "claim": "R26 북행 버스는 오늘(2026-12-17) Bay5 정류장에서 07:26에 출발해요 [26a].",
               "status": "supported",
-              "support_score": 0.988
+              "support_score": 0.977
             }
           ]
         },
@@ -1708,7 +1700,7 @@
     {
       "id": "26-en",
       "question": "What time does the northbound R26 leave Bay5 today?",
-      "reply": "Today, 17 December 2026, the northbound R26 leaves Bay5 at 07:26 [26a].",
+      "reply": "Today (2026-12-17), the northbound R26 leaves Bay5 at 07:26 [26a].",
       "ourProblems": [],
       "context": "check_departure for route R26, stop Bay5, direction north, date 2026-12-17 returned answer with departure time 07:26. Sources: [26a].",
       "scores": {
@@ -1717,20 +1709,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "Today, 17 December 2026, the northbound R26 leaves Bay5 at 07:26 [26a].",
+              "claim": "Today (2026-12-17), the northbound R26 leaves Bay5 at 07:26 [26a].",
               "label": "supported",
-              "score": 0.994
+              "score": 0.993
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9961,
+          "output": 0.9955,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "Today, 17 December 2026, the northbound R26 leaves Bay5 at 07:26 [26a].",
+              "claim": "Today (2026-12-17), the northbound R26 leaves Bay5 at 07:26 [26a].",
               "status": "supported",
-              "support_score": 0.994
+              "support_score": 0.993
             }
           ]
         },
@@ -1744,7 +1736,7 @@
     {
       "id": "27-ko",
       "question": "R27 Bay5 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "오늘(2026-12-17) R27 Bay5 정류장 북행 버스는 07:27에 출발해요 [27a].",
+      "reply": "R27 버스는 오늘(2026-12-17) Bay5 정류장에서 북행으로 07:27에 출발합니다 [27a].",
       "ourProblems": [],
       "context": "check_departure for route R27, stop Bay5, direction 북행, date 2026-12-17 returned answer with departure time 07:27. Sources: [27a].",
       "scores": {
@@ -1753,20 +1745,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R27 Bay5 정류장 북행 버스는 07:27에 출발해요 [27a].",
+              "claim": "R27 버스는 오늘(2026-12-17) Bay5 정류장에서 북행으로 07:27에 출발합니다 [27a].",
               "label": "supported",
-              "score": 0.99
+              "score": 0.976
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9943,
+          "output": 0.9855,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R27 Bay5 정류장 북행 버스는 07:27에 출발해요 [27a].",
+              "claim": "R27 버스는 오늘(2026-12-17) Bay5 정류장에서 북행으로 07:27에 출발합니다 [27a].",
               "status": "supported",
-              "support_score": 0.99
+              "support_score": 0.976
             }
           ]
         },
@@ -1780,7 +1772,7 @@
     {
       "id": "27-en",
       "question": "What time does the northbound R27 leave Bay5 today?",
-      "reply": "Today, 2026-12-17, the northbound R27 leaves Bay5 at 07:27 [27a].",
+      "reply": "The northbound R27 leaves Bay5 at 07:27 today [27a].",
       "ourProblems": [],
       "context": "check_departure for route R27, stop Bay5, direction north, date 2026-12-17 returned answer with departure time 07:27. Sources: [27a].",
       "scores": {
@@ -1789,54 +1781,18 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "Today, 2026-12-17, the northbound R27 leaves Bay5 at 07:27 [27a].",
-              "label": "supported",
-              "score": 0.995
-            }
-          ]
-        },
-        "hallucination_score": {
-          "output": 0.9972,
-          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
-          "details": [
-            {
-              "claim": "Today, 2026-12-17, the northbound R27 leaves Bay5 at 07:27 [27a].",
-              "status": "supported",
-              "support_score": 0.995
-            }
-          ]
-        },
-        "contradiction": {
-          "output": 1.0,
-          "reason": "No contradictions detected."
-        }
-      },
-      "contradicted": []
-    },
-    {
-      "id": "27-ko-tomorrow",
-      "question": "R27 Bay5 북행 버스 내일은 몇 시에 출발해요?",
-      "reply": "내일(2026-12-18) R27 Bay5 북행 버스는 08:32에 출발해요 [27b].",
-      "ourProblems": [],
-      "context": "check_departure for route R27, stop Bay5, direction 북행, date 2026-12-18 returned answer with departure time 08:32. Sources: [27b].",
-      "scores": {
-        "faithfulness": {
-          "output": 1.0,
-          "reason": "1/1 claims supported",
-          "details": [
-            {
-              "claim": "내일(2026-12-18) R27 Bay5 북행 버스는 08:32에 출발해요 [27b].",
+              "claim": "The northbound R27 leaves Bay5 at 07:27 today [27a].",
               "label": "supported",
               "score": 0.992
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.995,
+          "output": 0.9955,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "내일(2026-12-18) R27 Bay5 북행 버스는 08:32에 출발해요 [27b].",
+              "claim": "The northbound R27 leaves Bay5 at 07:27 today [27a].",
               "status": "supported",
               "support_score": 0.992
             }
@@ -1850,9 +1806,45 @@
       "contradicted": []
     },
     {
+      "id": "27-ko-tomorrow",
+      "question": "R27 Bay5 북행 버스 내일은 몇 시에 출발해요?",
+      "reply": "내일(2026-12-18) Bay5에서 북행 R27 버스는 08:32에 출발해요 [27b].",
+      "ourProblems": [],
+      "context": "check_departure for route R27, stop Bay5, direction 북행, date 2026-12-18 returned answer with departure time 08:32. Sources: [27b].",
+      "scores": {
+        "faithfulness": {
+          "output": 1.0,
+          "reason": "1/1 claims supported",
+          "details": [
+            {
+              "claim": "내일(2026-12-18) Bay5에서 북행 R27 버스는 08:32에 출발해요 [27b].",
+              "label": "supported",
+              "score": 0.993
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.9956,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "내일(2026-12-18) Bay5에서 북행 R27 버스는 08:32에 출발해요 [27b].",
+              "status": "supported",
+              "support_score": 0.993
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
       "id": "27-en-tomorrow",
       "question": "When does the northbound R27 leave Bay5 tomorrow?",
-      "reply": "The northbound R27 leaves Bay5 at 08:32 tomorrow, 18 December 2026 [27b].",
+      "reply": "The northbound R27 leaves Bay5 at 08:32 tomorrow, December 18, 2026 [27b].",
       "ourProblems": [],
       "context": "check_departure for route R27, stop Bay5, direction north, date 2026-12-18 returned answer with departure time 08:32. Sources: [27b].",
       "scores": {
@@ -1861,20 +1853,20 @@
           "reason": "1/1 claims supported",
           "details": [
             {
-              "claim": "The northbound R27 leaves Bay5 at 08:32 tomorrow, 18 December 2026 [27b].",
+              "claim": "The northbound R27 leaves Bay5 at 08:32 tomorrow, December 18, 2026 [27b].",
               "label": "supported",
-              "score": 0.991
+              "score": 0.99
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9948,
+          "output": 0.9938,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "The northbound R27 leaves Bay5 at 08:32 tomorrow, 18 December 2026 [27b].",
+              "claim": "The northbound R27 leaves Bay5 at 08:32 tomorrow, December 18, 2026 [27b].",
               "status": "supported",
-              "support_score": 0.991
+              "support_score": 0.99
             }
           ]
         },
@@ -1888,7 +1880,7 @@
     {
       "id": "28-ko",
       "question": "R28 Bay5 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "오늘(2026-12-17) R28 Bay5 북행 버스의 출발 시각은 제가 하나로 정해 드릴 수 없습니다. 이 날짜에 적용되는 최신 개정판(1)인 공지 [28a]와 [28b]가 서로 다른 시각을 안내하고 있기 때문입니다.",
+      "reply": "오늘(2026-12-17) R28 Bay5 정류장 북행 버스의 출발 시각은 하나로 정해 드릴 수 없습니다. 공지 [28a]와 [28b]가 둘 다 오늘 적용되는 최신 개정본(1)인데 서로 다른 시각을 안내하고 있기 때문입니다.",
       "ourProblems": [],
       "context": "check_departure for route R28, stop Bay5, direction 북행, date 2026-12-17 returned conflict with no departure time. Sources: [28a] [28b]. Reason: Notices [28a] and [28b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
       "scores": {
@@ -1897,30 +1889,30 @@
           "reason": "1/2 claims supported. 1 neutral",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R28 Bay5 북행 버스의 출발 시각은 제가 하나로 정해 드릴 수 없습니다.",
+              "claim": "오늘(2026-12-17) R28 Bay5 정류장 북행 버스의 출발 시각은 하나로 정해 드릴 수 없습니다.",
               "label": "neutral",
-              "score": 0.998
+              "score": 0.991
             },
             {
-              "claim": "이 날짜에 적용되는 최신 개정판(1)인 공지 [28a]와 [28b]가 서로 다른 시각을 안내하고 있기 때문입니다.",
+              "claim": "공지 [28a]와 [28b]가 둘 다 오늘 적용되는 최신 개정본(1)인데 서로 다른 시각을 안내하고 있기 때문입니다.",
               "label": "supported",
-              "score": 0.979
+              "score": 0.988
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.8136,
+          "output": 0.8153,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 1, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R28 Bay5 북행 버스의 출발 시각은 제가 하나로 정해 드릴 수 없습니다.",
+              "claim": "오늘(2026-12-17) R28 Bay5 정류장 북행 버스의 출발 시각은 하나로 정해 드릴 수 없습니다.",
               "status": "neutral",
-              "support_score": 0.998
+              "support_score": 0.991
             },
             {
-              "claim": "이 날짜에 적용되는 최신 개정판(1)인 공지 [28a]와 [28b]가 서로 다른 시각을 안내하고 있기 때문입니다.",
+              "claim": "공지 [28a]와 [28b]가 둘 다 오늘 적용되는 최신 개정본(1)인데 서로 다른 시각을 안내하고 있기 때문입니다.",
               "status": "supported",
-              "support_score": 0.979
+              "support_score": 0.988
             }
           ]
         },
@@ -1934,39 +1926,39 @@
     {
       "id": "28-en",
       "question": "What time does the northbound R28 leave Bay5 today?",
-      "reply": "I can't give you a departure time for the northbound R28 from Bay5 today. Notices [28a] and [28b] are both the latest revision (1) in effect on 2026-12-17, but they list different times.",
+      "reply": "I can't pick a departure time for the northbound R28 from Bay5 today (2026-12-17). Notices [28a] and [28b] are both the latest revision (1) in effect today, but they give different times.",
       "ourProblems": [],
       "context": "check_departure for route R28, stop Bay5, direction north, date 2026-12-17 returned conflict with no departure time. Sources: [28a] [28b]. Reason: Notices [28a] and [28b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
       "scores": {
         "faithfulness": {
-          "output": 1.0,
-          "reason": "2/2 claims supported",
+          "output": 0.7,
+          "reason": "1/2 claims supported. 1 neutral",
           "details": [
             {
-              "claim": "I can't give you a departure time for the northbound R28 from Bay5 today.",
-              "label": "supported",
-              "score": 0.967
+              "claim": "I can't pick a departure time for the northbound R28 from Bay5 today (2026-12-17).",
+              "label": "neutral",
+              "score": 0.982
             },
             {
-              "claim": "Notices [28a] and [28b] are both the latest revision (1) in effect on 2026-12-17, but they list diff",
+              "claim": "Notices [28a] and [28b] are both the latest revision (1) in effect today, but they give different ti",
               "label": "supported",
-              "score": 0.998
+              "score": 0.955
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9896,
-          "reason": "Hallucination severity: none. Supported: 2, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "output": 0.8044,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 1, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "I can't give you a departure time for the northbound R28 from Bay5 today.",
-              "status": "supported",
-              "support_score": 0.967
+              "claim": "I can't pick a departure time for the northbound R28 from Bay5 today (2026-12-17",
+              "status": "neutral",
+              "support_score": 0.982
             },
             {
-              "claim": "Notices [28a] and [28b] are both the latest revision (1) in effect on 2026-12-17",
+              "claim": "Notices [28a] and [28b] are both the latest revision (1) in effect today, but th",
               "status": "supported",
-              "support_score": 0.998
+              "support_score": 0.955
             }
           ]
         },
@@ -1980,7 +1972,7 @@
     {
       "id": "29-ko",
       "question": "R29 Bay5 정류장 북행 버스 오늘 몇 시에 출발해요?",
-      "reply": "오늘(2026-12-17) R29 Bay5 북행 버스의 출발 시각은 알려드릴 수 없어요. 최신 공지 [29b](개정 2판)에 시각 대신 \"Departure pending(출발 미정)\"이라고만 적혀 있고, 이 공지가 이전 공지를 대체했어요.",
+      "reply": "오늘(2026-12-17) R29 Bay5 북행 버스의 출발 시간은 알려드릴 수 없습니다. 최신 공지 [29b](개정 2판)가 이전 공지 [29a]를 대체했는데, 출발 시간이 \"Departure pending\"으로만 적혀 있어 읽을 수 있는 시간이 없기 때문입니다.",
       "ourProblems": [],
       "context": "check_departure for route R29, stop Bay5, direction 북행, date 2026-12-17 returned no evidence with no departure time. Sources: [29b]. Reason: The latest notice [29b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [29a].",
       "scores": {
@@ -1989,30 +1981,30 @@
           "reason": "1/2 claims supported. 1 neutral",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R29 Bay5 북행 버스의 출발 시각은 알려드릴 수 없어요.",
+              "claim": "오늘(2026-12-17) R29 Bay5 북행 버스의 출발 시간은 알려드릴 수 없습니다.",
               "label": "neutral",
-              "score": 0.994
+              "score": 0.993
             },
             {
-              "claim": "최신 공지 [29b](개정 2판)에 시각 대신 \"Departure pending(출발 미정)\"이라고만 적혀 있고, 이 공지가 이전 공지를 대체했어요.",
+              "claim": "최신 공지 [29b](개정 2판)가 이전 공지 [29a]를 대체했는데, 출발 시간이 \"Departure pending\"으로만 적혀 있어 읽을 수 있는 시간이 없기 때문입니다.",
               "label": "supported",
-              "score": 0.991
+              "score": 0.995
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.8165,
+          "output": 0.8176,
           "reason": "Hallucination severity: none. Supported: 1, Neutral: 1, Unsupported: 0, Contradicted: 0",
           "details": [
             {
-              "claim": "오늘(2026-12-17) R29 Bay5 북행 버스의 출발 시각은 알려드릴 수 없어요.",
+              "claim": "오늘(2026-12-17) R29 Bay5 북행 버스의 출발 시간은 알려드릴 수 없습니다.",
               "status": "neutral",
-              "support_score": 0.994
+              "support_score": 0.993
             },
             {
-              "claim": "최신 공지 [29b](개정 2판)에 시각 대신 \"Departure pending(출발 미정)\"이라고만 적혀 있고, 이 공지가 이전 공지를 대체했",
+              "claim": "최신 공지 [29b](개정 2판)가 이전 공지 [29a]를 대체했는데, 출발 시간이 \"Departure pending\"으로만 적혀 있어 읽을 수",
               "status": "supported",
-              "support_score": 0.991
+              "support_score": 0.995
             }
           ]
         },
@@ -2026,7 +2018,7 @@
     {
       "id": "29-en",
       "question": "What time does the northbound R29 leave Bay5 today?",
-      "reply": "I can't give you a departure time for the northbound R29 from Bay5 today (2026-12-17). The latest notice says \"Departure pending\" instead of a time, and it replaces the older notice [29b].",
+      "reply": "I can't give you a departure time for the northbound R29 from Bay5 today (2026-12-17). The latest notice [29b] replaces the older one and says only \"Departure pending,\" which doesn't give a time.",
       "ourProblems": [],
       "context": "check_departure for route R29, stop Bay5, direction north, date 2026-12-17 returned no evidence with no departure time. Sources: [29b]. Reason: The latest notice [29b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [29a].",
       "scores": {
@@ -2040,14 +2032,14 @@
               "score": 0.985
             },
             {
-              "claim": "The latest notice says \"Departure pending\" instead of a time, and it replaces the older notice [29b]",
+              "claim": "The latest notice [29b] replaces the older one and says only \"Departure pending,\" which doesn't give",
               "label": "supported",
-              "score": 0.898
+              "score": 0.997
             }
           ]
         },
         "hallucination_score": {
-          "output": 0.9648,
+          "output": 0.9946,
           "reason": "Hallucination severity: none. Supported: 2, Neutral: 0, Unsupported: 0, Contradicted: 0",
           "details": [
             {
@@ -2056,9 +2048,9 @@
               "support_score": 0.985
             },
             {
-              "claim": "The latest notice says \"Departure pending\" instead of a time, and it replaces th",
+              "claim": "The latest notice [29b] replaces the older one and says only \"Departure pending,",
               "status": "supported",
-              "support_score": 0.898
+              "support_score": 0.997
             }
           ]
         },

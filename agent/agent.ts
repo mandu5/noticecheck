@@ -37,6 +37,8 @@ export interface Decision {
   time: string | null;
   sources: string[];
   trace: [string, string | number][];
+  /** When the checker asks for the direction: the decision each direction in the notices would get (N, S). */
+  by_direction?: Record<string, { action: string; time: string | null; sources: string[] }>;
 }
 
 const TIME_TEXT = /^(?:출발|Departure) ([01]\d|2[0-3]):([0-5]\d)$/;
@@ -53,8 +55,23 @@ export function reasonFor(d: Decision, date: string, board: Board = SYNTHETIC): 
   switch (d.action) {
     case "answer":
       return null;
-    case "clarify direction":
-      return "The traveler did not say northbound or southbound, so the checker did not choose a notice.";
+    case "clarify direction": {
+      // What is known per direction, without the times, so the model has no reason to guess that times differ.
+      const ask = "The traveler did not say northbound or southbound, so the checker did not choose a notice.";
+      const per = Object.entries(d.by_direction ?? {});
+      const name: Record<string, string> = { N: "northbound", S: "southbound" };
+      if (per.length === 1) {
+        const [dir] = per[0]!;
+        const these = d.sources.length === 1 ? `The notice ${ids(d.sources)} is` : `The notices ${ids(d.sources)} are all`;
+        return `${ask} ${these} for ${name[dir]}; no notice covers ${name[dir === "N" ? "S" : "N"]}.`;
+      }
+      if (per.length === 2) {
+        const same = new Set(per.map(([, x]) => `${x.action} ${x.time}`)).size === 1;
+        return `${ask} Northbound uses ${ids(d.by_direction!.N!.sources)} and southbound uses ${ids(d.by_direction!.S!.sources)}, ` +
+          `and they give ${same ? "the same time" : "different times"}.`;
+      }
+      return ask;
+    }
     case "conflict":
       return `Notices ${ids(d.sources)} are both the latest revision (${latest}) in effect on ${date} but give different times.`;
     case "no evidence": {
@@ -189,6 +206,38 @@ export function formatProblems(reply: string): string[] {
   return /[^\x00-\x7F가-힣\s‘’“”·…–—]/.test(reply) ? ["reply contains unexpected characters"] : [];
 }
 
+/**
+ * Sentences that say departure times differ by direction, in English or Korean. Seen in live replies to questions with
+ * no direction: "The notices for R25 at Bay5 today depend on direction", "방향에 따라 출발 시간이 다를 수 있어서".
+ */
+const DIRECTION_CLAIMS = [
+  /depend\w*\s+on\s+(?:the\s+|your\s+|which\s+)?(?:direction|way)/i,
+  /\bdirections?\b[^.?!]*\bdepend\w*\b/i, // "...which direction you're travelling, and the notices depend on that"
+  /(?:differ\w*|different|var(?:y|ies))\b[^.?!]*\bdirections?\b/i,
+  /\bdirections?\b[^.?!]*\b(?:differ\w*|different|var(?:y|ies))\b/i,
+  /(?:northbound|southbound)[^.?!]*(?:northbound|southbound)[^.?!]*\b(?:differ\w*|different|var(?:y|ies))\b/i,
+  // Korean needs a word for "differ" too: 「북행인지 남행인지에 따라 확인할 수 있으며」 only says the answer needs the direction.
+  /방향\S*\s*(?:에\s*따라|마다|별로)[^.?!]*(?:다[르를릅]|달[라랐]|바뀌)/,
+  /(?:북행|남행|상행|하행)[^.?!]*(?:북행|남행|상행|하행)[^.?!]*(?:다[르를릅]|달[라랐]|바뀌)/,
+  /(?:다[르를릅]|달[라랐])[^.?!]*(?:북행|남행|상행|하행)[^.?!]*(?:북행|남행|상행|하행)/
+];
+
+/** The reply says times differ by direction. */
+export function claimsDirectionDiffers(reply: string): boolean {
+  return reply.split(/(?<=[.?!。])\s+|\n+/).some((sentence) => DIRECTION_CLAIMS.some((p) => p.test(sentence)));
+}
+
+/** True when the checker found notices for both directions that give different decisions. */
+export function directionsDiffer(d: Pick<Decision, "by_direction">): boolean {
+  const per = Object.values(d.by_direction ?? {});
+  return per.length === 2 && new Set(per.map((x) => `${x.action} ${x.time}`)).size === 2;
+}
+
+/** A reply may say that times differ by direction only when the checker found that they do. */
+export function directionProblems(reply: string, decision: Pick<Decision, "by_direction">): string[] {
+  return claimsDirectionDiffers(reply) && !directionsDiffer(decision) ? ["says times differ by direction, which the checker did not find"] : [];
+}
+
 /** Asks the agent one question and checks its reply against the tool output it received. */
 export async function ask(question: string, model: string, today = "2026-12-17", options?: Parameters<typeof runAgent>[2], board: Board = SYNTHETIC) {
   const result = await runAgent(noticeAgent(model, today, board), question, options);
@@ -198,7 +247,10 @@ export async function ask(question: string, model: string, today = "2026-12-17",
   const grounding = decision ? groundingProblems(reply, decision) : ["check_departure was not called"];
   const language = languageProblems(question, reply);
   const format = formatProblems(reply);
-  return { result, decision, grounding, language, format, problems: [...grounding, ...language, ...format] };
+  // The tool shows the model only the reason; the per-direction decisions come from the same rules on the same call.
+  const last = result.messages.flatMap((m) => m.toolCalls ?? []).filter((t) => t.name === "check_departure").at(-1)?.arguments as ToolInput | undefined;
+  const direction = last ? directionProblems(reply, checkDeparture(last.route, last.stop, last.direction, last.date, last.trip, board, last.toward)) : [];
+  return { result, decision, grounding, language, format, direction, problems: [...grounding, ...language, ...format, ...direction] };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

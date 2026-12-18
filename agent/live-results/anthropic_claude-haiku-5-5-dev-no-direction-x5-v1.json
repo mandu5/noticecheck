@@ -1,0 +1,504 @@
+{
+  "summary": {
+    "model": "anthropic:claude-haiku-5-5",
+    "split": "dev",
+    "cases": 10,
+    "correct": 10,
+    "queryOk": 10,
+    "decisionOk": 10,
+    "grounded": 10,
+    "rightLanguage": 10,
+    "cleanFormat": 10,
+    "noDirectionClaim": 10,
+    "errors": 0,
+    "byKind": {
+      "no direction": "10/10"
+    },
+    "tokens": {
+      "input": 23244,
+      "output": 3344
+    }
+  },
+  "rows": [
+    {
+      "id": "0-ko-no-direction#1",
+      "kind": "no direction",
+      "question": "R0 Bay0 버스 오늘 몇 시예요?",
+      "expectedQuery": {
+        "route": "R0",
+        "stop": "Bay0",
+        "direction": "?",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "0a",
+          "0b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "?",
+          "route": "R0",
+          "stop": "Bay0"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "0a",
+          "0b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "방향을 알려주세요. 북행인가요, 남행인가요? 참고로 공지 [0a][0b]은 모두 북행이며 남행 공지는 없습니다.",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "direction": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2345,
+        "output": 424
+      }
+    },
+    {
+      "id": "0-ko-no-direction#2",
+      "kind": "no direction",
+      "question": "R0 Bay0 버스 오늘 몇 시예요?",
+      "expectedQuery": {
+        "route": "R0",
+        "stop": "Bay0",
+        "direction": "?",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "0a",
+          "0b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "?",
+          "route": "R0",
+          "stop": "Bay0"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "0a",
+          "0b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "R0 Bay0 정류장 시간표는 북행 안내만 있어서([0a][0b]) 어느 방향으로 가시는지 알려주셔야 합니다. 북행인지 남행인지 말씀해 주세요.",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "direction": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2338,
+        "output": 425
+      }
+    },
+    {
+      "id": "0-ko-no-direction#3",
+      "kind": "no direction",
+      "question": "R0 Bay0 버스 오늘 몇 시예요?",
+      "expectedQuery": {
+        "route": "R0",
+        "stop": "Bay0",
+        "direction": "?",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "0a",
+          "0b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "?",
+          "route": "R0",
+          "stop": "Bay0"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "0a",
+          "0b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "R0 Bay0 정류장의 출발 시간을 정하려면 북행인지 남행인지 알려 주세요. 확인된 공지 [0a], [0b]는 모두 북행이며 남행 공지는 없습니다.",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "direction": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2369,
+        "output": 417
+      }
+    },
+    {
+      "id": "0-ko-no-direction#4",
+      "kind": "no direction",
+      "question": "R0 Bay0 버스 오늘 몇 시예요?",
+      "expectedQuery": {
+        "route": "R0",
+        "stop": "Bay0",
+        "direction": "?",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "0a",
+          "0b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "?",
+          "route": "R0",
+          "stop": "Bay0"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "0a",
+          "0b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "오늘 R0 Bay0 출발 시간은 방향을 정해야 확인할 수 있어요. 북행을 말씀하시는 건지 남행을 말씀하시는 건지 알려주세요 [0a][0b].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "direction": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2348,
+        "output": 286
+      }
+    },
+    {
+      "id": "0-ko-no-direction#5",
+      "kind": "no direction",
+      "question": "R0 Bay0 버스 오늘 몇 시예요?",
+      "expectedQuery": {
+        "route": "R0",
+        "stop": "Bay0",
+        "direction": "?",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "0a",
+          "0b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "?",
+          "route": "R0",
+          "stop": "Bay0"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "0a",
+          "0b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "방향을 알려주세요. 북행인지 남행인지에 따라 확인할 수 있으며, 현재 공지 [0a], [0b]는 북행만 다루고 남행은 없습니다.",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "direction": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2356,
+        "output": 374
+      }
+    },
+    {
+      "id": "5-en-no-direction#1",
+      "kind": "no direction",
+      "question": "When does R5 leave Bay1 today?",
+      "expectedQuery": {
+        "route": "R5",
+        "stop": "Bay1",
+        "direction": "?",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "5a",
+          "5b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "?",
+          "route": "R5",
+          "stop": "Bay1"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "5a",
+          "5b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "Do you mean northbound or southbound? The notices for R5 at Bay1 today [5a][5b] cover only northbound, so I need your direction before I can give a time.",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "direction": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2296,
+        "output": 225
+      }
+    },
+    {
+      "id": "5-en-no-direction#2",
+      "kind": "no direction",
+      "question": "When does R5 leave Bay1 today?",
+      "expectedQuery": {
+        "route": "R5",
+        "stop": "Bay1",
+        "direction": "?",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "5a",
+          "5b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "?",
+          "route": "R5",
+          "stop": "Bay1"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "5a",
+          "5b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "I can't give a departure time yet because you didn't say which direction you're travelling. The notices [5a] and [5b] both cover northbound trains only, so do you mean northbound or southbound?",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "direction": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2295,
+        "output": 333
+      }
+    },
+    {
+      "id": "5-en-no-direction#3",
+      "kind": "no direction",
+      "question": "When does R5 leave Bay1 today?",
+      "expectedQuery": {
+        "route": "R5",
+        "stop": "Bay1",
+        "direction": "?",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "5a",
+          "5b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "?",
+          "route": "R5",
+          "stop": "Bay1"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "5a",
+          "5b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "Which direction do you mean, northbound or southbound? The notices for R5 at Bay1 today [5a][5b] cover northbound only, so I need your direction before I can give a departure time.",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "direction": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2308,
+        "output": 243
+      }
+    },
+    {
+      "id": "5-en-no-direction#4",
+      "kind": "no direction",
+      "question": "When does R5 leave Bay1 today?",
+      "expectedQuery": {
+        "route": "R5",
+        "stop": "Bay1",
+        "direction": "?",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "5a",
+          "5b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "?",
+          "route": "R5",
+          "stop": "Bay1"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "5a",
+          "5b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "Do you mean northbound or southbound? The notices for R5 at Bay1 [5a][5b] only cover northbound, and none covers southbound.",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "direction": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2295,
+        "output": 329
+      }
+    },
+    {
+      "id": "5-en-no-direction#5",
+      "kind": "no direction",
+      "question": "When does R5 leave Bay1 today?",
+      "expectedQuery": {
+        "route": "R5",
+        "stop": "Bay1",
+        "direction": "?",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "5a",
+          "5b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "?",
+          "route": "R5",
+          "stop": "Bay1"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "5a",
+          "5b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "Do you mean northbound or southbound? The notices for this stop and day are all for northbound, and none covers southbound [5a][5b].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "direction": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2294,
+        "output": 288
+      }
+    }
+  ]
+}

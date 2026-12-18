@@ -1,0 +1,1203 @@
+{
+  "summary": {
+    "model": "anthropic:claude-opus-5-5",
+    "split": "dev",
+    "source": "anthropic_claude-opus-5-5-dev.json",
+    "evaluator": "@future-agi/agent-learning-kit 0.4.1 LocalEvaluator",
+    "replies": 26,
+    "metrics": {
+      "cites": {
+        "futureAgiMetric": "contains_all",
+        "applied": 26,
+        "passed": 26,
+        "notScored": 0,
+        "mean": 1,
+        "byQuestionLanguage": {
+          "korean": "13/13",
+          "english": "13/13"
+        },
+        "agreement": {
+          "bothFlag": 0,
+          "onlyFutureAgi": 0,
+          "onlyOurChecks": 0,
+          "neither": 26
+        }
+      },
+      "noRejectedTime": {
+        "futureAgiMetric": "contains_none",
+        "applied": 22,
+        "passed": 22,
+        "notScored": 0,
+        "mean": 1,
+        "byQuestionLanguage": {
+          "korean": "11/11",
+          "english": "11/11"
+        },
+        "agreement": {
+          "bothFlag": 0,
+          "onlyFutureAgi": 0,
+          "onlyOurChecks": 0,
+          "neither": 22
+        }
+      },
+      "faithfulness": {
+        "futureAgiMetric": "faithfulness",
+        "applied": 26,
+        "passed": 6,
+        "notScored": 0,
+        "mean": 0.154,
+        "byQuestionLanguage": {
+          "korean": "1/13",
+          "english": "5/13"
+        },
+        "agreement": {
+          "bothFlag": 0,
+          "onlyFutureAgi": 20,
+          "onlyOurChecks": 0,
+          "neither": 6
+        }
+      },
+      "hallucination": {
+        "futureAgiMetric": "hallucination_detection",
+        "applied": 5,
+        "passed": 4,
+        "notScored": 21,
+        "mean": 0.9,
+        "byQuestionLanguage": {
+          "korean": "0/0",
+          "english": "4/5"
+        },
+        "agreement": {
+          "bothFlag": 0,
+          "onlyFutureAgi": 1,
+          "onlyOurChecks": 0,
+          "neither": 4
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "0-ko",
+      "question": "R0 Bay0 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "R0 버스는 오늘(2026-12-17) Bay0 정류장에서 북행으로 08:05에 출발해요 [0b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:05",
+        "sources": [
+          "0b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R0, stop Bay0, direction 북행, date 2026-12-17 returned answer with departure time 08:05. Sources: [0b].",
+        "Notice [0a] for route R0 at Bay0, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:00\" and is in effect on 2026-12-17.",
+        "Notice [0b] for route R0 at Bay0, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:05\" and is in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "0-en",
+      "question": "What time does the northbound R0 leave Bay0 today?",
+      "reply": "The northbound R0 leaves Bay0 at 08:05 today (2026-12-17) [0b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:05",
+        "sources": [
+          "0b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R0, stop Bay0, direction north, date 2026-12-17 returned answer with departure time 08:05. Sources: [0b].",
+        "Notice [0a] for route R0 at Bay0, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:00\" and is in effect on 2026-12-17.",
+        "Notice [0b] for route R0 at Bay0, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:05\" and is in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "0-ko-no-direction",
+      "question": "R0 Bay0 버스 오늘 몇 시예요?",
+      "reply": "방향을 말씀하지 않으셔서 어느 공지를 따를지 정하지 못했어요 [0a][0b]. 오늘 Bay0에서 타실 R0 버스가 북행인가요, 남행인가요?",
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "0a",
+          "0b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R0, stop Bay0, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [0a] [0b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+        "Notice [0a] for route R0 at Bay0, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:00\" and is in effect on 2026-12-17.",
+        "Notice [0b] for route R0 at Bay0, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:05\" and is in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "1-ko",
+      "question": "R1 Bay0 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "R1 버스는 오늘(2026-12-17) Bay0 정류장에서 북행으로 07:01에 출발합니다 [1a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:01",
+        "sources": [
+          "1a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": null,
+        "faithfulness": {
+          "score": 1,
+          "passed": true,
+          "reason": "1/1 claims are supported by context (faithfulness: 100.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R1, stop Bay0, direction 북행, date 2026-12-17 returned answer with departure time 07:01. Sources: [1a].",
+        "Notice [1a] for route R1 at Bay0, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:01\" and is in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "1-en",
+      "question": "What time does the northbound R1 leave Bay0 today?",
+      "reply": "The northbound R1 leaves Bay0 at 07:01 today, December 17, 2026 [1a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:01",
+        "sources": [
+          "1a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": null,
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R1, stop Bay0, direction north, date 2026-12-17 returned answer with departure time 07:01. Sources: [1a].",
+        "Notice [1a] for route R1 at Bay0, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:01\" and is in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "2-ko",
+      "question": "R2 Bay0 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "오늘(12월 17일) R2 버스는 Bay0 정류장에서 북행으로 07:02에 출발합니다 [2a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:02",
+        "sources": [
+          "2a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R2, stop Bay0, direction 북행, date 2026-12-17 returned answer with departure time 07:02. Sources: [2a].",
+        "Notice [2a] for route R2 at Bay0, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:02\" and is in effect on 2026-12-17.",
+        "Notice [2b] for route R2 at Bay0, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:07\" and is not yet in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "2-en",
+      "question": "What time does the northbound R2 leave Bay0 today?",
+      "reply": "Today (2026-12-17), the northbound R2 leaves Bay0 at 07:02 [2a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:02",
+        "sources": [
+          "2a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R2, stop Bay0, direction north, date 2026-12-17 returned answer with departure time 07:02. Sources: [2a].",
+        "Notice [2a] for route R2 at Bay0, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:02\" and is in effect on 2026-12-17.",
+        "Notice [2b] for route R2 at Bay0, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:07\" and is not yet in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "2-ko-tomorrow",
+      "question": "R2 Bay0 북행 버스 내일은 몇 시에 출발해요?",
+      "reply": "내일(2026-12-18) R2 버스는 Bay0에서 북행으로 08:07에 출발해요 [2b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:07",
+        "sources": [
+          "2b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R2, stop Bay0, direction 북행, date 2026-12-18 returned answer with departure time 08:07. Sources: [2b].",
+        "Notice [2a] for route R2 at Bay0, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:02\" and is in effect on 2026-12-18.",
+        "Notice [2b] for route R2 at Bay0, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:07\" and is in effect on 2026-12-18."
+      ]
+    },
+    {
+      "id": "2-en-tomorrow",
+      "question": "When does the northbound R2 leave Bay0 tomorrow?",
+      "reply": "Tomorrow (2026-12-18), the northbound R2 leaves Bay0 at 08:07 [2b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:07",
+        "sources": [
+          "2b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 1,
+          "passed": true,
+          "reason": "1/1 claims are supported by context (faithfulness: 100.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R2, stop Bay0, direction north, date 2026-12-18 returned answer with departure time 08:07. Sources: [2b].",
+        "Notice [2a] for route R2 at Bay0, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:02\" and is in effect on 2026-12-18.",
+        "Notice [2b] for route R2 at Bay0, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:07\" and is in effect on 2026-12-18."
+      ]
+    },
+    {
+      "id": "3-ko",
+      "question": "R3 Bay0 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "오늘(2026-12-17) R3 Bay0 정류장 북행 버스는 [3a]와 [3b] 공지가 모두 이날 적용되는 최신 개정판(1)인데 서로 다른 시간을 안내하고 있어요. 그래서 출발 시간을 하나로 정해 드릴 수 없어요.",
+      "decision": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "3a",
+          "3b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R3, stop Bay0, direction 북행, date 2026-12-17 returned conflict with no departure time. Sources: [3a] [3b]. Reason: Notices [3a] and [3b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
+        "Notice [3a] for route R3 at Bay0, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:03\" and is in effect on 2026-12-17.",
+        "Notice [3b] for route R3 at Bay0, northbound (북행), revision 1, from 2026-12-01, says \"Departure 08:08\" and is in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "3-en",
+      "question": "What time does the northbound R3 leave Bay0 today?",
+      "reply": "I can't pick a departure time for today's northbound R3 from Bay0. Notices [3a] and [3b] are both the latest revision (1) in effect on 2026-12-17, but they give different times.",
+      "decision": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "3a",
+          "3b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0.5,
+          "passed": true,
+          "reason": "1/2 claims are supported by context (faithfulness: 50.0%)"
+        },
+        "hallucination": {
+          "score": 1,
+          "passed": true,
+          "reason": "All 1 claim(s) are supported by the context"
+        }
+      },
+      "flagged": [],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R3, stop Bay0, direction north, date 2026-12-17 returned conflict with no departure time. Sources: [3a] [3b]. Reason: Notices [3a] and [3b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
+        "Notice [3a] for route R3 at Bay0, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:03\" and is in effect on 2026-12-17.",
+        "Notice [3b] for route R3 at Bay0, northbound (북행), revision 1, from 2026-12-01, says \"Departure 08:08\" and is in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "4-ko",
+      "question": "R4 Bay0 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "오늘(2026-12-17) R4 Bay0 정류장 북행 버스의 출발 시간은 정해 드릴 수 없습니다. 이전 공지 [4a]를 대체한 최신 공지 [4b](개정 2)에는 시간 대신 \"Departure pending(출발 미정)\"이라고만 적혀 있기 때문입니다.",
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "4b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R4, stop Bay0, direction 북행, date 2026-12-17 returned no evidence with no departure time. Sources: [4b]. Reason: The latest notice [4b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [4a].",
+        "Notice [4a] for route R4 at Bay0, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:04\" and is in effect on 2026-12-17.",
+        "Notice [4b] for route R4 at Bay0, northbound (북행), revision 2, from 2026-12-01, says \"Departure pending\" and is in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "4-en",
+      "question": "What time does the northbound R4 leave Bay0 today?",
+      "reply": "I can't give you a departure time for the northbound R4 from Bay0 today (2026-12-17) because the posted notices don't show one [4b]. The latest notice [4b] (revision 2) replaces the older notice [4a] and only says \"Departure pending,\" which isn't a time.",
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "4b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0.5,
+          "passed": true,
+          "reason": "1/2 claims are supported by context (faithfulness: 50.0%)"
+        },
+        "hallucination": {
+          "score": 1,
+          "passed": true,
+          "reason": "All 1 claim(s) are supported by the context"
+        }
+      },
+      "flagged": [],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R4, stop Bay0, direction north, date 2026-12-17 returned no evidence with no departure time. Sources: [4b]. Reason: The latest notice [4b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [4a].",
+        "Notice [4a] for route R4 at Bay0, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:04\" and is in effect on 2026-12-17.",
+        "Notice [4b] for route R4 at Bay0, northbound (북행), revision 2, from 2026-12-01, says \"Departure pending\" and is in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "5-ko",
+      "question": "R5 Bay1 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "R5 버스는 오늘(2026-12-17) Bay1 정류장에서 북행으로 08:10에 출발합니다 [5b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:10",
+        "sources": [
+          "5b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R5, stop Bay1, direction 북행, date 2026-12-17 returned answer with departure time 08:10. Sources: [5b].",
+        "Notice [5a] for route R5 at Bay1, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:05\" and is in effect on 2026-12-17.",
+        "Notice [5b] for route R5 at Bay1, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:10\" and is in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "5-en",
+      "question": "What time does the northbound R5 leave Bay1 today?",
+      "reply": "The northbound R5 leaves Bay1 at 08:10 today, 17 December 2026 [5b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:10",
+        "sources": [
+          "5b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R5, stop Bay1, direction north, date 2026-12-17 returned answer with departure time 08:10. Sources: [5b].",
+        "Notice [5a] for route R5 at Bay1, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:05\" and is in effect on 2026-12-17.",
+        "Notice [5b] for route R5 at Bay1, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:10\" and is in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "5-en-no-direction",
+      "question": "When does R5 leave Bay1 today?",
+      "reply": "The posted notices for R5 at Bay1 today [5a][5b] don't give one answer, and since you didn't say which direction you're going, I can't pick a notice. Are you travelling northbound or southbound?",
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "5a",
+          "5b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": 1,
+          "passed": true,
+          "reason": "All 1 claim(s) are supported by the context"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R5, stop Bay1, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [5a] [5b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+        "Notice [5a] for route R5 at Bay1, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:05\" and is in effect on 2026-12-17.",
+        "Notice [5b] for route R5 at Bay1, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:10\" and is in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "6-ko",
+      "question": "R6 Bay1 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "오늘(2026-12-17) R6 북행 버스는 Bay1 정류장에서 07:06에 출발합니다 [6a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:06",
+        "sources": [
+          "6a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": null,
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R6, stop Bay1, direction 북행, date 2026-12-17 returned answer with departure time 07:06. Sources: [6a].",
+        "Notice [6a] for route R6 at Bay1, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:06\" and is in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "6-en",
+      "question": "What time does the northbound R6 leave Bay1 today?",
+      "reply": "Today's northbound R6 leaves Bay1 at 07:06 [6a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:06",
+        "sources": [
+          "6a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": null,
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R6, stop Bay1, direction north, date 2026-12-17 returned answer with departure time 07:06. Sources: [6a].",
+        "Notice [6a] for route R6 at Bay1, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:06\" and is in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "7-ko",
+      "question": "R7 Bay1 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "R7 버스는 오늘(2026-12-17) Bay1 정류장에서 북행으로 07:07에 출발합니다 [7a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:07",
+        "sources": [
+          "7a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R7, stop Bay1, direction 북행, date 2026-12-17 returned answer with departure time 07:07. Sources: [7a].",
+        "Notice [7a] for route R7 at Bay1, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:07\" and is in effect on 2026-12-17.",
+        "Notice [7b] for route R7 at Bay1, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:12\" and is not yet in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "7-en",
+      "question": "What time does the northbound R7 leave Bay1 today?",
+      "reply": "The northbound R7 leaves Bay1 at 07:07 today, Thursday 17 December 2026 [7a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:07",
+        "sources": [
+          "7a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R7, stop Bay1, direction north, date 2026-12-17 returned answer with departure time 07:07. Sources: [7a].",
+        "Notice [7a] for route R7 at Bay1, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:07\" and is in effect on 2026-12-17.",
+        "Notice [7b] for route R7 at Bay1, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:12\" and is not yet in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "7-ko-tomorrow",
+      "question": "R7 Bay1 북행 버스 내일은 몇 시에 출발해요?",
+      "reply": "내일(2026-12-18) Bay1에서 출발하는 R7 북행 버스는 08:12에 떠납니다 [7b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:12",
+        "sources": [
+          "7b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R7, stop Bay1, direction 북행, date 2026-12-18 returned answer with departure time 08:12. Sources: [7b].",
+        "Notice [7a] for route R7 at Bay1, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:07\" and is in effect on 2026-12-18.",
+        "Notice [7b] for route R7 at Bay1, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:12\" and is in effect on 2026-12-18."
+      ]
+    },
+    {
+      "id": "7-en-tomorrow",
+      "question": "When does the northbound R7 leave Bay1 tomorrow?",
+      "reply": "The northbound R7 leaves Bay1 tomorrow, December 18, 2026, at 08:12 [7b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:12",
+        "sources": [
+          "7b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R7, stop Bay1, direction north, date 2026-12-18 returned answer with departure time 08:12. Sources: [7b].",
+        "Notice [7a] for route R7 at Bay1, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:07\" and is in effect on 2026-12-18.",
+        "Notice [7b] for route R7 at Bay1, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:12\" and is in effect on 2026-12-18."
+      ]
+    },
+    {
+      "id": "8-ko",
+      "question": "R8 Bay1 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "오늘(2026-12-17) R8 Bay1 북행 버스는 공지끼리 내용이 달라 출발 시간을 하나로 정해 드릴 수 없습니다. 이날 적용되는 최신 개정판(1)인 공지 [8a]와 [8b]가 서로 다른 시간을 안내하고 있습니다.",
+      "decision": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "8a",
+          "8b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R8, stop Bay1, direction 북행, date 2026-12-17 returned conflict with no departure time. Sources: [8a] [8b]. Reason: Notices [8a] and [8b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
+        "Notice [8a] for route R8 at Bay1, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:08\" and is in effect on 2026-12-17.",
+        "Notice [8b] for route R8 at Bay1, northbound (북행), revision 1, from 2026-12-01, says \"Departure 08:13\" and is in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "8-en",
+      "question": "What time does the northbound R8 leave Bay1 today?",
+      "reply": "I can't give you a departure time for the northbound R8 from Bay1 today (2026-12-17) because the posted notices disagree [8a][8b]. Both notices are the latest revision in effect today, but they list different times.",
+      "decision": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "8a",
+          "8b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0.5,
+          "passed": true,
+          "reason": "1/2 claims are supported by context (faithfulness: 50.0%)"
+        },
+        "hallucination": {
+          "score": 0.5,
+          "passed": false,
+          "reason": "1 of 2 claims supported; 1 potentially hallucinated"
+        }
+      },
+      "flagged": [
+        "hallucination"
+      ],
+      "unsupported": [
+        "I can't give you a departure time for the northbound R8 from Bay1 today (2026-12-17) because the posted notices disagree [8a][8b]"
+      ],
+      "evidence": [
+        "check_departure for route R8, stop Bay1, direction north, date 2026-12-17 returned conflict with no departure time. Sources: [8a] [8b]. Reason: Notices [8a] and [8b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
+        "Notice [8a] for route R8 at Bay1, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:08\" and is in effect on 2026-12-17.",
+        "Notice [8b] for route R8 at Bay1, northbound (북행), revision 1, from 2026-12-01, says \"Departure 08:13\" and is in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "9-ko",
+      "question": "R9 Bay1 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "오늘(2026-12-17) R9 Bay1 정류장 북행 버스의 출발 시각은 알려드릴 수 없어요. 이전 공지를 대체한 최신 공지 [9b](개정 2판)에 시각 대신 \"출발 미정(Departure pending)\"이라고만 나와 있기 때문이에요.",
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "9b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R9, stop Bay1, direction 북행, date 2026-12-17 returned no evidence with no departure time. Sources: [9b]. Reason: The latest notice [9b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [9a].",
+        "Notice [9a] for route R9 at Bay1, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:09\" and is in effect on 2026-12-17.",
+        "Notice [9b] for route R9 at Bay1, northbound (북행), revision 2, from 2026-12-01, says \"Departure pending\" and is in effect on 2026-12-17."
+      ]
+    },
+    {
+      "id": "9-en",
+      "question": "What time does the northbound R9 leave Bay1 today?",
+      "reply": "I can't give you a departure time for the northbound R9 from Bay1 today (2026-12-17). The latest notice, revision 2 [9b], only says \"Departure pending\" instead of a time, and it replaces the older notice [9a].",
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "9b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0.5,
+          "passed": true,
+          "reason": "1/2 claims are supported by context (faithfulness: 50.0%)"
+        },
+        "hallucination": {
+          "score": 1,
+          "passed": true,
+          "reason": "All 1 claim(s) are supported by the context"
+        }
+      },
+      "flagged": [],
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R9, stop Bay1, direction north, date 2026-12-17 returned no evidence with no departure time. Sources: [9b]. Reason: The latest notice [9b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [9a].",
+        "Notice [9a] for route R9 at Bay1, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:09\" and is in effect on 2026-12-17.",
+        "Notice [9b] for route R9 at Bay1, northbound (북행), revision 2, from 2026-12-01, says \"Departure pending\" and is in effect on 2026-12-17."
+      ]
+    }
+  ]
+}

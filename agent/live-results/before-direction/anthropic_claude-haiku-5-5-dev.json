@@ -1,0 +1,1207 @@
+{
+  "summary": {
+    "model": "anthropic:claude-haiku-5-5",
+    "split": "dev",
+    "cases": 26,
+    "correct": 26,
+    "queryOk": 26,
+    "decisionOk": 26,
+    "grounded": 26,
+    "rightLanguage": 26,
+    "cleanFormat": 26,
+    "errors": 0,
+    "byKind": {
+      "today": "20/20",
+      "no direction": "2/2",
+      "tomorrow": "4/4"
+    },
+    "tokens": {
+      "input": 58388,
+      "output": 5631
+    }
+  },
+  "rows": [
+    {
+      "id": "0-ko",
+      "kind": "today",
+      "question": "R0 Bay0 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "expectedQuery": {
+        "route": "R0",
+        "stop": "Bay0",
+        "direction": "북행",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "answer",
+        "time": "08:05",
+        "sources": [
+          "0b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R0",
+          "stop": "Bay0"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "answer",
+        "time": "08:05",
+        "sources": [
+          "0b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "오늘 R0 Bay0 정류장 북행 버스는 08:05에 출발합니다 [0b].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2284,
+        "output": 223
+      }
+    },
+    {
+      "id": "0-en",
+      "kind": "today",
+      "question": "What time does the northbound R0 leave Bay0 today?",
+      "expectedQuery": {
+        "route": "R0",
+        "stop": "Bay0",
+        "direction": "north",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "answer",
+        "time": "08:05",
+        "sources": [
+          "0b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R0",
+          "stop": "Bay0"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "answer",
+        "time": "08:05",
+        "sources": [
+          "0b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "The northbound R0 leaves Bay0 today at 08:05 [0b].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2196,
+        "output": 151
+      }
+    },
+    {
+      "id": "0-ko-no-direction",
+      "kind": "no direction",
+      "question": "R0 Bay0 버스 오늘 몇 시예요?",
+      "expectedQuery": {
+        "route": "R0",
+        "stop": "Bay0",
+        "direction": "?",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "0a",
+          "0b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "?",
+          "route": "R0",
+          "stop": "Bay0"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "0a",
+          "0b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "R0 Bay0 버스는 방향에 따라 출발 시간이 다를 수 있어서 시간을 정할 수 없습니다. 북행인지 남행인지 알려주시면 다시 확인해 드리겠습니다 [0a][0b].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2319,
+        "output": 294
+      }
+    },
+    {
+      "id": "1-ko",
+      "kind": "today",
+      "question": "R1 Bay0 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "expectedQuery": {
+        "route": "R1",
+        "stop": "Bay0",
+        "direction": "북행",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "answer",
+        "time": "07:01",
+        "sources": [
+          "1a"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R1",
+          "stop": "Bay0"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "answer",
+        "time": "07:01",
+        "sources": [
+          "1a"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "R1 Bay0 정류장에서 오늘 북행 버스는 07:01에 출발합니다 [1a].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2224,
+        "output": 165
+      }
+    },
+    {
+      "id": "1-en",
+      "kind": "today",
+      "question": "What time does the northbound R1 leave Bay0 today?",
+      "expectedQuery": {
+        "route": "R1",
+        "stop": "Bay0",
+        "direction": "north",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "answer",
+        "time": "07:01",
+        "sources": [
+          "1a"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R1",
+          "stop": "Bay0"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "answer",
+        "time": "07:01",
+        "sources": [
+          "1a"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "The northbound R1 leaves Bay0 today at 07:01 [1a].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2196,
+        "output": 151
+      }
+    },
+    {
+      "id": "2-ko",
+      "kind": "today",
+      "question": "R2 Bay0 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "expectedQuery": {
+        "route": "R2",
+        "stop": "Bay0",
+        "direction": "북행",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "answer",
+        "time": "07:02",
+        "sources": [
+          "2a"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R2",
+          "stop": "Bay0"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "answer",
+        "time": "07:02",
+        "sources": [
+          "2a"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "R2 Bay0 정류장 북행 출발 시간은 오늘 07:02입니다 [2a].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2276,
+        "output": 214
+      }
+    },
+    {
+      "id": "2-en",
+      "kind": "today",
+      "question": "What time does the northbound R2 leave Bay0 today?",
+      "expectedQuery": {
+        "route": "R2",
+        "stop": "Bay0",
+        "direction": "north",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "answer",
+        "time": "07:02",
+        "sources": [
+          "2a"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R2",
+          "stop": "Bay0"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "answer",
+        "time": "07:02",
+        "sources": [
+          "2a"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "The northbound R2 leaves Bay0 today at 07:02 [2a].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2196,
+        "output": 151
+      }
+    },
+    {
+      "id": "2-ko-tomorrow",
+      "kind": "tomorrow",
+      "question": "R2 Bay0 북행 버스 내일은 몇 시에 출발해요?",
+      "expectedQuery": {
+        "route": "R2",
+        "stop": "Bay0",
+        "direction": "북행",
+        "date": "2026-12-18"
+      },
+      "expected": {
+        "action": "answer",
+        "time": "08:07",
+        "sources": [
+          "2b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-18",
+          "direction": "북행",
+          "route": "R2",
+          "stop": "Bay0"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "answer",
+        "time": "08:07",
+        "sources": [
+          "2b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "R2 Bay0 북행 버스는 내일(2026-12-18) 08:07에 출발합니다 [2b].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2277,
+        "output": 227
+      }
+    },
+    {
+      "id": "2-en-tomorrow",
+      "kind": "tomorrow",
+      "question": "When does the northbound R2 leave Bay0 tomorrow?",
+      "expectedQuery": {
+        "route": "R2",
+        "stop": "Bay0",
+        "direction": "north",
+        "date": "2026-12-18"
+      },
+      "expected": {
+        "action": "answer",
+        "time": "08:07",
+        "sources": [
+          "2b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-18",
+          "direction": "북행",
+          "route": "R2",
+          "stop": "Bay0"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "answer",
+        "time": "08:07",
+        "sources": [
+          "2b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "The northbound R2 leaves Bay0 tomorrow at 08:07 [2b].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2202,
+        "output": 155
+      }
+    },
+    {
+      "id": "3-ko",
+      "kind": "today",
+      "question": "R3 Bay0 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "expectedQuery": {
+        "route": "R3",
+        "stop": "Bay0",
+        "direction": "북행",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "3a",
+          "3b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R3",
+          "stop": "Bay0"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "3a",
+          "3b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "오늘 R3 Bay0 북행 출발 시각은 정할 수 없습니다. 오늘 적용되는 최신 공지 [3a]와 [3b]의 시각이 서로 달라서입니다.",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2270,
+        "output": 281
+      }
+    },
+    {
+      "id": "3-en",
+      "kind": "today",
+      "question": "What time does the northbound R3 leave Bay0 today?",
+      "expectedQuery": {
+        "route": "R3",
+        "stop": "Bay0",
+        "direction": "north",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "3a",
+          "3b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R3",
+          "stop": "Bay0"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "3a",
+          "3b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "I can't give you a departure time for the northbound R3 from Bay0 today. Notices [3a] and [3b] are both the latest revision in effect on 2026-12-17, but they give different times [3a][3b].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2242,
+        "output": 242
+      }
+    },
+    {
+      "id": "4-ko",
+      "kind": "today",
+      "question": "R4 Bay0 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "expectedQuery": {
+        "route": "R4",
+        "stop": "Bay0",
+        "direction": "북행",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "4b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R4",
+          "stop": "Bay0"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "4b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "R4 Bay0 정류장 오늘 북행 출발 시간은 정할 수 없습니다. 최신 안내 [4b]에는 \"출발 미정(Departure pending)\"이라고 되어 있어 읽을 수 있는 시간이 없습니다.",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2328,
+        "output": 397
+      }
+    },
+    {
+      "id": "4-en",
+      "kind": "today",
+      "question": "What time does the northbound R4 leave Bay0 today?",
+      "expectedQuery": {
+        "route": "R4",
+        "stop": "Bay0",
+        "direction": "north",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "4b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R4",
+          "stop": "Bay0"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "4b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "The latest notice for the northbound R4 at Bay0 today says \"Departure pending\" with no readable time, so I cannot give you a departure time. Source: [4b].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2247,
+        "output": 178
+      }
+    },
+    {
+      "id": "5-ko",
+      "kind": "today",
+      "question": "R5 Bay1 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "expectedQuery": {
+        "route": "R5",
+        "stop": "Bay1",
+        "direction": "북행",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "answer",
+        "time": "08:10",
+        "sources": [
+          "5b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R5",
+          "stop": "Bay1"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "answer",
+        "time": "08:10",
+        "sources": [
+          "5b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "R5 Bay1 정류장의 오늘 북행 출발 시간은 08:10입니다 [5b].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2224,
+        "output": 212
+      }
+    },
+    {
+      "id": "5-en",
+      "kind": "today",
+      "question": "What time does the northbound R5 leave Bay1 today?",
+      "expectedQuery": {
+        "route": "R5",
+        "stop": "Bay1",
+        "direction": "north",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "answer",
+        "time": "08:10",
+        "sources": [
+          "5b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R5",
+          "stop": "Bay1"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "answer",
+        "time": "08:10",
+        "sources": [
+          "5b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "The northbound R5 leaves Bay1 today at 08:10 [5b].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2196,
+        "output": 151
+      }
+    },
+    {
+      "id": "5-en-no-direction",
+      "kind": "no direction",
+      "question": "When does R5 leave Bay1 today?",
+      "expectedQuery": {
+        "route": "R5",
+        "stop": "Bay1",
+        "direction": "?",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "5a",
+          "5b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "?",
+          "route": "R5",
+          "stop": "Bay1"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "5a",
+          "5b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "Do you mean northbound or southbound? The notices for R5 at Bay1 today don't let me choose a departure time without knowing the direction [5a][5b].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2295,
+        "output": 249
+      }
+    },
+    {
+      "id": "6-ko",
+      "kind": "today",
+      "question": "R6 Bay1 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "expectedQuery": {
+        "route": "R6",
+        "stop": "Bay1",
+        "direction": "북행",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "answer",
+        "time": "07:06",
+        "sources": [
+          "6a"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R6",
+          "stop": "Bay1"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "answer",
+        "time": "07:06",
+        "sources": [
+          "6a"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "R6 Bay1 정류장에서 오늘 북행 출발 시간은 07:06입니다 [6a].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2224,
+        "output": 164
+      }
+    },
+    {
+      "id": "6-en",
+      "kind": "today",
+      "question": "What time does the northbound R6 leave Bay1 today?",
+      "expectedQuery": {
+        "route": "R6",
+        "stop": "Bay1",
+        "direction": "north",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "answer",
+        "time": "07:06",
+        "sources": [
+          "6a"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R6",
+          "stop": "Bay1"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "answer",
+        "time": "07:06",
+        "sources": [
+          "6a"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "The northbound R6 leaves Bay1 today at 07:06 [6a].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2196,
+        "output": 151
+      }
+    },
+    {
+      "id": "7-ko",
+      "kind": "today",
+      "question": "R7 Bay1 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "expectedQuery": {
+        "route": "R7",
+        "stop": "Bay1",
+        "direction": "북행",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "answer",
+        "time": "07:07",
+        "sources": [
+          "7a"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R7",
+          "stop": "Bay1"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "answer",
+        "time": "07:07",
+        "sources": [
+          "7a"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "오늘 R7 Bay1 정류장에서 북행 버스는 07:07에 출발합니다 [7a].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2224,
+        "output": 219
+      }
+    },
+    {
+      "id": "7-en",
+      "kind": "today",
+      "question": "What time does the northbound R7 leave Bay1 today?",
+      "expectedQuery": {
+        "route": "R7",
+        "stop": "Bay1",
+        "direction": "north",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "answer",
+        "time": "07:07",
+        "sources": [
+          "7a"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "north",
+          "route": "R7",
+          "stop": "Bay1"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "answer",
+        "time": "07:07",
+        "sources": [
+          "7a"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "The northbound R7 leaves Bay1 today at 07:07 [7a].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2195,
+        "output": 150
+      }
+    },
+    {
+      "id": "7-ko-tomorrow",
+      "kind": "tomorrow",
+      "question": "R7 Bay1 북행 버스 내일은 몇 시에 출발해요?",
+      "expectedQuery": {
+        "route": "R7",
+        "stop": "Bay1",
+        "direction": "북행",
+        "date": "2026-12-18"
+      },
+      "expected": {
+        "action": "answer",
+        "time": "08:12",
+        "sources": [
+          "7b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-18",
+          "direction": "북행",
+          "route": "R7",
+          "stop": "Bay1"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "answer",
+        "time": "08:12",
+        "sources": [
+          "7b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "내일(2026-12-18) R7 Bay1 북행 버스는 08:12에 출발합니다 [7b].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2286,
+        "output": 235
+      }
+    },
+    {
+      "id": "7-en-tomorrow",
+      "kind": "tomorrow",
+      "question": "When does the northbound R7 leave Bay1 tomorrow?",
+      "expectedQuery": {
+        "route": "R7",
+        "stop": "Bay1",
+        "direction": "north",
+        "date": "2026-12-18"
+      },
+      "expected": {
+        "action": "answer",
+        "time": "08:12",
+        "sources": [
+          "7b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-18",
+          "direction": "north",
+          "route": "R7",
+          "stop": "Bay1"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "answer",
+        "time": "08:12",
+        "sources": [
+          "7b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "The northbound R7 leaves Bay1 tomorrow (December 18, 2026) at 08:12 [7b].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2257,
+        "output": 219
+      }
+    },
+    {
+      "id": "8-ko",
+      "kind": "today",
+      "question": "R8 Bay1 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "expectedQuery": {
+        "route": "R8",
+        "stop": "Bay1",
+        "direction": "북행",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "8a",
+          "8b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R8",
+          "stop": "Bay1"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "8a",
+          "8b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "죄송하지만 오늘 R8 Bay1 북행 출발 시간은 정할 수 없습니다. 오늘 적용되는 최신 공지 두 개([8a], [8b])의 시간이 서로 달라서입니다.",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2270,
+        "output": 249
+      }
+    },
+    {
+      "id": "8-en",
+      "kind": "today",
+      "question": "What time does the northbound R8 leave Bay1 today?",
+      "expectedQuery": {
+        "route": "R8",
+        "stop": "Bay1",
+        "direction": "north",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "8a",
+          "8b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R8",
+          "stop": "Bay1"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "8a",
+          "8b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "I cannot choose a departure time for the northbound R8 from Bay1 today. Notices [8a] and [8b] are both the latest revision (1) in effect on 2026-12-17, but they give different times.",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2242,
+        "output": 268
+      }
+    },
+    {
+      "id": "9-ko",
+      "kind": "today",
+      "question": "R9 Bay1 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "expectedQuery": {
+        "route": "R9",
+        "stop": "Bay1",
+        "direction": "북행",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "9b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R9",
+          "stop": "Bay1"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "9b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "R9 Bay1 북행 버스의 오늘 출발 시간은 확정되지 않았습니다. 최신 공지[9b]에는 \"출발 대기 중(Departure pending)\"으로만 되어 있어 시간을 알려드릴 수 없습니다.",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2275,
+        "output": 218
+      }
+    },
+    {
+      "id": "9-en",
+      "kind": "today",
+      "question": "What time does the northbound R9 leave Bay1 today?",
+      "expectedQuery": {
+        "route": "R9",
+        "stop": "Bay1",
+        "direction": "north",
+        "date": "2026-12-17"
+      },
+      "expected": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "9b"
+        ]
+      },
+      "calls": [
+        {
+          "date": "2026-12-17",
+          "direction": "북행",
+          "route": "R9",
+          "stop": "Bay1"
+        }
+      ],
+      "queryOk": true,
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "9b"
+        ]
+      },
+      "decisionOk": true,
+      "reply": "I can't give a departure time for the northbound R9 from Bay1 today. The latest notice [9b] (revision 2) says \"Departure pending,\" which is not a readable time, and it replaces the older notice [9a].",
+      "grounding": [],
+      "language": [],
+      "format": [],
+      "problems": [],
+      "correct": true,
+      "usage": {
+        "input": 2247,
+        "output": 317
+      }
+    }
+  ]
+}
