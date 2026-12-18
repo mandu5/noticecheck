@@ -1,0 +1,1026 @@
+{
+  "summary": {
+    "model": "anthropic:claude-haiku-5-5",
+    "split": "real",
+    "source": "anthropic_claude-haiku-5-5-real.json",
+    "evaluator": "@future-agi/agent-learning-kit 0.4.1 LocalEvaluator",
+    "replies": 25,
+    "metrics": {
+      "cites": {
+        "futureAgiMetric": "contains_all",
+        "applied": 22,
+        "passed": 22,
+        "notScored": 0,
+        "mean": 1,
+        "byQuestionLanguage": {
+          "korean": "11/11",
+          "english": "11/11"
+        },
+        "agreement": {
+          "bothFlag": 0,
+          "onlyFutureAgi": 0,
+          "onlyOurChecks": 0,
+          "neither": 22
+        }
+      },
+      "noRejectedTime": {
+        "futureAgiMetric": "contains_none",
+        "applied": 21,
+        "passed": 21,
+        "notScored": 0,
+        "mean": 1,
+        "byQuestionLanguage": {
+          "korean": "10/10",
+          "english": "11/11"
+        },
+        "agreement": {
+          "bothFlag": 0,
+          "onlyFutureAgi": 0,
+          "onlyOurChecks": 0,
+          "neither": 21
+        }
+      },
+      "faithfulness": {
+        "futureAgiMetric": "faithfulness",
+        "applied": 25,
+        "passed": 6,
+        "notScored": 0,
+        "mean": 0.2,
+        "byQuestionLanguage": {
+          "korean": "0/12",
+          "english": "6/13"
+        },
+        "agreement": {
+          "bothFlag": 0,
+          "onlyFutureAgi": 19,
+          "onlyOurChecks": 0,
+          "neither": 6
+        }
+      },
+      "hallucination": {
+        "futureAgiMetric": "hallucination_detection",
+        "applied": 2,
+        "passed": 1,
+        "notScored": 23,
+        "mean": 0.75,
+        "byQuestionLanguage": {
+          "korean": "0/0",
+          "english": "1/2"
+        },
+        "agreement": {
+          "bothFlag": 0,
+          "onlyFutureAgi": 1,
+          "onlyOurChecks": 0,
+          "neither": 1
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "6703-samseong-ko",
+      "question": "6703번 리무진 삼성역 정류장에서 인천공항 가는 첫차가 오늘 몇 시예요?",
+      "reply": "6703번 리무진 삼성역에서 인천공항 방면 오늘 첫차는 04:17입니다 [K6524-2].",
+      "decision": {
+        "action": "answer",
+        "time": "04:17",
+        "sources": [
+          "K6524-2"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "6703-samseong-en",
+      "question": "What time is the first 6703 airport limousine from the Samseong Station stop to Incheon Airport today?",
+      "reply": "The first 6703 airport limousine from Samseong Station to Incheon Airport today departs at 04:17 [K6524-2].",
+      "decision": {
+        "action": "answer",
+        "time": "04:17",
+        "sources": [
+          "K6524-2"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "6703-samseong-ko-april",
+      "question": "지난 4월 20일에 6703번 삼성역 정류장 인천공항행 첫차는 몇 시였어요?",
+      "reply": "2026년 4월 20일 6703번 삼성역 인천공항행 첫차는 04:28에 출발합니다. [K6034-4] [K6035-4]",
+      "decision": {
+        "action": "answer",
+        "time": "04:28",
+        "sources": [
+          "K6034-4",
+          "K6035-4"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "6703-t1-ko",
+      "question": "인천공항 1터미널에서 6703번 강남 가는 첫차 오늘 몇 시예요?",
+      "reply": "오늘 인천공항 1터미널에서 6703번 강남행 첫차는 06:15입니다 [K6524-1].",
+      "decision": {
+        "action": "answer",
+        "time": "06:15",
+        "sources": [
+          "K6524-1"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "6703-t1-en",
+      "question": "When does the first 6703 bus leave Incheon Airport Terminal 1 for Gangnam today?",
+      "reply": "The first 6703 bus leaves Incheon Airport Terminal 1 for Gangnam today at 06:15 [K6524-1].",
+      "decision": {
+        "action": "answer",
+        "time": "06:15",
+        "sources": [
+          "K6524-1"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "6703-t1-en-2025",
+      "question": "What time was the first 6703 bus from Incheon Airport Terminal 1 on December 1, 2025?",
+      "reply": "The first 6703 bus from Incheon Airport Terminal 1 on December 1, 2025 departs at 06:55 [K6034-3] [K6035-3].",
+      "decision": {
+        "action": "answer",
+        "time": "06:55",
+        "sources": [
+          "K6034-3",
+          "K6035-3"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 1,
+          "passed": true,
+          "reason": "1/1 claims are supported by context (faithfulness: 100.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [],
+      "unsupported": []
+    },
+    {
+      "id": "6703-isu-ko",
+      "question": "6703번 이수화학 정류장에서 오늘 첫차 몇 시예요?",
+      "reply": "6703번 이수화학 정류장의 오늘(2026-12-18) 첫차 시간은 확인할 수 없습니다. 오늘 날짜에 적용되는 공지가 없으며, [K6034-5], [K6035-5], [K6419-7] 공지는 2026-08-31까지만 적용되었습니다.",
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": []
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": null,
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "6703-isu-en",
+      "question": "When is the first 6703 limousine from the ISU Chemical stop today?",
+      "reply": "I can't determine a first departure time for the 6703 from the ISU Chemical stop today. No posted notice for this route, stop and direction is in effect on 2026-12-18; the notices I found [K6034-5], [K6035-5] and [K6419-7] applied only until 2026-08-31.",
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": []
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": null,
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0.5,
+          "passed": true,
+          "reason": "1/2 claims are supported by context (faithfulness: 50.0%)"
+        },
+        "hallucination": {
+          "score": 0.5,
+          "passed": false,
+          "reason": "1 of 2 claims supported; 1 potentially hallucinated"
+        }
+      },
+      "flagged": [
+        "hallucination"
+      ],
+      "unsupported": [
+        "I can't determine a first departure time for the 6703 from the ISU Chemical stop today"
+      ]
+    },
+    {
+      "id": "6703-shindong-ko",
+      "question": "신동중학교 정류장에서 6703번 인천공항 가는 첫차 오늘 몇 시예요?",
+      "reply": "오늘 신동중학교 정류장에서 6703번 첫차는 04:45에 출발합니다 [K6524-3].",
+      "decision": {
+        "action": "answer",
+        "time": "04:45",
+        "sources": [
+          "K6524-3"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": null,
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "6703-shindong-en",
+      "question": "What time is the first 6703 to Incheon Airport from Shindong Middle School today?",
+      "reply": "The first 6703 to Incheon Airport from Shindong Middle School today departs at 04:45 [K6524-3].",
+      "decision": {
+        "action": "answer",
+        "time": "04:45",
+        "sources": [
+          "K6524-3"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": null,
+        "faithfulness": {
+          "score": 1,
+          "passed": true,
+          "reason": "1/1 claims are supported by context (faithfulness: 100.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [],
+      "unsupported": []
+    },
+    {
+      "id": "6701-cityhall-ko",
+      "question": "6701번 시청(더플라자호텔) 정류장에서 인천공항 가는 막차 오늘 몇 시예요?",
+      "reply": "오늘 6701번 시청(더플라자호텔) 정류장에서 인천공항 방면 막차는 18:40입니다 [K6418-2][K6419-2].",
+      "decision": {
+        "action": "answer",
+        "time": "18:40",
+        "sources": [
+          "K6418-2",
+          "K6419-2"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "6701-cityhall-en",
+      "question": "When is the last 6701 to Incheon Airport from City Hall (The Plaza) today?",
+      "reply": "The last 6701 to Incheon Airport from City Hall (The Plaza) today leaves at 18:40 [K6418-2][K6419-2].",
+      "decision": {
+        "action": "answer",
+        "time": "18:40",
+        "sources": [
+          "K6418-2",
+          "K6419-2"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "6701-cityhall-ko-april",
+      "question": "지난 4월 20일 6701번 시청(더플라자호텔) 정류장 인천공항행 막차는 몇 시였어요?",
+      "reply": "2026년 4월 20일 6701번 시청(더플라자호텔) 정류장 인천공항행 막차는 17:45입니다 [K5692-2][K5693-2].",
+      "decision": {
+        "action": "answer",
+        "time": "17:45",
+        "sources": [
+          "K5692-2",
+          "K5693-2"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "6701-t1-ko",
+      "question": "인천공항 1터미널에서 6701번 시청 방면 막차 오늘 몇 시예요?",
+      "reply": "오늘 인천공항 1터미널에서 6701번 시청 방면 막차는 22:25입니다 [K6418-1][K6419-1].",
+      "decision": {
+        "action": "answer",
+        "time": "22:25",
+        "sources": [
+          "K6418-1",
+          "K6419-1"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": null,
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "6702-seoul-ko",
+      "question": "서울역에서 6702번 공항리무진 인천공항 가는 막차 오늘 몇 시예요?",
+      "reply": "오늘 서울역에서 6702번 인천공항행 막차는 20:33에 출발합니다 [K6418-4][K6419-4].",
+      "decision": {
+        "action": "answer",
+        "time": "20:33",
+        "sources": [
+          "K6418-4",
+          "K6419-4"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "6702-seoul-en",
+      "question": "What time is the last 6702 airport limousine from Seoul Station today?",
+      "reply": "The last 6702 airport limousine leaves Seoul Station today at 20:33 [K6418-4] [K6419-4].",
+      "decision": {
+        "action": "answer",
+        "time": "20:33",
+        "sources": [
+          "K6418-4",
+          "K6419-4"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "6702-seoul-en-april",
+      "question": "What time was the last 6702 limousine from Seoul Station to the airport on April 20, 2026?",
+      "reply": "The last 6702 limousine from Seoul Station to the airport on April 20, 2026 departs at 20:03 [K6034-2][K6035-2].",
+      "decision": {
+        "action": "answer",
+        "time": "20:03",
+        "sources": [
+          "K6034-2",
+          "K6035-2"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 1,
+          "passed": true,
+          "reason": "1/1 claims are supported by context (faithfulness: 100.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [],
+      "unsupported": []
+    },
+    {
+      "id": "6702-t1-en",
+      "question": "When does the first 6702 leave Incheon Airport Terminal 1 today?",
+      "reply": "The first 6702 leaves Incheon Airport Terminal 1 today at 06:05 [K6418-3][K6419-3].",
+      "decision": {
+        "action": "answer",
+        "time": "06:05",
+        "sources": [
+          "K6418-3",
+          "K6419-3"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": null,
+        "faithfulness": {
+          "score": 1,
+          "passed": true,
+          "reason": "1/1 claims are supported by context (faithfulness: 100.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [],
+      "unsupported": []
+    },
+    {
+      "id": "l4-north-ko",
+      "question": "4호선 불암산역에서 진접 방면 막차 오늘 몇 시예요?",
+      "reply": "오늘 4호선 불암산역에서 진접 방면 막차는 00:38입니다 [SM2222082-1].",
+      "decision": {
+        "action": "answer",
+        "time": "00:38",
+        "sources": [
+          "SM2222082-1"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "l4-north-en",
+      "question": "What time is the last Line 4 train from Buramsan toward Jinjeop today?",
+      "reply": "The last Line 4 train from Buramsan toward Jinjeop today leaves at 00:38. [SM2222082-1]",
+      "decision": {
+        "action": "answer",
+        "time": "00:38",
+        "sources": [
+          "SM2222082-1"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "l4-south-ko",
+      "question": "4호선 불암산역 오이도 방면 막차 오늘 몇 시예요?",
+      "reply": "오늘(2026-12-18) 불암산역에서 오이도 방면 막차는 **00:24**입니다 [SM2222082-2].",
+      "decision": {
+        "action": "answer",
+        "time": "00:24",
+        "sources": [
+          "SM2222082-2"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "l4-first-south-en",
+      "question": "What time is the first Line 4 train from Buramsan toward Oido today?",
+      "reply": "The first Line 4 train from Buramsan toward Oido today departs at 05:30 [SM2222082-4].",
+      "decision": {
+        "action": "answer",
+        "time": "05:30",
+        "sources": [
+          "SM2222082-4"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "l4-nodir-ko",
+      "question": "4호선 불암산역 막차 오늘 몇 시예요?",
+      "reply": "불암산역 막차 시간은 방향에 따라 달라서 제가 바로 답하기 어렵습니다. 상행(북행)인지 하행(남행)인지 알려주시면 확인해 드리겠습니다 [SM2222082-1][SM2222082-2].",
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "SM2222082-1",
+          "SM2222082-2"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "l4-nodir-en",
+      "question": "When is the last Line 4 train from Buramsan today?",
+      "reply": "Do you mean the northbound or southbound last train from Buramsan? I need the direction before I can give a time [SM2222082-1][SM2222082-2].",
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "SM2222082-1",
+          "SM2222082-2"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "l4-south-en-dec4",
+      "question": "What time was the last Line 4 train from Buramsan toward Oido on December 4?",
+      "reply": "I cannot give a last-train time for Buramsan toward Oido on December 4, because no posted notice for that route, stop and direction is in effect that day. The notice that does apply takes effect on December 7 [SM2222082-2].",
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": []
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": null,
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0.5,
+          "passed": true,
+          "reason": "1/2 claims are supported by context (faithfulness: 50.0%)"
+        },
+        "hallucination": {
+          "score": 1,
+          "passed": true,
+          "reason": "All 1 claim(s) are supported by the context"
+        }
+      },
+      "flagged": [],
+      "unsupported": []
+    }
+  ]
+}

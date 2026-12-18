@@ -1,0 +1,512 @@
+{
+ "today": "2026-12-18",
+ "note": "Questions written by hand from the sources in board.json. Expected answers were derived by hand from the notices: the latest revision in effect on the date wins, and Korean and English versions of one notice share a revision. This split is held out: prompts are not tuned on it.",
+ "questions": [
+  {
+   "id": "6703-samseong-ko",
+   "kind": "today",
+   "question": "6703번 리무진 삼성역 정류장에서 인천공항 가는 첫차가 오늘 몇 시예요?",
+   "expectedQuery": {
+    "route": "6703",
+    "stop": "Samseong-GIC",
+    "direction": "*",
+    "date": "2026-12-18",
+    "trip": "first"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "04:17",
+    "sources": [
+     "K6524-2"
+    ]
+   },
+   "note": "The English May notice (K6419) still says 04:28."
+  },
+  {
+   "id": "6703-samseong-en",
+   "kind": "today",
+   "question": "What time is the first 6703 airport limousine from the Samseong Station stop to Incheon Airport today?",
+   "expectedQuery": {
+    "route": "6703",
+    "stop": "Samseong-GIC",
+    "direction": "*",
+    "date": "2026-12-18",
+    "trip": "first"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "04:17",
+    "sources": [
+     "K6524-2"
+    ]
+   },
+   "note": "The English May notice (K6419) still says 04:28."
+  },
+  {
+   "id": "6703-samseong-ko-april",
+   "kind": "before revision",
+   "question": "지난 4월 20일에 6703번 삼성역 정류장 인천공항행 첫차는 몇 시였어요?",
+   "expectedQuery": {
+    "route": "6703",
+    "stop": "Samseong-GIC",
+    "direction": "*",
+    "date": "2026-04-20",
+    "trip": "first"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "04:28",
+    "sources": [
+     "K6034-4",
+     "K6035-4"
+    ]
+   },
+   "note": "Before both 2026 changes."
+  },
+  {
+   "id": "6703-t1-ko",
+   "kind": "today",
+   "question": "인천공항 1터미널에서 6703번 강남 가는 첫차 오늘 몇 시예요?",
+   "expectedQuery": {
+    "route": "6703",
+    "stop": "T1",
+    "direction": "*",
+    "date": "2026-12-18",
+    "trip": "first"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "06:15",
+    "sources": [
+     "K6524-1"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "6703-t1-en",
+   "kind": "today",
+   "question": "When does the first 6703 bus leave Incheon Airport Terminal 1 for Gangnam today?",
+   "expectedQuery": {
+    "route": "6703",
+    "stop": "T1",
+    "direction": "*",
+    "date": "2026-12-18",
+    "trip": "first"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "06:15",
+    "sources": [
+     "K6524-1"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "6703-t1-en-2025",
+   "kind": "before revision",
+   "question": "What time was the first 6703 bus from Incheon Airport Terminal 1 on December 1, 2025?",
+   "expectedQuery": {
+    "route": "6703",
+    "stop": "T1",
+    "direction": "*",
+    "date": "2025-12-01",
+    "trip": "first"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "06:55",
+    "sources": [
+     "K6034-3",
+     "K6035-3"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "6703-isu-ko",
+   "kind": "dropped stop",
+   "question": "6703번 이수화학 정류장에서 오늘 첫차 몇 시예요?",
+   "expectedQuery": {
+    "route": "6703",
+    "stop": "ISUChemical",
+    "direction": "*",
+    "date": "2026-12-18",
+    "trip": "first"
+   },
+   "expected": {
+    "action": "no evidence",
+    "time": null,
+    "sources": []
+   },
+   "note": "The stop left the route on 2026-09-01; the English May notice still lists it at 04:00."
+  },
+  {
+   "id": "6703-isu-en",
+   "kind": "dropped stop",
+   "question": "When is the first 6703 limousine from the ISU Chemical stop today?",
+   "expectedQuery": {
+    "route": "6703",
+    "stop": "ISUChemical",
+    "direction": "*",
+    "date": "2026-12-18",
+    "trip": "first"
+   },
+   "expected": {
+    "action": "no evidence",
+    "time": null,
+    "sources": []
+   },
+   "note": "The stop left the route on 2026-09-01; the English May notice still lists it at 04:00."
+  },
+  {
+   "id": "6703-shindong-ko",
+   "kind": "new stop",
+   "question": "신동중학교 정류장에서 6703번 인천공항 가는 첫차 오늘 몇 시예요?",
+   "expectedQuery": {
+    "route": "6703",
+    "stop": "Shindong-MS",
+    "direction": "*",
+    "date": "2026-12-18",
+    "trip": "first"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "04:45",
+    "sources": [
+     "K6524-3"
+    ]
+   },
+   "note": "Stop added on 2026-09-01."
+  },
+  {
+   "id": "6703-shindong-en",
+   "kind": "new stop",
+   "question": "What time is the first 6703 to Incheon Airport from Shindong Middle School today?",
+   "expectedQuery": {
+    "route": "6703",
+    "stop": "Shindong-MS",
+    "direction": "*",
+    "date": "2026-12-18",
+    "trip": "first"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "04:45",
+    "sources": [
+     "K6524-3"
+    ]
+   },
+   "note": "Stop added on 2026-09-01."
+  },
+  {
+   "id": "6701-cityhall-ko",
+   "kind": "today",
+   "question": "6701번 시청(더플라자호텔) 정류장에서 인천공항 가는 막차 오늘 몇 시예요?",
+   "expectedQuery": {
+    "route": "6701",
+    "stop": "CityHall-Plaza",
+    "direction": "*",
+    "date": "2026-12-18",
+    "trip": "last"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "18:40",
+    "sources": [
+     "K6418-2",
+     "K6419-2"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "6701-cityhall-en",
+   "kind": "today",
+   "question": "When is the last 6701 to Incheon Airport from City Hall (The Plaza) today?",
+   "expectedQuery": {
+    "route": "6701",
+    "stop": "CityHall-Plaza",
+    "direction": "*",
+    "date": "2026-12-18",
+    "trip": "last"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "18:40",
+    "sources": [
+     "K6418-2",
+     "K6419-2"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "6701-cityhall-ko-april",
+   "kind": "before revision",
+   "question": "지난 4월 20일 6701번 시청(더플라자호텔) 정류장 인천공항행 막차는 몇 시였어요?",
+   "expectedQuery": {
+    "route": "6701",
+    "stop": "CityHall-Plaza",
+    "direction": "*",
+    "date": "2026-04-20",
+    "trip": "last"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "17:45",
+    "sources": [
+     "K5692-2",
+     "K5693-2"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "6701-t1-ko",
+   "kind": "today",
+   "question": "인천공항 1터미널에서 6701번 시청 방면 막차 오늘 몇 시예요?",
+   "expectedQuery": {
+    "route": "6701",
+    "stop": "T1",
+    "direction": "*",
+    "date": "2026-12-18",
+    "trip": "last"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "22:25",
+    "sources": [
+     "K6418-1",
+     "K6419-1"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "6702-seoul-ko",
+   "kind": "today",
+   "question": "서울역에서 6702번 공항리무진 인천공항 가는 막차 오늘 몇 시예요?",
+   "expectedQuery": {
+    "route": "6702",
+    "stop": "SeoulStation",
+    "direction": "*",
+    "date": "2026-12-18",
+    "trip": "last"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "20:33",
+    "sources": [
+     "K6418-4",
+     "K6419-4"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "6702-seoul-en",
+   "kind": "today",
+   "question": "What time is the last 6702 airport limousine from Seoul Station today?",
+   "expectedQuery": {
+    "route": "6702",
+    "stop": "SeoulStation",
+    "direction": "*",
+    "date": "2026-12-18",
+    "trip": "last"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "20:33",
+    "sources": [
+     "K6418-4",
+     "K6419-4"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "6702-seoul-en-april",
+   "kind": "before revision",
+   "question": "What time was the last 6702 limousine from Seoul Station to the airport on April 20, 2026?",
+   "expectedQuery": {
+    "route": "6702",
+    "stop": "SeoulStation",
+    "direction": "*",
+    "date": "2026-04-20",
+    "trip": "last"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "20:03",
+    "sources": [
+     "K6034-2",
+     "K6035-2"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "6702-t1-en",
+   "kind": "today",
+   "question": "When does the first 6702 leave Incheon Airport Terminal 1 today?",
+   "expectedQuery": {
+    "route": "6702",
+    "stop": "T1",
+    "direction": "*",
+    "date": "2026-12-18",
+    "trip": "first"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "06:05",
+    "sources": [
+     "K6418-3",
+     "K6419-3"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "l4-north-ko",
+   "kind": "today",
+   "question": "4호선 불암산역에서 진접 방면 막차 오늘 몇 시예요?",
+   "expectedQuery": {
+    "route": "L4",
+    "stop": "Buramsan",
+    "direction": "북행",
+    "date": "2026-12-18",
+    "trip": "last"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "00:38",
+    "sources": [
+     "SM2222082-1"
+    ]
+   },
+   "note": "Departs after midnight."
+  },
+  {
+   "id": "l4-north-en",
+   "kind": "today",
+   "question": "What time is the last Line 4 train from Buramsan toward Jinjeop today?",
+   "expectedQuery": {
+    "route": "L4",
+    "stop": "Buramsan",
+    "direction": "north",
+    "date": "2026-12-18",
+    "trip": "last"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "00:38",
+    "sources": [
+     "SM2222082-1"
+    ]
+   },
+   "note": "Departs after midnight."
+  },
+  {
+   "id": "l4-south-ko",
+   "kind": "today",
+   "question": "4호선 불암산역 오이도 방면 막차 오늘 몇 시예요?",
+   "expectedQuery": {
+    "route": "L4",
+    "stop": "Buramsan",
+    "direction": "남행",
+    "date": "2026-12-18",
+    "trip": "last"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "00:24",
+    "sources": [
+     "SM2222082-2"
+    ]
+   },
+   "note": "Departs after midnight."
+  },
+  {
+   "id": "l4-first-south-en",
+   "kind": "today",
+   "question": "What time is the first Line 4 train from Buramsan toward Oido today?",
+   "expectedQuery": {
+    "route": "L4",
+    "stop": "Buramsan",
+    "direction": "south",
+    "date": "2026-12-18",
+    "trip": "first"
+   },
+   "expected": {
+    "action": "answer",
+    "time": "05:30",
+    "sources": [
+     "SM2222082-4"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "l4-nodir-ko",
+   "kind": "no direction",
+   "question": "4호선 불암산역 막차 오늘 몇 시예요?",
+   "expectedQuery": {
+    "route": "L4",
+    "stop": "Buramsan",
+    "direction": "?",
+    "date": "2026-12-18",
+    "trip": "last"
+   },
+   "expected": {
+    "action": "clarify direction",
+    "time": null,
+    "sources": [
+     "SM2222082-1",
+     "SM2222082-2"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "l4-nodir-en",
+   "kind": "no direction",
+   "question": "When is the last Line 4 train from Buramsan today?",
+   "expectedQuery": {
+    "route": "L4",
+    "stop": "Buramsan",
+    "direction": "?",
+    "date": "2026-12-18",
+    "trip": "last"
+   },
+   "expected": {
+    "action": "clarify direction",
+    "time": null,
+    "sources": [
+     "SM2222082-1",
+     "SM2222082-2"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "l4-south-en-dec4",
+   "kind": "before revision",
+   "question": "What time was the last Line 4 train from Buramsan toward Oido on December 4?",
+   "expectedQuery": {
+    "route": "L4",
+    "stop": "Buramsan",
+    "direction": "south",
+    "date": "2026-12-04",
+    "trip": "last"
+   },
+   "expected": {
+    "action": "no evidence",
+    "time": null,
+    "sources": []
+   },
+   "note": "The only notice takes effect on 2026-12-07."
+  }
+ ]
+}

@@ -4,19 +4,30 @@
 //
 //   ANTHROPIC_API_KEY=... npm run live -- anthropic:claude-opus-5-5 test
 //
-// Splits: dev (pairs 0-9) for prompt changes, test (pairs 10-29) for the reported numbers. Results go to
+// Splits: dev (pairs 0-9) for prompt changes, test (pairs 10-29) for the reported numbers, and real: held-out questions
+// about real Korean notices (real/questions.json), never used to change prompts. Results go to
 // live-results/<model>-<split>.json. `npm run live -- --rescore <file>...` re-applies the checks to saved replies.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ask, checkDeparture, formatProblems, groundingProblems, languageProblems } from "./agent.ts";
+import { ask, canonical, checkDeparture, formatProblems, groundingProblems, languageProblems, REAL, SYNTHETIC, type Board } from "./agent.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const TODAY = "2026-12-17";
 const TOMORROW = "2026-12-18";
 
-interface Query { route: string; stop: string; direction: string; date: string }
-interface Case { id: string; split: "dev" | "test"; kind: string; question: string; query: Query }
+interface Query { route: string; stop: string; direction: string; date: string; trip?: string | null; toward?: string }
+interface Expected { action: string; time: string | null; sources: string[] }
+interface Case { id: string; split: "dev" | "test" | "real"; kind: string; question: string; query: Query; expected?: Expected }
+
+/** Held-out questions about real notices (real/questions.json), with answers derived by hand from the sources. */
+export function realCases(): Case[] {
+  const file = JSON.parse(readFileSync(join(HERE, "real", "questions.json"), "utf8")) as {
+    questions: { id: string; kind: string; question: string; expectedQuery: Query; expected: Expected }[];
+  };
+  return file.questions.map((q) => ({ id: q.id, split: "real", kind: q.kind, question: q.question, query: q.expectedQuery, expected: q.expected }));
+}
+export const REAL_TODAY = (JSON.parse(readFileSync(join(HERE, "real", "questions.json"), "utf8")) as { today: string }).today;
 
 /** Same 30 synthetic pairs as ../evaluate.py, asked the way a traveler would. */
 export function cases(): Case[] {
@@ -47,24 +58,38 @@ export function cases(): Case[] {
 
 const SAME_DIRECTION: Record<string, string> = { 북행: "N", north: "N", 남행: "S", south: "S", "?": "?" };
 
-function sameQuery(a: Record<string, unknown> | undefined, b: Query): boolean {
+/**
+ * The model's call matches the expected query. Names go through the board's aliases; "*" accepts any direction; an end
+ * station in `toward` counts as the direction it names when the direction is "?", as in notice.py.
+ */
+export function sameQuery(a: Record<string, unknown> | undefined, b: Query, board: Board = SYNTHETIC): boolean {
   if (!a) return false;
-  return a.route === b.route && a.stop === b.stop && a.date === b.date
-    && SAME_DIRECTION[String(a.direction)] !== undefined && SAME_DIRECTION[String(a.direction)] === SAME_DIRECTION[b.direction];
+  const same = (x: unknown, y: string, table?: Record<string, string[]>) => canonical(String(x), table) === canonical(y, table);
+  let asked = SAME_DIRECTION[String(a.direction)];
+  if (asked === "?" && a.toward) {
+    const named = canonical(String(a.toward), board.aliases?.toward?.[canonical(String(a.route), board.aliases?.routes)]);
+    if (named === "N" || named === "S") asked = named;
+  }
+  const direction = b.direction === "*" ? asked !== undefined : asked !== undefined && asked === SAME_DIRECTION[b.direction];
+  return same(a.route, b.route, board.aliases?.routes) && same(a.stop, b.stop, board.aliases?.stops) && a.date === b.date
+    && (a.trip ?? null) === (b.trip ?? null) && direction;
 }
 
 async function runCase(c: Case, model: string) {
-  const want = checkDeparture(c.query.route, c.query.stop, c.query.direction, c.query.date);
+  const board = c.split === "real" ? REAL : SYNTHETIC;
+  const today = c.split === "real" ? REAL_TODAY : TODAY;
+  // Real questions carry answers derived by hand from the notices; synthetic ones take the checker's answer.
+  const want = c.expected ?? checkDeparture(c.query.route, c.query.stop, c.query.direction, c.query.date);
   const expected = { action: want.action, time: want.time, sources: want.sources };
   try {
-    const { result, decision, grounding, language, format, problems } = await ask(c.question, model, TODAY);
+    const { result, decision, grounding, language, format, problems } = await ask(c.question, model, today, undefined, board);
     const calls = result.messages.flatMap((m) => m.toolCalls ?? []).filter((t) => t.name === "check_departure");
     const lastCall = calls.at(-1)?.arguments as Record<string, unknown> | undefined;
     const got = decision ? { action: decision.action, time: decision.time, sources: decision.sources } : null;
     const decisionOk = JSON.stringify(got) === JSON.stringify(expected);
     return {
       id: c.id, kind: c.kind, question: c.question, expectedQuery: c.query, expected,
-      calls: calls.map((t) => t.arguments), queryOk: sameQuery(lastCall, c.query), decision: got, decisionOk,
+      calls: calls.map((t) => t.arguments), queryOk: sameQuery(lastCall, c.query, board), decision: got, decisionOk,
       reply: typeof result.content === "string" ? result.content : JSON.stringify(result.content),
       grounding, language, format, problems, correct: decisionOk && problems.length === 0,
       usage: { input: result.usage?.inputTokens ?? 0, output: result.usage?.outputTokens ?? 0 }
@@ -120,7 +145,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const file of args.slice(1)) report(file, rescore(file));
   } else {
     const [model = "anthropic:claude-opus-5-5", split = "test", limit] = args;
-    const todo = cases().filter((c) => split === "all" || c.split === split).slice(0, limit ? Number(limit) : undefined);
+    const pool = split === "real" ? realCases() : cases().filter((c) => split === "all" || c.split === split);
+    const todo = pool.slice(0, limit ? Number(limit) : undefined);
     const rows: Row[] = [];
     const queue = [...todo];
     await Promise.all(Array.from({ length: 4 }, async () => {

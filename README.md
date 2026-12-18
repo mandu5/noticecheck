@@ -11,7 +11,7 @@ Use Python 3.10 or later. No packages, credentials or network access are require
 In the fictional example, notice 2a applies on December 17 (07:02). Change the query date to December 18 and 2b takes effect (08:07). Replace the direction with ? to get a clarification request. On December 18, set both revisions to 1 to see a conflict.
 
 ## Scope
-Use ROUTE STOP DIRECTION YYYY-MM-DD with single-token route and stop identifiers. Directions are 북행, 남행, north, south or ?. Each service has one scheduled departure per day. Times are local. The input notices are structured and use the text formats 출발 HH:MM and Departure HH:MM.
+Use ROUTE STOP DIRECTION YYYY-MM-DD with single-token route and stop identifiers. Directions are 북행, 남행, north, south or ?. Each service has one scheduled departure per day. Times are local. The input notices are structured and use the text formats 출발 HH:MM and Departure HH:MM. The agent sends a JSON `query` instead, which may also name a first or last `trip` and a `toward` end station, with `aliases` for the names a notice prints.
 
 The evaluator regenerates demo.json and writes runs.json. It compares a last-notice baseline with deterministic rules on 30 synthetic notice pairs in two direction languages. The test split uses 20 pairs with the same five templates as development. These checks do not measure real-world accuracy. This prototype has no live transit feed.
 
@@ -22,7 +22,7 @@ Use Node.js 22.18 or later.
 
     cd agent && npm install
     npm run replay     # five scenarios, no API key, network blocked
-    npm test           # 20 tests
+    npm test           # 29 tests
     npm run evals      # Future AGI evals on the saved replies, offline
     ANTHROPIC_API_KEY=... npm run live -- anthropic:claude-opus-5-5 test
 
@@ -75,4 +75,41 @@ The change did not help questions without a direction: replies adding "times dep
 
 The full trace, with Omega's raw events, is in `agent/traces/opus-r14-no-evidence.json`. Sending traces to the Future AGI platform needs `FI_API_KEY` and `FI_SECRET_KEY`; these traces stay local.
 
-These questions are synthetic and the notice board is fictional, so the results do not measure real-world accuracy.
+These questions are synthetic and the notice board is fictional, so the results above do not measure real-world accuracy. The next section tests real notices.
+
+## Real notices
+`agent/real/board.json` holds 35 first and last departures from eight official notice pages, fetched on 2026-12-18. `agent/real/questions.json` asks 25 questions about them (12 Korean, 13 English), with answers we derived by hand from the notices. `npm test` checks that the checker gives every one of those answers.
+
+    ANTHROPIC_API_KEY=... npm run live -- anthropic:claude-opus-5-5 real
+
+| Source | Operator | Language | Posted | Takes effect |
+|---|---|---|---|---|
+| [6701 timetable change](https://klimousine.com/center/notice_view.php?ptype=view&idx=5692) ([English](https://klimousine.com/EN/center/notice_view.php?ptype=view&idx=5693)) | K Airport Limousine | ko, en | 2024-09-05 | 2024-09-10 |
+| [6702, 6703 timetable change](https://klimousine.com/center/notice_view.php?ptype=view&idx=6034) ([English](https://klimousine.com/EN/center/notice_view.php?ptype=view&idx=6035)) | K Airport Limousine | ko, en | 2025-04-01 | 2025-04-07 |
+| [6701, 6702, 6703, 6705A timetable change](https://klimousine.com/center/notice_view.php?ptype=view&idx=6418) ([English](https://klimousine.com/EN/center/notice_view.php?ptype=view&idx=6419)) | K Airport Limousine | ko, en | 2026-04-27 | 2026-05-01 (see below) |
+| [6703 new Jamwon-dong stops](https://klimousine.com/center/notice_view.php?ptype=view&idx=6524) | K Airport Limousine | ko and en, one page | 2026-08-20 | 2026-09-01 |
+| [Line 4 timetable adjustment](http://www.seoulmetro.co.kr/kr/board.do?menuIdx=546&bbsIdx=2222082), weekday timetable attached | Seoul Metro | ko | 2026-11-27 | 2026-12-07 |
+
+None of these pages shows a license. We store only departure times, dates, stop names and, for Line 4, where each train ends. No notice text is copied.
+
+**A real Korean and English disagreement.** The Korean notice posted on 2026-04-27 now says route 6703 changes on 2026-09-01 and shows the September timetable. The English notice posted the same day says all four routes, including 6703, change on 2026-05-01. Its 6703 timetable differs: the first bus from Samseong Station at 04:28 instead of 04:17, and a stop at ISU Chemical that the Korean page no longer lists. The English board has no counterpart for the September notice. For the other routes and years, the Korean and English timetables match. We did not ask about 6703 between May and August 2026, because the notices do not settle which timetable applied then.
+
+**Questions.** There are 14 about today and 5 about a date before the latest revision, for example April 2026 or 3 days before the Line 4 change. Two ask about ISU Chemical, which left route 6703, and two about Shindong Middle School, which joined it. Two give no direction. Before the first run, we changed the tool so these questions could be asked. It takes `trip` (first or last departure), maps the Korean and English names each notice prints to one ID, and accepts any direction at limousine stops that serve one direction. When no notice applies, its reason names the notices that expired or have not started. We did not change the prompt; only the tool schema gained these fields.
+
+| | First run (held out) | Same replies, fixed time check | After the fixes below |
+|---|---|---|---|
+| Claude Opus 5.5 | 24/25 | 25/25 | 25/25 |
+| Claude Haiku 5.5 | 23/25 | 23/25 | 25/25 |
+
+We read every reply. The first-run replies are in `agent/live-results/real-before-fix/`.
+
+- Opus wrote 20:33 as 20시 33분. The time was right, but our check only read the HH:MM form, so a wrong time written the Korean way would also have passed. The check now reads Korean time notation. Rescoring all 362 saved replies changed only this one.
+- Haiku asked "northbound or southbound?" when an English question said "toward Jinjeop" or "toward Oido". In Korea a train's direction is named by its end station, and the tool had no field for that. It now takes `toward`, which each route maps to a direction (상행/하행, 진접/오이도). An end station the board does not know leaves the direction open, so the checker still asks.
+- While checking those answers against the timetable we found a gap in our own expected answers. The last southbound train from Buramsan (00:24) ends at Seoul Station, and the first one (05:30) ends at Sadang. The last train that reaches Oido leaves at 22:35. Each Line 4 record now keeps its train's end station, and the tool returns it as `ends_at`.
+- After those two changes, Haiku once shortened 4호선 to "4", which matched no route, and declined to give a time. Line 4 now also answers to the bare number, as 6701번 does to 6701.
+
+What this does not show. The first run is the held-out result. The later columns were measured on the same questions the fixes came from. Opus told the traveler where the train ends in both southbound answers; Haiku did not in either, and no check covers this yet. Eight pages and 25 questions are a small sample. Several other notices we found publish their timetables only as images, so we left them out. The Line 4 records come from the weekday timetable, and weekends are not modeled. After adding `toward`, Haiku scored 26/26 on the dev split again. Opus scored 26/26 on dev after the `trip` change but was not re-run after `toward`, to stay within budget.
+
+Future AGI's local evaluators on the final real replies: `contains_all` 21/22 (Opus) and 22/22 (Haiku), where the one miss is the 20시 33분 reply; `contains_none` 21/21 for both. `hallucination_detection` scored 4 Opus and 2 Haiku English replies and flagged three sentences. Two were Opus saying the train goes all the way to Jinjeop or does not reach Oido, which follows from `ends_at` but is worded differently. The third was a true Haiku sentence declining to give a time.
+
+These runs used 166,584 input and 20,002 output tokens on Opus 5.5, and 290,144 input and 36,383 output tokens on Haiku 5.5, about $1.11 at list prices.

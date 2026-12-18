@@ -13,6 +13,25 @@ const CHECKER = join(HERE, "..", "notice.py");
 /** Fictional notices: the 30 synthetic pairs from ../evaluate.py. */
 export const BOARD = JSON.parse(readFileSync(join(HERE, "board.json"), "utf8"));
 
+/** A set of notices, with optional Korean and English names for route and stop IDs. */
+export interface Board {
+  /** `to` is where the train ends, when the timetable says. */
+  notices: { id: string; route: string; stop: string; dir: string; trip?: string; to?: string; revision: number; text: string; from: string; until?: string }[];
+  /** `toward` maps the end-station names a traveler may use for a direction, per route, to N or S. */
+  aliases?: { routes?: Record<string, string[]>; stops?: Record<string, string[]>; toward?: Record<string, Record<string, string[]>> };
+}
+export const SYNTHETIC: Board = { notices: BOARD };
+/** Real notices from Korean operators, fetched 2026-12-18 (see real/board.json for sources). */
+export const REAL: Board = JSON.parse(readFileSync(join(HERE, "real", "board.json"), "utf8"));
+
+/** The same normalization and alias lookup as notice.py, so a query can be compared with the expected one. */
+export function canonical(value: string, table: Record<string, string[]> = {}): string {
+  const norm = (s: string) => String(s).replace(/[\s()\[\]{}.,·\-/&'’"]/g, "").toLowerCase();
+  const key = norm(value);
+  for (const [id, names] of Object.entries(table)) if (key === norm(id) || names.some((n) => key === norm(n))) return id;
+  return key;
+}
+
 export interface Decision {
   action: "answer" | "clarify direction" | "no evidence" | "conflict";
   time: string | null;
@@ -20,7 +39,6 @@ export interface Decision {
   trace: [string, string | number][];
 }
 
-interface Notice { id: string; text: string; revision: number }
 const TIME_TEXT = /^(?:출발|Departure) ([01]\d|2[0-3]):([0-5]\d)$/;
 
 /**
@@ -28,8 +46,9 @@ const TIME_TEXT = /^(?:출발|Departure) ([01]\d|2[0-3]):([0-5]\d)$/;
  * such as "the only notice I found is [14b]" when the older notice 14a exists (found with Future AGI's
  * hallucination_detection on saved live replies). It never quotes a time, so the reply cannot pick one up from it.
  */
-export function reasonFor(d: Decision, date: string): string | null {
+export function reasonFor(d: Decision, date: string, board: Board = SYNTHETIC): string | null {
   const ids = (list: string[]) => list.map((id) => `[${id}]`).join(" and ");
+  const byId = new Map(board.notices.map((n) => [n.id, n]));
   const latest = d.trace.find(([id]) => id === "revision")?.[1];
   switch (d.action) {
     case "answer":
@@ -39,8 +58,19 @@ export function reasonFor(d: Decision, date: string): string | null {
     case "conflict":
       return `Notices ${ids(d.sources)} are both the latest revision (${latest}) in effect on ${date} but give different times.`;
     case "no evidence": {
-      if (d.sources.length === 0) return `No posted notice for this route, stop and direction is in effect on ${date}.`;
-      const unreadable = (BOARD as Notice[]).find((n) => d.sources.includes(n.id) && !TIME_TEXT.test(n.text))!;
+      if (d.sources.length === 0) {
+        // Notices for this service that ended before the date or start after it, grouped by that date.
+        const status = (s: string) => d.trace.filter(([, r]) => r === s).map(([id]) => id);
+        const group = (list: string[], key: "until" | "from") => {
+          const dates = new Map<string, string[]>();
+          for (const id of list) { const day = byId.get(id)?.[key] ?? ""; dates.set(day, [...(dates.get(day) ?? []), id]); }
+          return [...dates];
+        };
+        return [`No posted notice for this route, stop and direction is in effect on ${date}.`,
+          ...group(status("expired"), "until").map(([day, list]) => `${ids(list)} applied until ${day}.`),
+          ...group(status("future"), "from").map(([day, list]) => `${ids(list)} takes effect on ${day}.`)].join(" ");
+      }
+      const unreadable = board.notices.find((n) => d.sources.includes(n.id) && !TIME_TEXT.test(n.text))!;
       const older = d.trace.filter(([id, status]) => status === "eligible" && !d.sources.includes(id)).map(([id]) => id);
       return `The latest notice [${unreadable.id}] (revision ${latest}) says "${unreadable.text}", which is not a readable time` +
         (older.length ? `; it replaces the older notice ${ids(older)}.` : ".");
@@ -48,36 +78,47 @@ export function reasonFor(d: Decision, date: string): string | null {
   }
 }
 
-/** Runs the Python checker on one query against the notice board. */
-export function checkDeparture(route: string, stop: string, direction: string, date: string): Decision {
-  const question = `${route} ${stop} ${direction} ${date}`;
-  const out = execFileSync("python3", ["-B", CHECKER], { input: JSON.stringify({ question, notices: BOARD }), encoding: "utf8" });
-  return JSON.parse(out) as Decision;
+/** Runs the Python checker on one query against a notice board. */
+export function checkDeparture(route: string, stop: string, direction: string, date: string, trip?: string, board: Board = SYNTHETIC, toward?: string): Decision {
+  const query = { route, stop, direction, date, ...(trip ? { trip } : {}), ...(toward ? { toward } : {}) };
+  const input = JSON.stringify({ query, notices: board.notices, aliases: board.aliases ?? {} });
+  return JSON.parse(execFileSync("python3", ["-B", CHECKER], { input, encoding: "utf8" })) as Decision;
 }
 
-export const checkDepartureTool = tool({
-  name: "check_departure",
-  description:
-    "Check the posted Korean and English notices for one service and day. Returns action (answer, clarify direction, " +
-    "conflict or no evidence), the departure time when action is answer, the notice IDs behind the decision, and the " +
-    "checker's reason when it gives no time.",
-  inputSchema: {
-    type: "object",
-    properties: {
-      route: { type: "string", description: "Route ID as written, e.g. R2" },
-      stop: { type: "string", description: "Stop ID as written, e.g. Bay0" },
-      direction: { type: "string", enum: ["북행", "남행", "north", "south", "?"], description: "Use ? when the traveler did not say" },
-      date: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "Travel date, YYYY-MM-DD" }
+interface ToolInput { route: string; stop: string; direction: string; date: string; trip?: string; toward?: string }
+
+/** The check_departure tool over one board. */
+export function makeCheckDepartureTool(board: Board) {
+  return tool({
+    name: "check_departure",
+    description:
+      "Check the posted Korean and English notices for one service and day. Returns action (answer, clarify direction, " +
+      "conflict or no evidence), the departure time when action is answer, the notice IDs behind the decision, where the " +
+      "train ends when the timetable says (ends_at), and the checker's reason when it gives no time.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        route: { type: "string", description: "Route as written, e.g. R2 or 6703" },
+        stop: { type: "string", description: "Stop as the traveler wrote it, e.g. Bay0 or Incheon Airport Terminal 1" },
+        direction: { type: "string", enum: ["북행", "남행", "north", "south", "?"], description: "Use ? when the traveler did not say" },
+        date: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "Travel date, YYYY-MM-DD" },
+        trip: { type: "string", enum: ["first", "last"], description: "Set only when the traveler asks for the first or last departure of the day" },
+        toward: { type: "string", description: "The end station or destination the traveler named for the direction, as written, e.g. 진접 방면 or toward Oido" }
+      },
+      required: ["route", "stop", "direction", "date"],
+      additionalProperties: false
     },
-    required: ["route", "stop", "direction", "date"],
-    additionalProperties: false
-  },
-  execute: ({ route, stop, direction, date }: { route: string; stop: string; direction: string; date: string }) => {
-    const decision = checkDeparture(route, stop, direction, date);
-    const reason = reasonFor(decision, date);
-    return { action: decision.action, time: decision.time, sources: decision.sources, ...(reason ? { reason } : {}) };
-  }
-});
+    execute: ({ route, stop, direction, date, trip, toward }: ToolInput) => {
+      const decision = checkDeparture(route, stop, direction, date, trip, board, toward);
+      const reason = reasonFor(decision, date, board);
+      // A train that leaves toward Oido may end at Seoul Station, so the answer carries the end station when it is known.
+      const ends = decision.action === "answer" ? [...new Set(decision.sources.map((id) => board.notices.find((n) => n.id === id)?.to))] : [];
+      return { action: decision.action, time: decision.time, sources: decision.sources, ...(ends.length === 1 && ends[0] ? { ends_at: ends[0] } : {}), ...(reason ? { reason } : {}) };
+    }
+  });
+}
+
+export const checkDepartureTool = makeCheckDepartureTool(SYNTHETIC);
 
 export const INSTRUCTIONS = [
   "You help travelers read conflicting Korean and English timetable notices.",
@@ -92,17 +133,35 @@ export const INSTRUCTIONS = [
   "Reply with the answer text only, with no tags, labels or notes about your settings."
 ].join(" ");
 
-export function noticeAgent(model: string, today = "2026-12-17") {
+export function noticeAgent(model: string, today = "2026-12-17", board: Board = SYNTHETIC) {
   const instructions = `${INSTRUCTIONS} Today is ${today}; resolve words like today, tomorrow, 오늘 and 내일 from that date.`;
-  return { name: "NoticeCheck", instructions, model, tools: [checkDepartureTool], providerDefaults: false };
+  const tools = [board === SYNTHETIC ? checkDepartureTool : makeCheckDepartureTool(board)];
+  return { name: "NoticeCheck", instructions, model, tools, providerDefaults: false };
 }
 
 /** Problems with a reply, given the checker's decision. An empty list means the reply is grounded. */
+/**
+ * Times a reply states, as written (20:33) or in Korean notation (20시 33분, 오후 8시 반) converted to HH:MM.
+ * Without the Korean forms the check missed a correct 20시 33분, and would have missed a wrong one too.
+ */
+export function timesIn(reply: string): string[] {
+  const times = reply.match(/\b([01]?\d|2[0-3]):[0-5]\d\b/g) ?? [];
+  for (const m of reply.matchAll(/(오전|오후|새벽|아침|저녁|밤)?\s*(?<![\d:.])(\d{1,2})시(?!간|청)(?:\s*(\d{1,2})분|\s*(반))?/g)) {
+    let hour = Number(m[2]);
+    if ((m[1] === "오후" || m[1] === "저녁") && hour < 12) hour += 12;
+    else if (m[1] === "밤" && hour >= 6 && hour < 12) hour += 12;
+    else if (m[1] && m[1] !== "오후" && m[1] !== "저녁" && hour === 12) hour = 0;
+    const minute = m[4] ? 30 : Number(m[3] ?? 0);
+    if (hour <= 24 && minute < 60) times.push(`${String(hour % 24).padStart(2, "0")}:${String(minute).padStart(2, "0")}`);
+  }
+  return times;
+}
+
 export function groundingProblems(reply: string, decision: { action: string; time: string | null; sources: string[] }): string[] {
   const problems: string[] = [];
-  const times = reply.match(/\b([01]?\d|2[0-3]):[0-5]\d\b/g) ?? [];
+  const times = timesIn(reply);
   if (decision.action === "answer") {
-    if (!reply.includes(decision.time!)) problems.push(`missing checked time ${decision.time}`);
+    if (!times.includes(decision.time!)) problems.push(`missing checked time ${decision.time}`);
     for (const t of times) if (t !== decision.time) problems.push(`unchecked time ${t}`);
   } else if (times.length > 0) problems.push(`states ${times.join(", ")} although the checker returned ${decision.action}`);
   for (const id of decision.sources) if (!reply.includes(id)) problems.push(`missing source ${id}`);
@@ -131,8 +190,8 @@ export function formatProblems(reply: string): string[] {
 }
 
 /** Asks the agent one question and checks its reply against the tool output it received. */
-export async function ask(question: string, model: string, today = "2026-12-17", options?: Parameters<typeof runAgent>[2]) {
-  const result = await runAgent(noticeAgent(model, today), question, options);
+export async function ask(question: string, model: string, today = "2026-12-17", options?: Parameters<typeof runAgent>[2], board: Board = SYNTHETIC) {
+  const result = await runAgent(noticeAgent(model, today, board), question, options);
   const calls = result.toolResults.filter((r) => r.name === "check_departure");
   const decision = calls.at(-1)?.content as Decision | undefined;
   const reply = typeof result.content === "string" ? result.content : JSON.stringify(result.content);
@@ -143,9 +202,12 @@ export async function ask(question: string, model: string, today = "2026-12-17",
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [question, model = "anthropic:claude-opus-5-5"] = process.argv.slice(2);
-  if (!question) throw new Error('Usage: npm run ask -- "R2 Bay0 북행 버스 오늘 몇 시?" [vendor:model]');
-  const { result, decision, problems } = await ask(question, model);
+  const [question, model = "anthropic:claude-opus-5-5", board] = process.argv.slice(2);
+  if (!question) throw new Error('Usage: npm run ask -- "R2 Bay0 북행 버스 오늘 몇 시?" [vendor:model] [real]');
+  // The real notices are asked about the actual date; the synthetic board keeps its fixed date.
+  const real = board === "real";
+  const today = real ? new Date().toLocaleDateString("sv-SE") : "2026-12-17";
+  const { result, decision, problems } = await ask(question, model, today, undefined, real ? REAL : SYNTHETIC);
   const tokens = { input: result.usage?.inputTokens ?? 0, output: result.usage?.outputTokens ?? 0 };
   console.log(JSON.stringify({ reply: result.content, decision, passed: problems.length === 0, problems, tokens }, null, 2));
 }

@@ -1,7 +1,7 @@
 // Scores saved live replies with Future AGI's local evaluators (@future-agi/agent-learning-kit, LocalEvaluator).
 // They run offline: no Future AGI key and no model call. The command installs Omega's network guard, so any request fails.
 //
-//   npm run evals                      # every live-results/*-dev.json and *-test.json
+//   npm run evals                      # every live-results/*-dev.json, *-test.json and *-real.json
 //   npm run evals -- live-results/anthropic_claude-opus-5-5-test.json
 //
 // The evidence for each reply is what the checker decided (with its reason when it gives no time) plus every posted
@@ -11,13 +11,13 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { hallucinationDetection, LocalEvaluator } from "@future-agi/agent-learning-kit/local";
-import { BOARD, checkDeparture, reasonFor } from "./agent.ts";
+import { canonical, checkDeparture, REAL, reasonFor, SYNTHETIC, type Board } from "./agent.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const evaluator = new LocalEvaluator();
 
-interface Notice { id: string; route: string; stop: string; dir: string; revision: number; text: string; from: string; until?: string }
-interface Query { route: string; stop: string; direction: string; date: string }
+type Notice = Board["notices"][number];
+interface Query { route: string; stop: string; direction: string; date: string; trip?: string | null; toward?: string }
 interface Decision { action: string; time: string | null; sources: string[] }
 export interface SavedRow { id: string; question: string; reply?: string; decision?: Decision | null; calls?: Query[]; expectedQuery: Query; problems?: string[]; correct: boolean }
 
@@ -34,31 +34,37 @@ const STATUS: Record<string, string> = {
   eligible: "in effect", future: "not yet in effect", expired: "expired", "different service": "for a different service"
 };
 
-function noticesFor(q: Query): Notice[] {
-  return (BOARD as Notice[]).filter((n) => n.route === q.route && n.stop === q.stop);
+/** Every notice for the queried route and stop, after the board's Korean and English name aliases. */
+function noticesFor(q: Query, board: Board): Notice[] {
+  const route = canonical(q.route, board.aliases?.routes), stop = canonical(q.stop, board.aliases?.stops);
+  return board.notices.filter((n) => canonical(n.route, board.aliases?.routes) === route && canonical(n.stop, board.aliases?.stops) === stop);
 }
 
+const DIRECTION: Record<string, string> = { N: "northbound (북행)", S: "southbound (남행)", "*": "the only direction served at this stop" };
+
 /** The evidence a reply may rely on: the checker's decision and every notice posted for that route and stop. */
-export function evidence(q: Query, d: Decision): string[] {
-  const full = checkDeparture(q.route, q.stop, q.direction, q.date);
+export function evidence(q: Query, d: Decision, board: Board = SYNTHETIC): string[] {
+  const full = checkDeparture(q.route, q.stop, q.direction, q.date, q.trip ?? undefined, board, q.toward);
   const reasons = new Map(full.trace.map(([id, r]) => [id, String(r)]));
-  const why = reasonFor(full, q.date);
+  const why = reasonFor(full, q.date, board);
+  // The end station the tool returned with an answer (ends_at), so a reply that repeats it is supported.
+  const ends = d.action === "answer" ? [...new Set(d.sources.map((id) => board.notices.find((n) => n.id === id)?.to))] : [];
   const lines = [
-    `check_departure for route ${q.route}, stop ${q.stop}, direction ${q.direction}, date ${q.date} returned ${d.action}` +
+    `check_departure for route ${q.route}, stop ${q.stop}, direction ${q.direction}${q.toward ? `, toward ${q.toward}` : ""}, date ${q.date}` +
+      `${q.trip ? `, ${q.trip} departure` : ""} returned ${d.action}` +
       (d.time ? ` with departure time ${d.time}` : " with no departure time") + `. Sources: ${d.sources.map((s) => `[${s}]`).join(" ") || "none"}.` +
-      (why ? ` Reason: ${why}` : "")
+      (ends.length === 1 && ends[0] ? ` The train ends at ${ends[0]}.` : "") + (why ? ` Reason: ${why}` : "")
   ];
-  for (const n of noticesFor(q)) {
-    const dir = n.dir === "N" ? "northbound (북행)" : "southbound (남행)";
-    lines.push(`Notice [${n.id}] for route ${n.route} at ${n.stop}, ${dir}, revision ${n.revision}, from ${n.from}${n.until ? ` until ${n.until}` : ""}, ` +
+  for (const n of noticesFor(q, board)) {
+    lines.push(`Notice [${n.id}] for route ${n.route} at ${n.stop}, ${DIRECTION[n.dir]}${n.trip ? `, ${n.trip} departure` : ""}${n.to ? `, ending at ${n.to}` : ""}, revision ${n.revision}, from ${n.from}${n.until ? ` until ${n.until}` : ""}, ` +
       `says "${n.text}" and is ${STATUS[reasons.get(n.id) ?? ""] ?? reasons.get(n.id)} on ${q.date}.`);
   }
   return lines;
 }
 
 /** Times written in posted notices for this route and stop that the checker did not return. */
-export function rejectedTimes(q: Query, d: Decision): string[] {
-  const posted = noticesFor(q).map((n) => n.text.match(/\b\d{2}:\d{2}\b/)?.[0]).filter((t): t is string => Boolean(t));
+export function rejectedTimes(q: Query, d: Decision, board: Board = SYNTHETIC): string[] {
+  const posted = noticesFor(q, board).map((n) => n.text.match(/\b\d{2}:\d{2}\b/)?.[0]).filter((t): t is string => Boolean(t));
   return [...new Set(posted)].filter((t) => t !== d.time);
 }
 
@@ -77,10 +83,10 @@ function run(metric: string, input: Record<string, unknown>, config: Record<stri
 }
 
 /** Runs the four Future AGI evaluators on one reply. `null` means the metric does not apply (nothing to check). */
-export function scoreReply(question: string, reply: string, q: Query, d: Decision): Record<Metric, Score | null> {
+export function scoreReply(question: string, reply: string, q: Query, d: Decision, board: Board = SYNTHETIC): Record<Metric, Score | null> {
   const keywords = [...(d.action === "answer" && d.time ? [d.time] : []), ...d.sources.map((s) => `[${s}]`)];
-  const rejected = rejectedTimes(q, d);
-  const context = evidence(q, d);
+  const rejected = rejectedTimes(q, d, board);
+  const context = evidence(q, d, board);
   return {
     cites: keywords.length ? run(METRICS.cites, { response: reply }, { keywords, caseSensitive: true }) : null,
     noRejectedTime: rejected.length ? run(METRICS.noRejectedTime, { response: reply }, { keywords: rejected, caseSensitive: true }) : null,
@@ -89,13 +95,13 @@ export function scoreReply(question: string, reply: string, q: Query, d: Decisio
   };
 }
 
-export function scoreRow(row: SavedRow) {
+export function scoreRow(row: SavedRow, board: Board = SYNTHETIC) {
   if (!row.reply || !row.decision) return { id: row.id, question: row.question, skipped: "no reply or no checker decision" };
   const q = (row.calls?.at(-1) ?? row.expectedQuery) as Query;
-  const scores = scoreReply(row.question, row.reply, q, row.decision);
+  const scores = scoreReply(row.question, row.reply, q, row.decision, board);
   const flagged = (Object.keys(scores) as Metric[]).filter((m) => scores[m]?.passed === false);
   // The sentences hallucination_detection could not match to the evidence, so a reader can judge each one.
-  const claims = hallucinationDetection({ query: row.question, response: row.reply, context: evidence(q, row.decision) }).claims ?? [];
+  const claims = hallucinationDetection({ query: row.question, response: row.reply, context: evidence(q, row.decision, board) }).claims ?? [];
   const unsupported = claims.filter((c) => !c.supported).map((c) => c.text);
   return { id: row.id, question: row.question, reply: row.reply, decision: row.decision, ourProblems: row.problems ?? [], scores, flagged, unsupported };
 }
@@ -131,14 +137,15 @@ export function summarize(rows: Scored[]) {
 function inputs(args: string[]): string[] {
   if (args.length) return args;
   const dir = join(HERE, "live-results");
-  return readdirSync(dir).filter((f) => /-(dev|test)\.json$/.test(f)).sort().map((f) => join(dir, f));
+  return readdirSync(dir).filter((f) => /-(dev|test|real)\.json$/.test(f)).sort().map((f) => join(dir, f));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   installNetworkGuard();
   for (const file of inputs(process.argv.slice(2))) {
     const saved = JSON.parse(readFileSync(file, "utf8")) as { summary: { model: string; split: string }; rows: SavedRow[] };
-    const rows = saved.rows.map(scoreRow);
+    const board = saved.summary.split === "real" ? REAL : SYNTHETIC;
+    const rows = saved.rows.map((row) => scoreRow(row, board));
     const summary = { model: saved.summary.model, split: saved.summary.split, source: basename(file), evaluator: "@future-agi/agent-learning-kit 0.4.1 LocalEvaluator", ...summarize(rows) };
     const out = file.replace(/\.json$/, "-fagi-evals.json");
     writeFileSync(out, JSON.stringify({ summary, rows }, null, 2) + "\n");

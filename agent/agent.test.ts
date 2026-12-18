@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { replyExchange, withReplay } from "@future-agi/omega-core/testing";
-import { ask, checkDeparture, formatProblems, groundingProblems, languageProblems, reasonFor } from "./agent.ts";
+import { ask, checkDeparture, formatProblems, groundingProblems, languageProblems, reasonFor, timesIn } from "./agent.ts";
 import { MODEL, runScenario, SCENARIOS } from "./replay.ts";
 
 for (const s of SCENARIOS) {
@@ -44,6 +44,19 @@ test("a tool call outside the schema is rejected by Omega and the model retries"
 
 test("grounding check accepts a declined answer with no time", () => {
   assert.deepEqual(groundingProblems("No time [4b].", { action: "no evidence", time: null, sources: ["4b"] }), []);
+});
+
+test("grounding check reads Korean time notation", () => {
+  assert.deepEqual(timesIn("막차는 20시 33분에 출발해요"), ["20:33"]);
+  assert.deepEqual(timesIn("오후 8시 33분, 밤 12시 24분, 새벽 4시 반, 6시"), ["20:33", "00:24", "04:30", "06:00"]);
+  // Not times: a duration, 시청 (City Hall) after a route number, and dates.
+  assert.deepEqual(timesIn("1시간 뒤 6701 시청 정류장, 12월 18일"), []);
+  const decision = { action: "answer", time: "20:33", sources: ["K6418-4"] };
+  // Seen in a live run on real notices: a correct time in Korean notation was flagged as missing.
+  assert.deepEqual(groundingProblems("막차는 20시 33분에 출발해요 [K6418-4].", decision), []);
+  assert.deepEqual(groundingProblems("막차는 오후 8시 3분에 출발해요 [K6418-4].", decision), ["missing checked time 20:33", "unchecked time 20:03"]);
+  assert.deepEqual(groundingProblems("시간을 정할 수 없어요. 9시 10분 버스를 타세요 [4b].", { action: "no evidence", time: null, sources: ["4b"] }),
+    ["states 09:10 although the checker returned no evidence"]);
 });
 
 test("language check: the reply must use the traveler's language once", () => {

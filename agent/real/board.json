@@ -1,0 +1,574 @@
+{
+ "note": "Real notices, fetched 2026-12-18. Each record is one first or last departure taken from a notice timetable; the times and, for Line 4, each train's end station are copied as published, and nothing else from the notices is stored. Aliases are the names the notices print in Korean and English, plus the part before the parenthesis when it is unique on the route; Line 4 also takes the bare number 4, as 6701번 is 6701 (no other route 4 is on this board); Buramsan Station is the official English name. Directions: limousine stops serve one direction, so they use *; Line 4 상행 (toward 진접) is stored as north and 하행 (toward 오이도) as south. A traveler who names an end station (진접 방면, toward Oido) gets that direction through aliases.toward. Each Line 4 record keeps the end station of its train (to), because the last southbound train from 불암산 (00:24) ends at 서울역 and the first (05:30) at 사당; the last train that reaches 오이도 leaves at 22:35 and is not on this board. The Line 4 records come from the weekday timetable only. ISU Chemical records end on 2026-08-31 because the 2026-09-01 timetable (K6524) no longer lists that stop.",
+ "sources": [
+  {
+   "id": "K5692",
+   "operator": "K Airport Limousine",
+   "language": "ko",
+   "title": "6701노선 운행시간표 변경 안내(2024. 9. 10부)",
+   "published": "2024-09-05",
+   "effective": "2024-09-10",
+   "url": "https://klimousine.com/center/notice_view.php?ptype=view&idx=5692",
+   "fetched": "2026-12-18",
+   "license": "No license shown on the page. Only times, dates and stop names are recorded here, as facts."
+  },
+  {
+   "id": "K5693",
+   "operator": "K Airport Limousine",
+   "language": "en",
+   "title": "6701 Route Timetable Changes (Effective September 10, 2024)",
+   "published": "2024-09-05",
+   "effective": "2024-09-10",
+   "url": "https://klimousine.com/EN/center/notice_view.php?ptype=view&idx=5693",
+   "fetched": "2026-12-18",
+   "license": "No license shown on the page. Only times, dates and stop names are recorded here, as facts."
+  },
+  {
+   "id": "K6034",
+   "operator": "K Airport Limousine",
+   "language": "ko",
+   "title": "6702, 6703노선 운행시간표 변경(25.04.07부)",
+   "published": "2025-04-01",
+   "effective": "2025-04-07",
+   "url": "https://klimousine.com/center/notice_view.php?ptype=view&idx=6034",
+   "fetched": "2026-12-18",
+   "license": "No license shown on the page. Only times, dates and stop names are recorded here, as facts."
+  },
+  {
+   "id": "K6035",
+   "operator": "K Airport Limousine",
+   "language": "en",
+   "title": "6702, 6703 Route Timetable Changes (Effective April 7, 2025)",
+   "published": "2025-04-01",
+   "effective": "2025-04-07",
+   "url": "https://klimousine.com/EN/center/notice_view.php?ptype=view&idx=6035",
+   "fetched": "2026-12-18",
+   "license": "No license shown on the page. Only times, dates and stop names are recorded here, as facts."
+  },
+  {
+   "id": "K6418",
+   "operator": "K Airport Limousine",
+   "language": "ko",
+   "title": "6701, 6702, 6703, 6705A노선 운행시간표 변경 안내(2026. 5. 1부)",
+   "published": "2026-04-27",
+   "effective": "2026-05-01 for 6701, 6702 and 6705A; 2026-09-01 for 6703 (as the page reads on the fetch date)",
+   "url": "https://klimousine.com/center/notice_view.php?ptype=view&idx=6418",
+   "fetched": "2026-12-18",
+   "license": "No license shown on the page. Only times, dates and stop names are recorded here, as facts."
+  },
+  {
+   "id": "K6419",
+   "operator": "K Airport Limousine",
+   "language": "en",
+   "title": "6701, 6702, 6703, 6705A Route Timetable Changes (Effective May 1, 2026)",
+   "published": "2026-04-27",
+   "effective": "2026-05-01 for all four routes, including 6703",
+   "url": "https://klimousine.com/EN/center/notice_view.php?ptype=view&idx=6419",
+   "fetched": "2026-12-18",
+   "license": "No license shown on the page. Only times, dates and stop names are recorded here, as facts."
+  },
+  {
+   "id": "K6524",
+   "operator": "K Airport Limousine",
+   "language": "ko and en on one page",
+   "title": "6703노선 잠원동 신규 경유 및 운행시간표 변경 안내 (2026. 9. 1부)",
+   "published": "2026-08-20",
+   "effective": "2026-09-01",
+   "url": "https://klimousine.com/center/notice_view.php?ptype=view&idx=6524",
+   "fetched": "2026-12-18",
+   "license": "No license shown on the page. Only times, dates and stop names are recorded here, as facts."
+  },
+  {
+   "id": "SM2222082",
+   "operator": "Seoul Metro (서울교통공사)",
+   "language": "ko",
+   "title": "4호선 열차운행계획 일부 조정 알림 (attachment: 4호선 열차운행시각표(평일조정).xlsx)",
+   "published": "2026-11-27",
+   "effective": "2026-12-07",
+   "url": "http://www.seoulmetro.co.kr/kr/board.do?menuIdx=546&bbsIdx=2222082",
+   "fetched": "2026-12-18",
+   "license": "No license shown on the page (\"Copyright 2017. 서울교통공사 All right reserved.\"). Only times, dates and station names are recorded here, as facts."
+  }
+ ],
+ "aliases": {
+  "routes": {
+   "6701": [
+    "6701번"
+   ],
+   "6702": [
+    "6702번"
+   ],
+   "6703": [
+    "6703번"
+   ],
+   "L4": [
+    "4호선",
+    "4",
+    "Line 4",
+    "지하철 4호선",
+    "Seoul Subway Line 4"
+   ]
+  },
+  "stops": {
+   "T1": [
+    "인천공항 1터미널",
+    "1터미널",
+    "인천공항 T1",
+    "Incheon Airport Terminal 1",
+    "Incheon Airport Terminal1",
+    "Terminal 1"
+   ],
+   "CityHall-Plaza": [
+    "시청(더플라자호텔)",
+    "시청(플라자호텔)",
+    "시청",
+    "City Hall (The Plaza)",
+    "City Hall(The Plaza Hotel)",
+    "City Hall"
+   ],
+   "SeoulStation": [
+    "서울역",
+    "Seoul Station"
+   ],
+   "Samseong-GIC": [
+    "삼성역(그랜드인터)",
+    "삼성역(그랜드인터컨티넨탈서울파르나스)",
+    "삼성역",
+    "Grand Intercontinental Seoul Parnas",
+    "Samseong Station (Grand InterContinental)",
+    "Samseong Station"
+   ],
+   "ISUChemical": [
+    "이수화학",
+    "Isu Chemical",
+    "ISU Chemical"
+   ],
+   "Shindong-MS": [
+    "신동중학교",
+    "Shindong Middle School"
+   ],
+   "Buramsan": [
+    "불암산",
+    "불암산역",
+    "Buramsan",
+    "Buramsan Station"
+   ]
+  },
+  "toward": {
+   "L4": {
+    "N": [
+     "상행",
+     "진접",
+     "진접 방면",
+     "진접행",
+     "Jinjeop",
+     "toward Jinjeop",
+     "bound for Jinjeop"
+    ],
+    "S": [
+     "하행",
+     "오이도",
+     "오이도 방면",
+     "오이도행",
+     "Oido",
+     "toward Oido",
+     "bound for Oido"
+    ]
+   }
+  }
+ },
+ "notices": [
+  {
+   "id": "K5692-1",
+   "route": "6701",
+   "stop": "T1",
+   "dir": "*",
+   "trip": "last",
+   "revision": 1,
+   "text": "출발 22:25",
+   "from": "2024-09-10",
+   "source": "K5692"
+  },
+  {
+   "id": "K5693-1",
+   "route": "6701",
+   "stop": "T1",
+   "dir": "*",
+   "trip": "last",
+   "revision": 1,
+   "text": "Departure 22:25",
+   "from": "2024-09-10",
+   "source": "K5693"
+  },
+  {
+   "id": "K5692-2",
+   "route": "6701",
+   "stop": "CityHall-Plaza",
+   "dir": "*",
+   "trip": "last",
+   "revision": 1,
+   "text": "출발 17:45",
+   "from": "2024-09-10",
+   "source": "K5692"
+  },
+  {
+   "id": "K5693-2",
+   "route": "6701",
+   "stop": "CityHall-Plaza",
+   "dir": "*",
+   "trip": "last",
+   "revision": 1,
+   "text": "Departure 17:45",
+   "from": "2024-09-10",
+   "source": "K5693"
+  },
+  {
+   "id": "K6418-1",
+   "route": "6701",
+   "stop": "T1",
+   "dir": "*",
+   "trip": "last",
+   "revision": 2,
+   "text": "출발 22:25",
+   "from": "2026-05-01",
+   "source": "K6418"
+  },
+  {
+   "id": "K6419-1",
+   "route": "6701",
+   "stop": "T1",
+   "dir": "*",
+   "trip": "last",
+   "revision": 2,
+   "text": "Departure 22:25",
+   "from": "2026-05-01",
+   "source": "K6419"
+  },
+  {
+   "id": "K6418-2",
+   "route": "6701",
+   "stop": "CityHall-Plaza",
+   "dir": "*",
+   "trip": "last",
+   "revision": 2,
+   "text": "출발 18:40",
+   "from": "2026-05-01",
+   "source": "K6418"
+  },
+  {
+   "id": "K6419-2",
+   "route": "6701",
+   "stop": "CityHall-Plaza",
+   "dir": "*",
+   "trip": "last",
+   "revision": 2,
+   "text": "Departure 18:40",
+   "from": "2026-05-01",
+   "source": "K6419"
+  },
+  {
+   "id": "K6034-1",
+   "route": "6702",
+   "stop": "T1",
+   "dir": "*",
+   "trip": "first",
+   "revision": 1,
+   "text": "출발 06:05",
+   "from": "2025-04-07",
+   "source": "K6034"
+  },
+  {
+   "id": "K6035-1",
+   "route": "6702",
+   "stop": "T1",
+   "dir": "*",
+   "trip": "first",
+   "revision": 1,
+   "text": "Departure 06:05",
+   "from": "2025-04-07",
+   "source": "K6035"
+  },
+  {
+   "id": "K6034-2",
+   "route": "6702",
+   "stop": "SeoulStation",
+   "dir": "*",
+   "trip": "last",
+   "revision": 1,
+   "text": "출발 20:03",
+   "from": "2025-04-07",
+   "source": "K6034"
+  },
+  {
+   "id": "K6035-2",
+   "route": "6702",
+   "stop": "SeoulStation",
+   "dir": "*",
+   "trip": "last",
+   "revision": 1,
+   "text": "Departure 20:03",
+   "from": "2025-04-07",
+   "source": "K6035"
+  },
+  {
+   "id": "K6418-3",
+   "route": "6702",
+   "stop": "T1",
+   "dir": "*",
+   "trip": "first",
+   "revision": 2,
+   "text": "출발 06:05",
+   "from": "2026-05-01",
+   "source": "K6418"
+  },
+  {
+   "id": "K6419-3",
+   "route": "6702",
+   "stop": "T1",
+   "dir": "*",
+   "trip": "first",
+   "revision": 2,
+   "text": "Departure 06:05",
+   "from": "2026-05-01",
+   "source": "K6419"
+  },
+  {
+   "id": "K6418-4",
+   "route": "6702",
+   "stop": "SeoulStation",
+   "dir": "*",
+   "trip": "last",
+   "revision": 2,
+   "text": "출발 20:33",
+   "from": "2026-05-01",
+   "source": "K6418"
+  },
+  {
+   "id": "K6419-4",
+   "route": "6702",
+   "stop": "SeoulStation",
+   "dir": "*",
+   "trip": "last",
+   "revision": 2,
+   "text": "Departure 20:33",
+   "from": "2026-05-01",
+   "source": "K6419"
+  },
+  {
+   "id": "K6034-3",
+   "route": "6703",
+   "stop": "T1",
+   "dir": "*",
+   "trip": "first",
+   "revision": 1,
+   "text": "출발 06:55",
+   "from": "2025-04-07",
+   "source": "K6034"
+  },
+  {
+   "id": "K6035-3",
+   "route": "6703",
+   "stop": "T1",
+   "dir": "*",
+   "trip": "first",
+   "revision": 1,
+   "text": "Departure 06:55",
+   "from": "2025-04-07",
+   "source": "K6035"
+  },
+  {
+   "id": "K6034-4",
+   "route": "6703",
+   "stop": "Samseong-GIC",
+   "dir": "*",
+   "trip": "first",
+   "revision": 1,
+   "text": "출발 04:28",
+   "from": "2025-04-07",
+   "source": "K6034"
+  },
+  {
+   "id": "K6035-4",
+   "route": "6703",
+   "stop": "Samseong-GIC",
+   "dir": "*",
+   "trip": "first",
+   "revision": 1,
+   "text": "Departure 04:28",
+   "from": "2025-04-07",
+   "source": "K6035"
+  },
+  {
+   "id": "K6034-5",
+   "route": "6703",
+   "stop": "ISUChemical",
+   "dir": "*",
+   "trip": "first",
+   "revision": 1,
+   "text": "출발 04:00",
+   "from": "2025-04-07",
+   "source": "K6034",
+   "until": "2026-08-31"
+  },
+  {
+   "id": "K6035-5",
+   "route": "6703",
+   "stop": "ISUChemical",
+   "dir": "*",
+   "trip": "first",
+   "revision": 1,
+   "text": "Departure 04:00",
+   "from": "2025-04-07",
+   "source": "K6035",
+   "until": "2026-08-31"
+  },
+  {
+   "id": "K6419-5",
+   "route": "6703",
+   "stop": "T1",
+   "dir": "*",
+   "trip": "first",
+   "revision": 2,
+   "text": "Departure 06:15",
+   "from": "2026-05-01",
+   "source": "K6419"
+  },
+  {
+   "id": "K6419-6",
+   "route": "6703",
+   "stop": "Samseong-GIC",
+   "dir": "*",
+   "trip": "first",
+   "revision": 2,
+   "text": "Departure 04:28",
+   "from": "2026-05-01",
+   "source": "K6419"
+  },
+  {
+   "id": "K6419-7",
+   "route": "6703",
+   "stop": "ISUChemical",
+   "dir": "*",
+   "trip": "first",
+   "revision": 2,
+   "text": "Departure 04:00",
+   "from": "2026-05-01",
+   "source": "K6419",
+   "until": "2026-08-31"
+  },
+  {
+   "id": "K6418-5",
+   "route": "6703",
+   "stop": "T1",
+   "dir": "*",
+   "trip": "first",
+   "revision": 2,
+   "text": "출발 06:15",
+   "from": "2026-09-01",
+   "source": "K6418"
+  },
+  {
+   "id": "K6418-6",
+   "route": "6703",
+   "stop": "Samseong-GIC",
+   "dir": "*",
+   "trip": "first",
+   "revision": 2,
+   "text": "출발 04:17",
+   "from": "2026-09-01",
+   "source": "K6418"
+  },
+  {
+   "id": "K6418-7",
+   "route": "6703",
+   "stop": "Shindong-MS",
+   "dir": "*",
+   "trip": "first",
+   "revision": 2,
+   "text": "출발 04:45",
+   "from": "2026-09-01",
+   "source": "K6418"
+  },
+  {
+   "id": "K6524-1",
+   "route": "6703",
+   "stop": "T1",
+   "dir": "*",
+   "trip": "first",
+   "revision": 3,
+   "text": "출발 06:15",
+   "from": "2026-09-01",
+   "source": "K6524"
+  },
+  {
+   "id": "K6524-2",
+   "route": "6703",
+   "stop": "Samseong-GIC",
+   "dir": "*",
+   "trip": "first",
+   "revision": 3,
+   "text": "출발 04:17",
+   "from": "2026-09-01",
+   "source": "K6524"
+  },
+  {
+   "id": "K6524-3",
+   "route": "6703",
+   "stop": "Shindong-MS",
+   "dir": "*",
+   "trip": "first",
+   "revision": 3,
+   "text": "출발 04:45",
+   "from": "2026-09-01",
+   "source": "K6524"
+  },
+  {
+   "id": "SM2222082-1",
+   "route": "L4",
+   "stop": "Buramsan",
+   "dir": "N",
+   "trip": "last",
+   "to": "진접 (Jinjeop)",
+   "revision": 1,
+   "text": "출발 00:38",
+   "from": "2026-12-07",
+   "source": "SM2222082"
+  },
+  {
+   "id": "SM2222082-2",
+   "route": "L4",
+   "stop": "Buramsan",
+   "dir": "S",
+   "trip": "last",
+   "to": "서울역 (Seoul Station)",
+   "revision": 1,
+   "text": "출발 00:24",
+   "from": "2026-12-07",
+   "source": "SM2222082"
+  },
+  {
+   "id": "SM2222082-3",
+   "route": "L4",
+   "stop": "Buramsan",
+   "dir": "N",
+   "trip": "first",
+   "to": "진접 (Jinjeop)",
+   "revision": 1,
+   "text": "출발 05:30",
+   "from": "2026-12-07",
+   "source": "SM2222082"
+  },
+  {
+   "id": "SM2222082-4",
+   "route": "L4",
+   "stop": "Buramsan",
+   "dir": "S",
+   "trip": "first",
+   "to": "사당 (Sadang)",
+   "revision": 1,
+   "text": "출발 05:30",
+   "from": "2026-12-07",
+   "source": "SM2222082"
+  }
+ ]
+}
