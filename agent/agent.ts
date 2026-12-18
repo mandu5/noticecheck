@@ -52,13 +52,18 @@ export const checkDepartureTool = tool({
 export const INSTRUCTIONS = [
   "You help travelers read conflicting Korean and English timetable notices.",
   "Always call check_departure once before answering. Use ? as the direction if the traveler did not give one.",
-  "If action is answer, give that exact time and cite every source ID like [2a].",
-  "If action is clarify direction, ask which direction. If conflict or no evidence, say you cannot choose a time and cite the source IDs.",
-  "Never state a departure time the tool did not return. Reply in the traveler's language, in at most two sentences."
+  "Cite every source ID the tool returns, like [2a].",
+  "If action is answer, give that exact time.",
+  "If action is clarify direction, ask whether they mean northbound or southbound. Do not give a reason the tool did not return.",
+  "If action is conflict or no evidence, say you cannot choose a time.",
+  "Never state a departure time the tool did not return.",
+  "Write the reply once, only in the language of the traveler's question (Korean or English), in at most two sentences.",
+  "Reply with the answer text only, with no tags, labels or notes about your settings."
 ].join(" ");
 
-export function noticeAgent(model: string) {
-  return { name: "NoticeCheck", instructions: INSTRUCTIONS, model, tools: [checkDepartureTool], providerDefaults: false };
+export function noticeAgent(model: string, today = "2026-12-17") {
+  const instructions = `${INSTRUCTIONS} Today is ${today}; resolve words like today, tomorrow, 오늘 and 내일 from that date.`;
+  return { name: "NoticeCheck", instructions, model, tools: [checkDepartureTool], providerDefaults: false };
 }
 
 /** Problems with a reply, given the checker's decision. An empty list means the reply is grounded. */
@@ -73,18 +78,42 @@ export function groundingProblems(reply: string, decision: { action: string; tim
   return problems;
 }
 
+/** Share of Hangul among the letters of a text. Route and notice IDs are Latin, so Korean text stays well above 0.3. */
+function hangulShare(text: string): number {
+  const letters = text.match(/[A-Za-z가-힣]/g) ?? [];
+  return letters.length ? letters.filter((c) => /[가-힣]/.test(c)).length / letters.length : 0;
+}
+
+/** A Korean question needs a Korean reply and an English question an English one, written once. */
+export function languageProblems(question: string, reply: string): string[] {
+  if (hangulShare(question) >= 0.3) return hangulShare(reply) >= 0.3 ? [] : ["reply is not in Korean"];
+  return hangulShare(reply) <= 0.2 ? [] : ["reply is not in English"];
+}
+
+/** Internal markup or control text must never reach the traveler, and the reply must not be empty. */
+export function formatProblems(reply: string): string[] {
+  if (reply.trim() === "") return ["empty reply"];
+  // A control line such as "namespace:key: value", or an XML-style tag.
+  if (/^\s*[a-z]+:[a-z_]+:|<\/?[A-Za-z_][\w:-]*[^<>]*>/m.test(reply)) return ["reply contains internal markup"];
+  // Korean, English, digits and common punctuation only: a stray token such as "ló" is a generation glitch.
+  return /[^\x00-\x7F가-힣\s‘’“”·…–—]/.test(reply) ? ["reply contains unexpected characters"] : [];
+}
+
 /** Asks the agent one question and checks its reply against the tool output it received. */
 export async function ask(question: string, model: string, today = "2026-12-17") {
-  const result = await runAgent(noticeAgent(model), `Today is ${today}. ${question}`);
+  const result = await runAgent(noticeAgent(model, today), question);
   const calls = result.toolResults.filter((r) => r.name === "check_departure");
   const decision = calls.at(-1)?.content as Decision | undefined;
-  const problems = decision ? groundingProblems(result.content, decision) : ["check_departure was not called"];
-  return { result, decision, problems };
+  const reply = typeof result.content === "string" ? result.content : JSON.stringify(result.content);
+  const grounding = decision ? groundingProblems(reply, decision) : ["check_departure was not called"];
+  const language = languageProblems(question, reply);
+  const format = formatProblems(reply);
+  return { result, decision, grounding, language, format, problems: [...grounding, ...language, ...format] };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [question, model = "openai:gpt-4o-mini"] = process.argv.slice(2);
+  const [question, model = "anthropic:claude-opus-5-5"] = process.argv.slice(2);
   if (!question) throw new Error('Usage: npm run ask -- "R2 Bay0 북행 버스 오늘 몇 시?" [vendor:model]');
   const { result, decision, problems } = await ask(question, model);
-  console.log(JSON.stringify({ reply: result.content, decision, grounded: problems.length === 0, problems }, null, 2));
+  console.log(JSON.stringify({ reply: result.content, decision, passed: problems.length === 0, problems }, null, 2));
 }

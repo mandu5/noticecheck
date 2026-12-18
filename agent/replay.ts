@@ -1,5 +1,5 @@
-// Runs the NoticeCheck agent with no API key and no network. Each model reply is recorded in OpenAI's wire format and
-// served to Omega's real OpenAI provider code. Everything else is real: Omega validates the tool call against its
+// Runs the NoticeCheck agent with no API key and no network. Each model reply is recorded in Anthropic's Messages wire
+// format and served to Omega's real Anthropic provider code. Everything else is real: Omega validates the tool call against its
 // schema, check_departure runs ../notice.py, and the checker's output goes back to the model. Each scenario also
 // asserts that the second model request carried the checker's real output, so the tool result was not recorded.
 import { installNetworkGuard, replyExchange, withReplay } from "@future-agi/omega-core/testing";
@@ -7,7 +7,7 @@ installNetworkGuard();
 import { fileURLToPath } from "node:url";
 import { ask } from "./agent.ts";
 
-export const MODEL = "openai:gpt-4o-mini";
+export const MODEL = "anthropic:claude-opus-5-5";
 
 interface Scenario {
   name: string;
