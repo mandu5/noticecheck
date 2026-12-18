@@ -16,8 +16,8 @@
       "tomorrow": "8/8"
     },
     "tokens": {
-      "input": 96964,
-      "output": 9666
+      "input": 100796,
+      "output": 10626
     }
   },
   "rows": [
@@ -55,15 +55,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘(2026-12-17) R10 Bay2 정류장 북행 버스는 08:15에 출발해요 [10b].",
+      "reply": "오늘(2026-12-17) R10 북행 버스는 Bay2 정류장에서 08:15에 출발해요 [10b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 169
+        "input": 1936,
+        "output": 171
       }
     },
     {
@@ -100,14 +100,14 @@
         ]
       },
       "decisionOk": true,
-      "reply": "Today (2026-12-17), the northbound R10 leaves Bay2 at 08:15 [10b].",
+      "reply": "The northbound R10 leaves Bay2 at 08:15 today, 2026-12-17 [10b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1851,
+        "input": 1907,
         "output": 159
       }
     },
@@ -147,15 +147,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘(2026-12-17) R10 버스의 Bay2 출발 시간은 방향을 알아야 안내해 드릴 수 있어요 [10a][10b]. 북행인가요, 남행인가요?",
+      "reply": "오늘(2026-12-17) R10 Bay2 공지 [10a][10b]는 방향에 따라 달라서, 방향을 모르는 상태로는 어느 공지를 따를지 고를 수 없었습니다. 북행인가요, 남행인가요?",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1861,
-        "output": 220
+        "input": 1949,
+        "output": 248
       }
     },
     {
@@ -192,15 +192,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘(2026-12-17) R11 Bay2 정류장 북행 버스는 07:11에 출발합니다 [11a].",
+      "reply": "오늘(2026-12-17) R11 Bay2 정류장 북행 버스는 07:11에 출발해요 [11a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 170
+        "input": 1936,
+        "output": 169
       }
     },
     {
@@ -237,15 +237,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "Today (2026-12-17), the northbound R11 leaves Bay2 at 07:11 [11a].",
+      "reply": "Today, 2026-12-17, the northbound R11 leaves Bay2 at 07:11 [11a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1851,
-        "output": 159
+        "input": 1907,
+        "output": 160
       }
     },
     {
@@ -282,14 +282,14 @@
         ]
       },
       "decisionOk": true,
-      "reply": "R12 Bay2 정류장 북행 버스는 오늘(2026-12-17) 07:12에 출발해요 [12a].",
+      "reply": "오늘(2026-12-17) R12 Bay2 정류장 북행 버스는 07:12에 출발합니다 [12a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
+        "input": 1936,
         "output": 170
       }
     },
@@ -327,15 +327,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "The northbound R12 leaves Bay2 at 07:12 today (2026-12-17) [12a].",
+      "reply": "The northbound R12 leaves Bay2 at 07:12 today, 17 December 2026 [12a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1851,
-        "output": 158
+        "input": 1907,
+        "output": 159
       }
     },
     {
@@ -372,15 +372,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "내일(12월 18일) R12 Bay2 북행 버스는 08:17에 출발해요 [12b].",
+      "reply": "내일(2026-12-18) R12 Bay2 북행 버스는 08:17에 출발해요 [12b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1872,
-        "output": 163
+        "input": 1928,
+        "output": 164
       }
     },
     {
@@ -417,15 +417,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "Tomorrow, 18 December 2026, the northbound R12 leaves Bay2 at 08:17 [12b].",
+      "reply": "The northbound R12 leaves Bay2 at 08:17 tomorrow, December 18, 2026 [12b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1857,
-        "output": 164
+        "input": 1929,
+        "output": 179
       }
     },
     {
@@ -464,15 +464,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "게시된 공지 [13a]와 [13b]의 내용이 서로 달라서, 오늘(2026-12-17) R13 Bay2 정류장 북행 버스의 출발 시간을 하나로 정해 드릴 수 없습니다.",
+      "reply": "오늘(2026-12-17) R13 Bay2 정류장 북행 버스는 출발 시간을 하나로 정해 드릴 수 없습니다 [13a][13b]. 두 공지 모두 오늘 적용되는 최신 개정판(1)인데 서로 다른 시간을 안내하고 있기 때문입니다.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1882,
-        "output": 243
+        "input": 1982,
+        "output": 274
       }
     },
     {
@@ -511,15 +511,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "The Korean and English notices for today's northbound R13 from Bay2 don't agree, so I can't choose a departure time [13a][13b].",
+      "reply": "I can't pick a departure time for the northbound R13 from Bay2 today (2026-12-17). Notices [13a] and [13b] are both the latest revision (1) in effect today, but they give different times.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1853,
-        "output": 195
+        "input": 1953,
+        "output": 221
       }
     },
     {
@@ -556,15 +556,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘(2026-12-17) R14 Bay2 정류장 북행 버스의 출발 시간은 게시된 공지에서 확인되지 않아 시간을 알려드릴 수 없습니다 [14b].",
+      "reply": "오늘(2026-12-17) R14 Bay2 정류장 북행 버스는 출발 시간을 확인할 수 없어 정해 드릴 수 없습니다. 이전 공지 [14a]를 대체한 최신 공지 [14b](개정 2판)에 시간 대신 \"Departure pending\"(출발 미정)이라고만 적혀 있기 때문입니다.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 233
+        "input": 1987,
+        "output": 354
       }
     },
     {
@@ -601,15 +601,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "I can't give you a departure time for the northbound R14 from Bay2 today (2026-12-17), because the posted notices don't provide enough to go on [14b].",
+      "reply": "I can't give you a departure time for the northbound R14 from Bay2 today (2026-12-17). The latest notice [14b] (revision 2) replaces the older notice and only says \"Departure pending,\" so it doesn't list a time.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1851,
-        "output": 208
+        "input": 1958,
+        "output": 289
       }
     },
     {
@@ -646,15 +646,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "R15 Bay3 정류장 북행 버스는 오늘(2026-12-17) 08:20에 출발합니다 [15b].",
+      "reply": "오늘(2026-12-17) R15 Bay3 정류장 북행 버스는 08:20에 출발합니다 [15b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 171
+        "input": 1936,
+        "output": 170
       }
     },
     {
@@ -691,15 +691,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "The northbound R15 leaves Bay3 at 08:20 today, 17 December 2026 [15b].",
+      "reply": "Today (2026-12-17), the northbound R15 leaves Bay3 at 08:20 [15b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1851,
-        "output": 159
+        "input": 1907,
+        "output": 182
       }
     },
     {
@@ -738,15 +738,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "Do you mean northbound or southbound R15 from Bay3 today, 2026-12-17 [15a][15b]?",
+      "reply": "I can't give a time yet because you didn't say which direction you're going, so I couldn't choose between notices [15a] and [15b]. Are you taking R15 northbound or southbound from Bay3 today?",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1845,
-        "output": 200
+        "input": 1933,
+        "output": 215
       }
     },
     {
@@ -783,15 +783,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘(2026-12-17) R16 버스는 Bay3 정류장에서 북행으로 07:16에 출발해요 [16a].",
+      "reply": "오늘(2026-12-17) R16 Bay3 정류장 북행 버스는 07:16에 출발합니다 [16a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 173
+        "input": 1936,
+        "output": 170
       }
     },
     {
@@ -828,15 +828,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "The northbound R16 leaves Bay3 at 07:16 today [16a].",
+      "reply": "The northbound R16 leaves Bay3 at 07:16 today, December 17, 2026 [16a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1851,
-        "output": 150
+        "input": 1907,
+        "output": 159
       }
     },
     {
@@ -873,15 +873,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘(2026-12-17) R17 Bay3 정류장 북행 버스는 07:17에 출발해요 [17a].",
+      "reply": "R17 Bay3 정류장 북행 버스는 오늘(2026-12-17) 07:17에 출발합니다 [17a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 169
+        "input": 1936,
+        "output": 171
       }
     },
     {
@@ -918,15 +918,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "The northbound R17 leaves Bay3 at 07:17 today [17a].",
+      "reply": "Today (2026-12-17), the northbound R17 leaves Bay3 at 07:17 [17a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1851,
-        "output": 150
+        "input": 1907,
+        "output": 159
       }
     },
     {
@@ -970,7 +970,7 @@
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1872,
+        "input": 1928,
         "output": 164
       }
     },
@@ -1008,15 +1008,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "The northbound R17 leaves Bay3 at 08:22 tomorrow, December 18, 2026 [17b].",
+      "reply": "Tomorrow, 2026-12-18, the northbound R17 leaves Bay3 at 08:22 [17b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1857,
-        "output": 163
+        "input": 1913,
+        "output": 164
       }
     },
     {
@@ -1055,15 +1055,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘(2026-12-17) R18 Bay3 정류장 북행 버스의 출발 시간은 게시된 공지끼리 서로 맞지 않아서 제가 한 시간을 골라 알려드릴 수 없습니다 [18a] [18b].",
+      "reply": "오늘(2026-12-17) R18 Bay3 정류장 북행 버스의 출발 시각은 제가 하나로 정해 드릴 수 없어요. 공지 [18a]와 [18b]가 모두 오늘 적용되는 최신 개정판(1)인데, 서로 다른 시각을 안내하고 있기 때문이에요.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1882,
-        "output": 251
+        "input": 1982,
+        "output": 247
       }
     },
     {
@@ -1102,15 +1102,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "The posted notices for the northbound R18 at Bay3 today (2026-12-17) disagree with each other, so I can't pick a departure time [18a][18b].",
+      "reply": "I can't give you a departure time for the northbound R18 at Bay3 today (2026-12-17). Notices [18a] and [18b] are both the latest revision (1) in effect today, but they list different times.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1853,
-        "output": 237
+        "input": 1953,
+        "output": 214
       }
     },
     {
@@ -1147,15 +1147,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘(2026-12-17) R19 Bay3 정류장 북행 버스는 게시된 공지[19b]에서 근거를 찾지 못해 출발 시간을 알려드릴 수 없습니다.",
+      "reply": "오늘(2026-12-17) R19 Bay3 정류장 북행 버스의 출발 시간은 정해 드릴 수 없습니다. 이전 공지 [19a]를 대체한 최신 공지 [19b](2차 개정)에 시간이 아니라 \"Departure pending(출발 시간 미정)\"이라고만 적혀 있기 때문입니다.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 241
+        "input": 1987,
+        "output": 286
       }
     },
     {
@@ -1192,15 +1192,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "I can't give you a departure time for the northbound R19 from Bay3 today (2026-12-17) because the posted notices don't support one [19b].",
+      "reply": "I can't give you a departure time for the northbound R19 from Bay3 today (2026-12-17). The latest notice [19b] replaces the older one, but it only says \"Departure pending,\" not an actual time.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1851,
-        "output": 202
+        "input": 1958,
+        "output": 323
       }
     },
     {
@@ -1237,15 +1237,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘(2026-12-17) R20 Bay4 정류장 북행 버스는 08:25에 출발합니다 [20b].",
+      "reply": "오늘(2026-12-17) R20 Bay4 정류장 북행 버스는 08:25에 출발해요 [20b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 170
+        "input": 1936,
+        "output": 169
       }
     },
     {
@@ -1282,15 +1282,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "The northbound R20 leaves Bay4 at 08:25 today [20b].",
+      "reply": "The northbound R20 leaves Bay4 at 08:25 today, 2026-12-17 [20b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1851,
-        "output": 150
+        "input": 1907,
+        "output": 159
       }
     },
     {
@@ -1329,15 +1329,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘(2026-12-17) Bay4에서 타실 R20 버스는 북행인가요, 남행인가요? [20a][20b]",
+      "reply": "방향을 알려주지 않으셔서 확인 도구가 어느 공지도 고르지 않았기 때문에 아직 시간을 알려드릴 수 없어요 [20a][20b]. 오늘 R20 Bay4 버스를 북행으로 타시나요, 남행으로 타시나요?",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1861,
-        "output": 203
+        "input": 1949,
+        "output": 263
       }
     },
     {
@@ -1374,15 +1374,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘(2026-12-17) R21 Bay4 정류장 북행 버스는 07:21에 출발해요 [21a].",
+      "reply": "오늘(2026-12-17) R21 북행 버스는 Bay4 정류장에서 07:21에 출발해요 [21a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 169
+        "input": 1936,
+        "output": 171
       }
     },
     {
@@ -1419,15 +1419,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "The northbound R21 leaves Bay4 at 07:21 today, 2026-12-17 [21a].",
+      "reply": "I checked the posted notices, and the northbound R21 leaves Bay4 at 07:21 today, 2026-12-17 [21a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1851,
-        "output": 174
+        "input": 1907,
+        "output": 169
       }
     },
     {
@@ -1471,7 +1471,7 @@
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
+        "input": 1936,
         "output": 169
       }
     },
@@ -1509,15 +1509,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "Today (2026-12-17), the northbound R22 leaves Bay4 at 07:22 [22a].",
+      "reply": "Today, 2026-12-17, the northbound R22 leaves Bay4 at 07:22 [22a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1851,
-        "output": 159
+        "input": 1907,
+        "output": 160
       }
     },
     {
@@ -1554,15 +1554,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "내일(12월 18일) R22 북행 버스는 Bay4에서 08:27에 출발해요 [22b].",
+      "reply": "내일(2026-12-18) R22 Bay4 북행 버스는 08:27에 출발해요 [22b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1872,
-        "output": 165
+        "input": 1928,
+        "output": 164
       }
     },
     {
@@ -1599,15 +1599,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "Tomorrow, December 18, the northbound R22 leaves Bay4 at 08:27 [22b].",
+      "reply": "Tomorrow, 2026-12-18, the northbound R22 leaves Bay4 at 08:27 [22b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1857,
-        "output": 160
+        "input": 1913,
+        "output": 164
       }
     },
     {
@@ -1646,15 +1646,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘(2026-12-17) R23 Bay4 정류장 북행 버스는 게시된 공지끼리 내용이 서로 맞지 않아서 출발 시간을 하나로 정해 드릴 수 없어요 [23a] [23b].",
+      "reply": "오늘(2026-12-17) R23 Bay4 북행 버스는 안내문 [23a]와 [23b]가 둘 다 이날 적용되는 최신 개정본(1)인데 출발 시간이 서로 달라요. 그래서 제가 출발 시간을 하나로 정해 드릴 수 없어요.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1882,
-        "output": 256
+        "input": 1982,
+        "output": 263
       }
     },
     {
@@ -1693,15 +1693,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "The posted notices about today's northbound R23 departure from Bay4 conflict with each other, so I can't pick a departure time [23a][23b].",
+      "reply": "I can't give you a departure time for the northbound R23 at Bay4 today (2026-12-17). Notices [23a] and [23b] are both the latest revision (1) in effect today, but they list different times.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1853,
-        "output": 195
+        "input": 1953,
+        "output": 214
       }
     },
     {
@@ -1738,15 +1738,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘(2026-12-17) R24 Bay4 정류장 북행 버스는 게시된 공지에서 출발 시간을 확인할 근거를 찾지 못했습니다 [24b]. 그래서 출발 시간을 정해서 알려드릴 수 없습니다.",
+      "reply": "오늘 R24 Bay4 정류장 북행 버스의 출발 시간은 확인할 수 없어요. 가장 최근 공지 [24b](개정 2)가 이전 공지를 대체했는데, 출발 시간이 \"Departure pending(출발 시간 미정)\"으로만 적혀 있어 시간을 알 수 없어요.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 247
+        "input": 1987,
+        "output": 275
       }
     },
     {
@@ -1783,15 +1783,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "I can't give you a departure time for the northbound R24 from Bay4 today (2026-12-17), because the posted notices don't show one [24b].",
+      "reply": "I can't give you a departure time for the northbound R24 at Bay4 today (2026-12-17). The latest notice [24b] says \"Departure pending,\" which isn't a time, and it replaces the older notice [24a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1851,
-        "output": 203
+        "input": 1958,
+        "output": 193
       }
     },
     {
@@ -1828,15 +1828,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘(2026-12-17) R25 Bay5 정류장에서 북행 버스는 08:30에 출발해요 [25b].",
+      "reply": "오늘(2026-12-17) R25 Bay5 정류장 북행 버스는 08:30에 출발해요 [25b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 171
+        "input": 1936,
+        "output": 169
       }
     },
     {
@@ -1873,15 +1873,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "Today, 2026-12-17, the northbound R25 leaves Bay5 at 08:30 [25b].",
+      "reply": "The northbound R25 leaves Bay5 at 08:30 today, 2026-12-17 [25b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1851,
-        "output": 160
+        "input": 1907,
+        "output": 159
       }
     },
     {
@@ -1920,15 +1920,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "Do you mean northbound or southbound R25 from Bay5 today? I need the direction before I can check the departure time [25a][25b].",
+      "reply": "The notices for R25 at Bay5 today [25a][25b] give different times depending on direction, so I can't pick one until I know which way you're going. Are you travelling northbound or southbound?",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1845,
-        "output": 205
+        "input": 1933,
+        "output": 206
       }
     },
     {
@@ -1965,15 +1965,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘(2026-12-17) R26 Bay5 정류장 북행 버스는 07:26에 출발해요 [26a].",
+      "reply": "R26 Bay5 정류장 북행 버스는 오늘(2026-12-17) 07:26에 출발해요 [26a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 169
+        "input": 1936,
+        "output": 170
       }
     },
     {
@@ -2010,15 +2010,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "The northbound R26 leaves Bay5 at 07:26 today (2026-12-17) [26a].",
+      "reply": "Today, 17 December 2026, the northbound R26 leaves Bay5 at 07:26 [26a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1851,
-        "output": 158
+        "input": 1907,
+        "output": 160
       }
     },
     {
@@ -2062,7 +2062,7 @@
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
+        "input": 1936,
         "output": 169
       }
     },
@@ -2100,15 +2100,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "The northbound R27 leaves Bay5 at 07:27 today, 2026-12-17 [27a].",
+      "reply": "Today, 2026-12-17, the northbound R27 leaves Bay5 at 07:27 [27a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1851,
-        "output": 178
+        "input": 1907,
+        "output": 160
       }
     },
     {
@@ -2152,7 +2152,7 @@
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1872,
+        "input": 1928,
         "output": 164
       }
     },
@@ -2190,15 +2190,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "Tomorrow, December 18, the northbound R27 leaves Bay5 at 08:32 [27b].",
+      "reply": "The northbound R27 leaves Bay5 at 08:32 tomorrow, 18 December 2026 [27b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1857,
-        "output": 160
+        "input": 1929,
+        "output": 179
       }
     },
     {
@@ -2237,15 +2237,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘(2026-12-17) R28 Bay5 정류장 북행 버스는 게시된 공지끼리 서로 맞지 않아서 출발 시간을 하나로 정해 드릴 수 없어요 [28a] [28b].",
+      "reply": "오늘(2026-12-17) R28 Bay5 북행 버스의 출발 시각은 제가 하나로 정해 드릴 수 없습니다. 이 날짜에 적용되는 최신 개정판(1)인 공지 [28a]와 [28b]가 서로 다른 시각을 안내하고 있기 때문입니다.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1882,
-        "output": 243
+        "input": 1982,
+        "output": 266
       }
     },
     {
@@ -2284,15 +2284,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "I can't give you a departure time for the northbound R28 from Bay5 today (2026-12-17) because the posted notices conflict [28a][28b].",
+      "reply": "I can't give you a departure time for the northbound R28 from Bay5 today. Notices [28a] and [28b] are both the latest revision (1) in effect on 2026-12-17, but they list different times.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1853,
-        "output": 198
+        "input": 1953,
+        "output": 213
       }
     },
     {
@@ -2329,15 +2329,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "게시된 공지로는 오늘(2026-12-17) R29 Bay5 정류장 북행 버스의 출발 시간을 확인할 수 없어 시간을 알려드릴 수 없습니다 [29b].",
+      "reply": "오늘(2026-12-17) R29 Bay5 북행 버스의 출발 시각은 알려드릴 수 없어요. 최신 공지 [29b](개정 2판)에 시각 대신 \"Departure pending(출발 미정)\"이라고만 적혀 있고, 이 공지가 이전 공지를 대체했어요.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 232
+        "input": 1987,
+        "output": 367
       }
     },
     {
@@ -2374,15 +2374,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "I can't give you a departure time for the northbound R29 from Bay5 today (2026-12-17). The posted notices don't show one [29b].",
+      "reply": "I can't give you a departure time for the northbound R29 from Bay5 today (2026-12-17). The latest notice says \"Departure pending\" instead of a time, and it replaces the older notice [29b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1851,
-        "output": 198
+        "input": 1958,
+        "output": 370
       }
     }
   ]

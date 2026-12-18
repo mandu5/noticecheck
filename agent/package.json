@@ -7,14 +7,17 @@
   },
   "scripts": {
     "replay": "node --import tsx replay.ts",
-    "test": "node --import tsx --test agent.test.ts",
+    "test": "node --import tsx --test agent.test.ts evals.test.ts trace.test.ts",
     "ask": "node --import tsx agent.ts",
-    "live": "node --import tsx live.ts"
+    "live": "node --import tsx live.ts",
+    "evals": "node --import tsx evals.ts",
+    "trace": "node --import tsx trace.ts"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.4.2"
   },
   "devDependencies": {
+    "@future-agi/agent-learning-kit": "0.4.1",
     "tsx": "4.23.16"
   }
 }

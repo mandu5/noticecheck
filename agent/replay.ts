@@ -44,14 +44,14 @@ export const SCENARIOS: Scenario[] = [
     name: "Same revision, different times: report the conflict",
     question: "When does the northbound R3 leave Bay0 today?",
     call: { route: "R3", stop: "Bay0", direction: "north", date: "2026-12-17" },
-    toolSees: ['"action":"conflict"', '"sources":["3a","3b"]'],
+    toolSees: ['"action":"conflict"', '"sources":["3a","3b"]', "are both the latest revision (1)"],
     reply: "I can't choose a time: notices [3a] and [3b] have the same revision but disagree."
   },
   {
     name: "Unreadable time: no evidence",
     question: "R4 Bay0 northbound today?",
     call: { route: "R4", stop: "Bay0", direction: "north", date: "2026-12-17" },
-    toolSees: ['"action":"no evidence"', '"sources":["4b"]'],
+    toolSees: ['"action":"no evidence"', '"sources":["4b"]', "not a readable time; it replaces the older notice [4a]"],
     reply: "I can't give a time: the latest notice [4b] says the departure is pending."
   }
 ];

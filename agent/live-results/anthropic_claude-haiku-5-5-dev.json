@@ -16,8 +16,8 @@
       "tomorrow": "4/4"
     },
     "tokens": {
-      "input": 48620,
-      "output": 4913
+      "input": 50587,
+      "output": 5360
     }
   },
   "rows": [
@@ -55,15 +55,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": " 북행 버스는 오늘 08:05에 출발합니다 [0b].",
+      "reply": "오늘 R0 Bay0 정류장에서 북행 버스는 08:05에 출발합니다 [0b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 152
+        "input": 1936,
+        "output": 165
       }
     },
     {
@@ -107,7 +107,7 @@
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1852,
+        "input": 1908,
         "output": 151
       }
     },
@@ -147,15 +147,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "버스 방향을 알려주세요. 북행인가요, 남행인가요? [0a][0b]",
+      "reply": "북행인지 남행인지 알려주시겠어요? 방향을 알려주시면 오늘 출발 시간을 확인해 드리겠습니다 [0a, 0b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1861,
-        "output": 158
+        "input": 1995,
+        "output": 231
       }
     },
     {
@@ -192,15 +192,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "R1 Bay0 정류장의 북행 버스는 오늘 07:01에 출발합니다 [1a].",
+      "reply": "R1 Bay0 정류장 북행 버스는 오늘 07:01에 출발합니다 [1a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 164
+        "input": 1936,
+        "output": 163
       }
     },
     {
@@ -244,7 +244,7 @@
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1852,
+        "input": 1908,
         "output": 151
       }
     },
@@ -289,7 +289,7 @@
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
+        "input": 1936,
         "output": 163
       }
     },
@@ -313,7 +313,7 @@
       "calls": [
         {
           "date": "2026-12-17",
-          "direction": "북행",
+          "direction": "north",
           "route": "R2",
           "stop": "Bay0"
         }
@@ -334,8 +334,8 @@
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1852,
-        "output": 151
+        "input": 1907,
+        "output": 150
       }
     },
     {
@@ -372,15 +372,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "R2 Bay0 북행 버스는 내일(2026-12-18) 08:07에 출발합니다 [2b].",
+      "reply": "R2 노선 Bay0 정류장의 내일(12월 18일) 북행 버스 출발 시각은 08:07입니다 [2b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1905,
-        "output": 199
+        "input": 1960,
+        "output": 207
       }
     },
     {
@@ -417,15 +417,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "The northbound R2 leaves Bay0 tomorrow (December 18, 2026) at 08:07 [2b].",
+      "reply": "The northbound R2 leaves Bay0 tomorrow at 08:07 [2b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1885,
-        "output": 191
+        "input": 1913,
+        "output": 154
       }
     },
     {
@@ -464,15 +464,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "R3 Bay0 정류장 북행 버스는 공지가 서로 달라 출발 시간을 확정할 수 없습니다. 참고한 공지는 [3a], [3b]입니다.",
+      "reply": "R3 Bay0 정류장 오늘 북행 출발 시간은 정할 수 없습니다. 최신 공지 [3a]와 [3b]의 시간이 서로 달라 확인이 필요합니다.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1882,
-        "output": 193
+        "input": 1982,
+        "output": 200
       }
     },
     {
@@ -496,7 +496,7 @@
       "calls": [
         {
           "date": "2026-12-17",
-          "direction": "북행",
+          "direction": "north",
           "route": "R3",
           "stop": "Bay0"
         }
@@ -511,15 +511,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "I can't choose a departure time for the northbound R3 from Bay0 today, because the notices conflict. The conflicting notices are [3a] and [3b], so please check with the operator or station staff before you travel.",
+      "reply": "I cannot choose a departure time for the northbound R3 from Bay0 today. Notices [3a] and [3b] are both the latest revision in effect on 2026-12-17, but they give different times.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1854,
-        "output": 239
+        "input": 1953,
+        "output": 257
       }
     },
     {
@@ -556,15 +556,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "오늘 R4 Bay0 정류장의 북행 출발 시간은 확인할 수 없어 시간을 정할 수 없습니다. 참고한 공지는 [4b]입니다.",
+      "reply": "R4 Bay0 정류장의 오늘 북행 출발 시간은 확인할 수 없어 시간을 정할 수 없습니다. 최신 공지 [4b]에는 \"Departure pending\"(출발 미정)이라고만 적혀 있어 이전 공지 [4a]를 대체했습니다.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 228
+        "input": 1987,
+        "output": 234
       }
     },
     {
@@ -601,15 +601,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "I can't determine a departure time for the northbound R4 from Bay0 today, because the notices I checked don't give one. The relevant notice is [4b].",
+      "reply": "I cannot choose a departure time for the northbound R4 from Bay0 today. The latest notice [4b] (revision 2) says \"Departure pending,\" which is not a readable time, and it replaces the older notice [4a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1852,
-        "output": 208
+        "input": 1959,
+        "output": 301
       }
     },
     {
@@ -646,15 +646,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "R5 Bay1 정류장의 오늘(2026-12-17) 북행 버스는 08:10에 출발합니다 [5b].",
+      "reply": "R5 Bay1 정류장의 오늘 북행 버스는 08:10에 출발합니다 [5b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 172
+        "input": 1936,
+        "output": 199
       }
     },
     {
@@ -698,7 +698,7 @@
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1852,
+        "input": 1908,
         "output": 151
       }
     },
@@ -738,15 +738,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "Your question doesn't say which direction you're travelling, and the notices for R5 at Bay1 today depend on that. Do you mean northbound or southbound? [5a][5b]",
+      "reply": "Could you tell me whether you mean northbound or southbound? The notices for R5 at Bay1 today depend on direction, so I can't give a departure time yet [5a][5b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1845,
-        "output": 233
+        "input": 1970,
+        "output": 218
       }
     },
     {
@@ -783,15 +783,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "R6 Bay1 정류장의 북행 버스는 오늘 07:06에 출발합니다 [6a].",
+      "reply": "오늘 R6 Bay1 정류장의 북행 버스는 07:06에 출발합니다 [6a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 164
+        "input": 1936,
+        "output": 209
       }
     },
     {
@@ -814,7 +814,7 @@
       "calls": [
         {
           "date": "2026-12-17",
-          "direction": "북행",
+          "direction": "north",
           "route": "R6",
           "stop": "Bay1"
         }
@@ -835,8 +835,8 @@
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1852,
-        "output": 151
+        "input": 1907,
+        "output": 150
       }
     },
     {
@@ -873,15 +873,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "R7 Bay1 정류장 북행 버스는 오늘 07:07에 출발합니다 [7a].",
+      "reply": "R7 Bay1 정류장의 오늘 북행 버스 출발 시각은 07:07입니다 [7a].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 163
+        "input": 1936,
+        "output": 211
       }
     },
     {
@@ -904,7 +904,7 @@
       "calls": [
         {
           "date": "2026-12-17",
-          "direction": "북행",
+          "direction": "north",
           "route": "R7",
           "stop": "Bay1"
         }
@@ -925,8 +925,8 @@
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1852,
-        "output": 151
+        "input": 1907,
+        "output": 150
       }
     },
     {
@@ -963,15 +963,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "R7 Bay1 북행 버스는 내일(2026-12-18) 08:12에 출발합니다 [7b].",
+      "reply": "내일(2026-12-18) R7 Bay1 북행 버스는 08:12에 출발합니다 [7b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1904,
-        "output": 198
+        "input": 1973,
+        "output": 210
       }
     },
     {
@@ -1008,15 +1008,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "The northbound R7 leaves Bay1 tomorrow (2026-12-18) at 08:12 [7b].",
+      "reply": "The northbound R7 leaves Bay1 tomorrow (December 18) at 08:12 [7b].",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1892,
-        "output": 197
+        "input": 1954,
+        "output": 200
       }
     },
     {
@@ -1055,15 +1055,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "R8 Bay1 북행 버스의 오늘 출발 시각은 공지가 서로 달라 확정할 수 없습니다[8a][8b]. 정류장이나 운수회사에 직접 확인해 주세요.",
+      "reply": "R8 Bay1 북행 오늘 출발 시각은 정할 수 없습니다. 공지 [8a]와 [8b]가 모두 오늘 적용되는 최신 개정본(1)이지만 서로 다른 시각을 안내하고 있습니다.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1882,
-        "output": 291
+        "input": 1982,
+        "output": 302
       }
     },
     {
@@ -1087,7 +1087,7 @@
       "calls": [
         {
           "date": "2026-12-17",
-          "direction": "북행",
+          "direction": "north",
           "route": "R8",
           "stop": "Bay1"
         }
@@ -1102,15 +1102,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "I can't choose a departure time for the northbound R8 from Bay1 today because the Korean and English notices conflict [8a][8b]. Please check with the operator or the station before you travel.",
+      "reply": "I can't give you a departure time for the northbound R8 from Bay1 today. Notices [8a] and [8b] are both the latest revision in effect on 2026-12-17, but they give different times.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1854,
-        "output": 253
+        "input": 1953,
+        "output": 260
       }
     },
     {
@@ -1147,15 +1147,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "R9 Bay1 정류장의 오늘 북행 출발 시간은 확인되지 않아 시간을 정할 수 없습니다. 참고한 공지는 [9b]입니다.",
+      "reply": "R9 Bay1 북행 버스의 오늘(2026-12-17) 출발 시간은 확정되지 않았습니다. 최신 공지[9b]에는 \"Departure pending\"이라고만 되어 있어 시간을 정할 수 없습니다.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1880,
-        "output": 237
+        "input": 1987,
+        "output": 215
       }
     },
     {
@@ -1178,7 +1178,7 @@
       "calls": [
         {
           "date": "2026-12-17",
-          "direction": "북행",
+          "direction": "north",
           "route": "R9",
           "stop": "Bay1"
         }
@@ -1192,15 +1192,15 @@
         ]
       },
       "decisionOk": true,
-      "reply": "I can't determine a departure time for the northbound R9 from Bay1 today, so I can't choose one. The only notice I found is [9b].",
+      "reply": "I can't give a departure time for the northbound R9 from Bay1 today. The latest notice [9b] (revision 2) says \"Departure pending,\" which is not a readable time.",
       "grounding": [],
       "language": [],
       "format": [],
       "problems": [],
       "correct": true,
       "usage": {
-        "input": 1852,
-        "output": 204
+        "input": 1958,
+        "output": 358
       }
     }
   ]

@@ -1,0 +1,25 @@
+NoticeCheck trace, live run, anthropic:claude-opus-5-5
+question: What time does the northbound R14 leave Bay2 today?
+
+     +0 ms  run started     agent NoticeCheck, model anthropic:claude-opus-5-5
+     +7 ms  model call 1    2 messages, 1 tool
+ +4,525 ms  model answered  tool_use, 878 in / 122 out tokens
+            tool call       check_departure route=R14 stop=Bay2 direction=north date=2026-12-17
+ +4,529 ms  tool started    check_departure, arguments match its JSON Schema
+ +4,567 ms  tool finished   ok in 36 ms
+            notices         [14a] revision 1, in effect; [14b] revision 2, in effect; 58 other
+                            notices skipped
+            tool output     no evidence, time none, sources [14b]
+            reason          The latest notice [14b] (revision 2) says "Departure pending", which
+                            is not a readable time; it replaces the older notice [14a].
+ +4,571 ms  model call 2    4 messages, 1 tool
+ +6,555 ms  model answered  end_turn, 1080 in / 85 out tokens
+            reply           I can't give you a departure time for the northbound R14 from Bay2
+                            today (2026-12-17) [14b]. The latest notice [14b] (revision 2)
+                            replaces the older notice [14a] and only says "Departure pending,"
+                            so there's no time to read from it.
+ +6,641 ms  run finished    1958 in / 207 out tokens in total
+
+checks      grounding pass, language pass, format pass
+Future AGI  cites 1.00 pass, no rejected time 1.00 pass, faithfulness 0.50 pass, hallucination
+            1.00 pass

@@ -17,7 +17,35 @@ export interface Decision {
   action: "answer" | "clarify direction" | "no evidence" | "conflict";
   time: string | null;
   sources: string[];
-  trace: unknown[];
+  trace: [string, string | number][];
+}
+
+interface Notice { id: string; text: string; revision: number }
+const TIME_TEXT = /^(?:출발|Departure) ([01]\d|2[0-3]):([0-5]\d)$/;
+
+/**
+ * Why the checker gave no time, in one sentence built from its own trace. Without it the model wrote its own reasons,
+ * such as "the only notice I found is [14b]" when the older notice 14a exists (found with Future AGI's
+ * hallucination_detection on saved live replies). It never quotes a time, so the reply cannot pick one up from it.
+ */
+export function reasonFor(d: Decision, date: string): string | null {
+  const ids = (list: string[]) => list.map((id) => `[${id}]`).join(" and ");
+  const latest = d.trace.find(([id]) => id === "revision")?.[1];
+  switch (d.action) {
+    case "answer":
+      return null;
+    case "clarify direction":
+      return "The traveler did not say northbound or southbound, so the checker did not choose a notice.";
+    case "conflict":
+      return `Notices ${ids(d.sources)} are both the latest revision (${latest}) in effect on ${date} but give different times.`;
+    case "no evidence": {
+      if (d.sources.length === 0) return `No posted notice for this route, stop and direction is in effect on ${date}.`;
+      const unreadable = (BOARD as Notice[]).find((n) => d.sources.includes(n.id) && !TIME_TEXT.test(n.text))!;
+      const older = d.trace.filter(([id, status]) => status === "eligible" && !d.sources.includes(id)).map(([id]) => id);
+      return `The latest notice [${unreadable.id}] (revision ${latest}) says "${unreadable.text}", which is not a readable time` +
+        (older.length ? `; it replaces the older notice ${ids(older)}.` : ".");
+    }
+  }
 }
 
 /** Runs the Python checker on one query against the notice board. */
@@ -31,7 +59,8 @@ export const checkDepartureTool = tool({
   name: "check_departure",
   description:
     "Check the posted Korean and English notices for one service and day. Returns action (answer, clarify direction, " +
-    "conflict or no evidence), the departure time when action is answer, and the notice IDs behind the decision.",
+    "conflict or no evidence), the departure time when action is answer, the notice IDs behind the decision, and the " +
+    "checker's reason when it gives no time.",
   inputSchema: {
     type: "object",
     properties: {
@@ -44,8 +73,9 @@ export const checkDepartureTool = tool({
     additionalProperties: false
   },
   execute: ({ route, stop, direction, date }: { route: string; stop: string; direction: string; date: string }) => {
-    const { action, time, sources } = checkDeparture(route, stop, direction, date);
-    return { action, time, sources };
+    const decision = checkDeparture(route, stop, direction, date);
+    const reason = reasonFor(decision, date);
+    return { action: decision.action, time: decision.time, sources: decision.sources, ...(reason ? { reason } : {}) };
   }
 });
 
@@ -54,8 +84,9 @@ export const INSTRUCTIONS = [
   "Always call check_departure once before answering. Use ? as the direction if the traveler did not give one.",
   "Cite every source ID the tool returns, like [2a].",
   "If action is answer, give that exact time.",
-  "If action is clarify direction, ask whether they mean northbound or southbound. Do not give a reason the tool did not return.",
+  "If action is clarify direction, ask whether they mean northbound or southbound.",
   "If action is conflict or no evidence, say you cannot choose a time.",
+  "When the tool returns a reason, explain with that reason only. Do not add a reason of your own.",
   "Never state a departure time the tool did not return.",
   "Write the reply once, only in the language of the traveler's question (Korean or English), in at most two sentences.",
   "Reply with the answer text only, with no tags, labels or notes about your settings."
@@ -100,8 +131,8 @@ export function formatProblems(reply: string): string[] {
 }
 
 /** Asks the agent one question and checks its reply against the tool output it received. */
-export async function ask(question: string, model: string, today = "2026-12-17") {
-  const result = await runAgent(noticeAgent(model, today), question);
+export async function ask(question: string, model: string, today = "2026-12-17", options?: Parameters<typeof runAgent>[2]) {
+  const result = await runAgent(noticeAgent(model, today), question, options);
   const calls = result.toolResults.filter((r) => r.name === "check_departure");
   const decision = calls.at(-1)?.content as Decision | undefined;
   const reply = typeof result.content === "string" ? result.content : JSON.stringify(result.content);
@@ -115,5 +146,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [question, model = "anthropic:claude-opus-5-5"] = process.argv.slice(2);
   if (!question) throw new Error('Usage: npm run ask -- "R2 Bay0 북행 버스 오늘 몇 시?" [vendor:model]');
   const { result, decision, problems } = await ask(question, model);
-  console.log(JSON.stringify({ reply: result.content, decision, passed: problems.length === 0, problems }, null, 2));
+  const tokens = { input: result.usage?.inputTokens ?? 0, output: result.usage?.outputTokens ?? 0 };
+  console.log(JSON.stringify({ reply: result.content, decision, passed: problems.length === 0, problems, tokens }, null, 2));
 }

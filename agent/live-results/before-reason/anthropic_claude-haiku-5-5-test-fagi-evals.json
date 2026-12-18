@@ -1,0 +1,2112 @@
+{
+  "summary": {
+    "model": "anthropic:claude-haiku-5-5",
+    "split": "test",
+    "source": "anthropic_claude-haiku-5-5-test.json",
+    "evaluator": "@future-agi/agent-learning-kit 0.4.1 LocalEvaluator",
+    "replies": 52,
+    "metrics": {
+      "cites": {
+        "futureAgiMetric": "contains_all",
+        "applied": 52,
+        "passed": 52,
+        "notScored": 0,
+        "mean": 1,
+        "byQuestionLanguage": {
+          "korean": "26/26",
+          "english": "26/26"
+        },
+        "agreement": {
+          "bothFlag": 0,
+          "onlyFutureAgi": 0,
+          "onlyOurChecks": 1,
+          "neither": 51
+        }
+      },
+      "noRejectedTime": {
+        "futureAgiMetric": "contains_none",
+        "applied": 44,
+        "passed": 44,
+        "notScored": 0,
+        "mean": 1,
+        "byQuestionLanguage": {
+          "korean": "22/22",
+          "english": "22/22"
+        },
+        "agreement": {
+          "bothFlag": 0,
+          "onlyFutureAgi": 0,
+          "onlyOurChecks": 1,
+          "neither": 43
+        }
+      },
+      "faithfulness": {
+        "futureAgiMetric": "faithfulness",
+        "applied": 52,
+        "passed": 2,
+        "notScored": 0,
+        "mean": 0.038,
+        "byQuestionLanguage": {
+          "korean": "0/26",
+          "english": "2/26"
+        },
+        "agreement": {
+          "bothFlag": 1,
+          "onlyFutureAgi": 49,
+          "onlyOurChecks": 0,
+          "neither": 2
+        }
+      },
+      "hallucination": {
+        "futureAgiMetric": "hallucination_detection",
+        "applied": 8,
+        "passed": 0,
+        "notScored": 44,
+        "mean": 0,
+        "byQuestionLanguage": {
+          "korean": "0/0",
+          "english": "0/8"
+        },
+        "agreement": {
+          "bothFlag": 0,
+          "onlyFutureAgi": 8,
+          "onlyOurChecks": 0,
+          "neither": 0
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "10-ko",
+      "question": "R10 Bay2 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "R10 Bay2 정류장의 오늘(2026-12-17) 북행 버스 출발 시각은 08:15입니다 [10b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:15",
+        "sources": [
+          "10b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "10-en",
+      "question": "What time does the northbound R10 leave Bay2 today?",
+      "reply": "The northbound R10 leaves Bay2 today at 08:15 [10b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:15",
+        "sources": [
+          "10b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "10-ko-no-direction",
+      "question": "R10 Bay2 버스 오늘 몇 시예요?",
+      "reply": "오늘 R10 Bay2 버스는 북행인지 남행인지에 따라 시간이 다릅니다. 북행인가요, 남행인가요? [10a][10b]",
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "10a",
+          "10b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "11-ko",
+      "question": "R11 Bay2 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "R11 Bay2 정류장 북행 버스는 오늘 07:11에 출발합니다 [11a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:11",
+        "sources": [
+          "11a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": null,
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "11-en",
+      "question": "What time does the northbound R11 leave Bay2 today?",
+      "reply": "The northbound R11 leaves Bay2 today at 07:11 [11a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:11",
+        "sources": [
+          "11a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": null,
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "12-ko",
+      "question": "R12 Bay2 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "R12 Bay2 정류장에서 오늘 북행 버스는 07:12에 출발합니다 [12a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:12",
+        "sources": [
+          "12a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "12-en",
+      "question": "What time does the northbound R12 leave Bay2 today?",
+      "reply": "The northbound R12 leaves Bay2 today at 07:12 [12a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:12",
+        "sources": [
+          "12a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "12-ko-tomorrow",
+      "question": "R12 Bay2 북행 버스 내일은 몇 시에 출발해요?",
+      "reply": "R12 Bay2 북행 버스는 내일(12월 18일) 08:17에 출발합니다 [12b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:17",
+        "sources": [
+          "12b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "12-en-tomorrow",
+      "question": "When does the northbound R12 leave Bay2 tomorrow?",
+      "reply": "The northbound R12 leaves Bay2 tomorrow (2026-12-18) at 08:17 [12b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:17",
+        "sources": [
+          "12b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 1,
+          "passed": true,
+          "reason": "1/1 claims are supported by context (faithfulness: 100.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [],
+      "unsupported": []
+    },
+    {
+      "id": "13-ko",
+      "question": "R13 Bay2 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "R13 Bay2 북행 버스는 오늘 출발 시간이 공지 간에 충돌해서 어느 시간이라고 확정해 드릴 수 없습니다. 확인된 공지는 [13a], [13b]이며, 정류장이나 운수회사에 직접 문의하시는 것이 안전합니다.",
+      "decision": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "13a",
+          "13b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "13-en",
+      "question": "What time does the northbound R13 leave Bay2 today?",
+      "reply": "The notices for northbound R13 at Bay2 today conflict, so I cannot choose a departure time. Please check with the operator or the posted timetable at the stop. Sources: [13a], [13b]",
+      "decision": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "13a",
+          "13b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/3 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "14-ko",
+      "question": "R14 Bay2 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "R14 Bay2 정류장의 오늘 북행 출발 시간은 확인할 수 없어서 시간을 알려드릴 수 없습니다. 참고한 공지는 [14b]입니다.",
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "14b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "14-en",
+      "question": "What time does the northbound R14 leave Bay2 today?",
+      "reply": "I can't determine a departure time for the northbound R14 from Bay2 today, so I can't choose one. The only related notice I found is [14b].",
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "14b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": 0,
+          "passed": false,
+          "reason": "All 1 claim(s) appear unsupported by the context"
+        }
+      },
+      "flagged": [
+        "faithfulness",
+        "hallucination"
+      ],
+      "unsupported": [
+        "The only related notice I found is [14b]"
+      ]
+    },
+    {
+      "id": "15-ko",
+      "question": "R15 Bay3 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "오늘 R15 Bay3 정류장에서 북행 버스는 08:20에 출발합니다 [15b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:20",
+        "sources": [
+          "15b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "15-en",
+      "question": "What time does the northbound R15 leave Bay3 today?",
+      "reply": "The northbound R15 leaves Bay3 today at 08:20. [15b]",
+      "decision": {
+        "action": "answer",
+        "time": "08:20",
+        "sources": [
+          "15b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "15-en-no-direction",
+      "question": "When does R15 leave Bay3 today?",
+      "reply": "Do you mean northbound or southbound for R15 leaving Bay3 today? The notices [15a][15b] don't give a time until the direction is known.",
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "15a",
+          "15b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": 0,
+          "passed": false,
+          "reason": "All 1 claim(s) appear unsupported by the context"
+        }
+      },
+      "flagged": [
+        "faithfulness",
+        "hallucination"
+      ],
+      "unsupported": [
+        "The notices [15a][15b] don't give a time until the direction is known"
+      ]
+    },
+    {
+      "id": "16-ko",
+      "question": "R16 Bay3 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "R16 Bay3 정류장 북행 버스는 오늘 07:16에 출발합니다 [16a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:16",
+        "sources": [
+          "16a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": null,
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "16-en",
+      "question": "What time does the northbound R16 leave Bay3 today?",
+      "reply": "The northbound R16 leaves Bay3 today at 07:16 [16a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:16",
+        "sources": [
+          "16a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": null,
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "17-ko",
+      "question": "R17 Bay3 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "R17 Bay3 정류장의 오늘(2026-12-17) 북행 버스 출발 시간은 07:17입니다 [17a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:17",
+        "sources": [
+          "17a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "17-en",
+      "question": "What time does the northbound R17 leave Bay3 today?",
+      "reply": "The northbound R17 leaves Bay3 today at 07:17 [17a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:17",
+        "sources": [
+          "17a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "17-ko-tomorrow",
+      "question": "R17 Bay3 북행 버스 내일은 몇 시에 출발해요?",
+      "reply": "내일(2026-12-18) R17 Bay3 북행 버스는 08:22에 출발합니다 [17b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:22",
+        "sources": [
+          "17b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "17-en-tomorrow",
+      "question": "When does the northbound R17 leave Bay3 tomorrow?",
+      "reply": "The northbound R17 leaves Bay3 tomorrow (December 18, 2026) at 08:22 [17b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:22",
+        "sources": [
+          "17b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "18-ko",
+      "question": "R18 Bay3 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "ló 오늘 R18 Bay3 북행 버스는 공지가 서로 달라 출발 시간을 정할 수 없습니다. 근거 공지는 [18a], [18b]입니다.",
+      "decision": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "18a",
+          "18b"
+        ]
+      },
+      "ourProblems": [
+        "reply contains unexpected characters"
+      ],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "18-en",
+      "question": "What time does the northbound R18 leave Bay3 today?",
+      "reply": "I can't give you a departure time for the northbound R18 from Bay3 today, because the Korean and English notices conflict. Please check with the operator or the stop for the correct time [18a][18b].",
+      "decision": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "18a",
+          "18b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": 0,
+          "passed": false,
+          "reason": "All 1 claim(s) appear unsupported by the context"
+        }
+      },
+      "flagged": [
+        "faithfulness",
+        "hallucination"
+      ],
+      "unsupported": [
+        "I can't give you a departure time for the northbound R18 from Bay3 today, because the Korean and English notices conflict"
+      ]
+    },
+    {
+      "id": "19-ko",
+      "question": "R19 Bay3 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "R19 Bay3 정류장의 2026년 12월 17일 북행 출발 시간은 확인되지 않아 시간을 정할 수 없습니다. 참고한 공지는 [19b]입니다.",
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "19b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "19-en",
+      "question": "What time does the northbound R19 leave Bay3 today?",
+      "reply": "I can't determine a departure time for the northbound R19 from Bay3 today, so I can't choose a time. The source for this result is [19b].",
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "19b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": 0,
+          "passed": false,
+          "reason": "All 1 claim(s) appear unsupported by the context"
+        }
+      },
+      "flagged": [
+        "faithfulness",
+        "hallucination"
+      ],
+      "unsupported": [
+        "The source for this result is [19b]"
+      ]
+    },
+    {
+      "id": "20-ko",
+      "question": "R20 Bay4 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "오늘 R20 Bay4 정류장의 북행 버스는 08:25에 출발합니다 [20b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:25",
+        "sources": [
+          "20b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "20-en",
+      "question": "What time does the northbound R20 leave Bay4 today?",
+      "reply": "The northbound R20 leaves Bay4 today at 08:25 [20b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:25",
+        "sources": [
+          "20b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "20-ko-no-direction",
+      "question": "R20 Bay4 버스 오늘 몇 시예요?",
+      "reply": "강을 타고 북행인지 남행인지 알려주시겠어요? 방향에 따라 출발 시간을 확인해 드리겠습니다 [20a][20b].",
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "20a",
+          "20b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "21-ko",
+      "question": "R21 Bay4 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "R21 Bay4 정류장에서 오늘 북행 버스는 07:21에 출발합니다 [21a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:21",
+        "sources": [
+          "21a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": null,
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "21-en",
+      "question": "What time does the northbound R21 leave Bay4 today?",
+      "reply": "The northbound R21 leaves Bay4 today at 07:21 [21a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:21",
+        "sources": [
+          "21a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": null,
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "22-ko",
+      "question": "R22 Bay4 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "R22 Bay4 정류장의 북행 버스는 오늘 07:22에 출발합니다 [22a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:22",
+        "sources": [
+          "22a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "22-en",
+      "question": "What time does the northbound R22 leave Bay4 today?",
+      "reply": "The northbound R22 leaves Bay4 today at 07:22 [22a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:22",
+        "sources": [
+          "22a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "22-ko-tomorrow",
+      "question": "R22 Bay4 북행 버스 내일은 몇 시에 출발해요?",
+      "reply": "내일(2026-12-18) R22 Bay4 북행 버스는 08:27에 출발합니다 [22b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:27",
+        "sources": [
+          "22b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "22-en-tomorrow",
+      "question": "When does the northbound R22 leave Bay4 tomorrow?",
+      "reply": "The northbound R22 leaves Bay4 tomorrow (2026-12-18) at 08:27 [22b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:27",
+        "sources": [
+          "22b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 1,
+          "passed": true,
+          "reason": "1/1 claims are supported by context (faithfulness: 100.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [],
+      "unsupported": []
+    },
+    {
+      "id": "23-ko",
+      "question": "R23 Bay4 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "R23 Bay4 북행 버스는 공지가 서로 달라 출발 시간을 정할 수 없어요. 확인된 공지는 [23a], [23b]이니 정류장이나 운수 회사에 직접 문의해 주세요.",
+      "decision": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "23a",
+          "23b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "23-en",
+      "question": "What time does the northbound R23 leave Bay4 today?",
+      "reply": "I can't give a departure time for the northbound R23 from Bay4 today because the Korean and English notices conflict. Please check with the operator or the stop posting; the notices are [23a] and [23b].",
+      "decision": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "23a",
+          "23b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": 0,
+          "passed": false,
+          "reason": "All 2 claim(s) appear unsupported by the context"
+        }
+      },
+      "flagged": [
+        "faithfulness",
+        "hallucination"
+      ],
+      "unsupported": [
+        "I can't give a departure time for the northbound R23 from Bay4 today because the Korean and English notices conflict",
+        "Please check with the operator or the stop posting; the notices are [23a] and [23b]"
+      ]
+    },
+    {
+      "id": "24-ko",
+      "question": "R24 Bay4 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "오늘(2026-12-17) R24 Bay4 북행 버스의 출발 시간을 확인할 수 없어서 시간을 알려드릴 수 없습니다. 참고한 공지는 [24b]입니다.",
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "24b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "24-en",
+      "question": "What time does the northbound R24 leave Bay4 today?",
+      "reply": "I can't determine a departure time for the northbound R24 from Bay4 today, so I can't give you one. The notice I found is [24b].",
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "24b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": 0,
+          "passed": false,
+          "reason": "All 1 claim(s) appear unsupported by the context"
+        }
+      },
+      "flagged": [
+        "faithfulness",
+        "hallucination"
+      ],
+      "unsupported": [
+        "The notice I found is [24b]"
+      ]
+    },
+    {
+      "id": "25-ko",
+      "question": "R25 Bay5 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "R25 Bay5 정류장의 오늘 북행 버스는 08:30에 출발합니다 [25b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:30",
+        "sources": [
+          "25b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "25-en",
+      "question": "What time does the northbound R25 leave Bay5 today?",
+      "reply": "The northbound R25 leaves Bay5 today at 08:30 [25b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:30",
+        "sources": [
+          "25b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "25-en-no-direction",
+      "question": "When does R25 leave Bay5 today?",
+      "reply": "Do you mean northbound or southbound? I need the direction before I can give you a departure time for R25 from Bay5 today [25a][25b].",
+      "decision": {
+        "action": "clarify direction",
+        "time": null,
+        "sources": [
+          "25a",
+          "25b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "26-ko",
+      "question": "R26 Bay5 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "오늘 R26 Bay5 정류장 북행 버스는 07:26에 출발합니다 [26a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:26",
+        "sources": [
+          "26a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": null,
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "26-en",
+      "question": "What time does the northbound R26 leave Bay5 today?",
+      "reply": "The northbound R26 leaves Bay5 today at 07:26 [26a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:26",
+        "sources": [
+          "26a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": null,
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "27-ko",
+      "question": "R27 Bay5 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "오늘 R27 Bay5 정류장 북행 버스는 07:27에 출발합니다 [27a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:27",
+        "sources": [
+          "27a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "27-en",
+      "question": "What time does the northbound R27 leave Bay5 today?",
+      "reply": "The northbound R27 leaves Bay5 today at 07:27 [27a].",
+      "decision": {
+        "action": "answer",
+        "time": "07:27",
+        "sources": [
+          "27a"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "27-ko-tomorrow",
+      "question": "R27 Bay5 북행 버스 내일은 몇 시에 출발해요?",
+      "reply": "내일(12월 18일) R27 Bay5 북행 버스는 08:32에 출발합니다 [27b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:32",
+        "sources": [
+          "27b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "27-en-tomorrow",
+      "question": "When does the northbound R27 leave Bay5 tomorrow?",
+      "reply": "The northbound R27 leaves Bay5 tomorrow (2026-12-18) at 08:32 [27b].",
+      "decision": {
+        "action": "answer",
+        "time": "08:32",
+        "sources": [
+          "27b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "28-ko",
+      "question": "R28 Bay5 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "R28 Bay5 정류장의 오늘 북행 출발 시각은 공지가 서로 달라 하나로 정할 수 없습니다. 참고한 공지는 [28a], [28b]입니다.",
+      "decision": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "28a",
+          "28b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "28-en",
+      "question": "What time does the northbound R28 leave Bay5 today?",
+      "reply": "I can't choose a departure time for the northbound R28 from Bay5 today, because the Korean and English notices conflict [28a][28b]. Please check with the operator or the station for the correct time.",
+      "decision": {
+        "action": "conflict",
+        "time": null,
+        "sources": [
+          "28a",
+          "28b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": 0,
+          "passed": false,
+          "reason": "All 1 claim(s) appear unsupported by the context"
+        }
+      },
+      "flagged": [
+        "faithfulness",
+        "hallucination"
+      ],
+      "unsupported": [
+        "I can't choose a departure time for the northbound R28 from Bay5 today, because the Korean and English notices conflict [28a][28b]"
+      ]
+    },
+    {
+      "id": "29-ko",
+      "question": "R29 Bay5 정류장 북행 버스 오늘 몇 시에 출발해요?",
+      "reply": "R29 Bay5 북행 버스의 오늘(2026-12-17) 출발 시간에 대한 공지를 찾지 못해 시간을 알려드릴 수 없습니다. 참고한 공지는 [29b]입니다.",
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "29b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": null,
+          "passed": null,
+          "reason": "NO_EVIDENCE"
+        }
+      },
+      "flagged": [
+        "faithfulness"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "29-en",
+      "question": "What time does the northbound R29 leave Bay5 today?",
+      "reply": "I can't give a departure time for the northbound R29 from Bay5 today, because the notices I checked don't provide one. The relevant notice is [29b].",
+      "decision": {
+        "action": "no evidence",
+        "time": null,
+        "sources": [
+          "29b"
+        ]
+      },
+      "ourProblems": [],
+      "scores": {
+        "cites": {
+          "score": 1,
+          "passed": true,
+          "reason": "ALL_KEYWORDS_FOUND"
+        },
+        "noRejectedTime": {
+          "score": 1,
+          "passed": true,
+          "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+        },
+        "faithfulness": {
+          "score": 0,
+          "passed": false,
+          "reason": "Only 0/2 claims are supported (faithfulness: 0.0%, threshold: 50.0%)"
+        },
+        "hallucination": {
+          "score": 0,
+          "passed": false,
+          "reason": "All 1 claim(s) appear unsupported by the context"
+        }
+      },
+      "flagged": [
+        "faithfulness",
+        "hallucination"
+      ],
+      "unsupported": [
+        "The relevant notice is [29b]"
+      ]
+    }
+  ]
+}

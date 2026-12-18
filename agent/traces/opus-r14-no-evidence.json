@@ -1,0 +1,1741 @@
+{
+  "question": "What time does the northbound R14 leave Bay2 today?",
+  "model": "anthropic:claude-opus-5-5",
+  "today": "2026-12-17",
+  "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+  "reply": "I can't give you a departure time for the northbound R14 from Bay2 today (2026-12-17) [14b]. The latest notice [14b] (revision 2) replaces the older notice [14a] and only says \"Departure pending,\" so there's no time to read from it.",
+  "decision": {
+    "action": "no evidence",
+    "time": null,
+    "sources": [
+      "14b"
+    ],
+    "reason": "The latest notice [14b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [14a]."
+  },
+  "checks": {
+    "grounding": [],
+    "language": [],
+    "format": [],
+    "passed": true
+  },
+  "futureAgiEvals": {
+    "cites": {
+      "score": 1,
+      "passed": true,
+      "reason": "ALL_KEYWORDS_FOUND"
+    },
+    "noRejectedTime": {
+      "score": 1,
+      "passed": true,
+      "reason": "FORBIDDEN_KEYWORDS_ABSENT"
+    },
+    "faithfulness": {
+      "score": 0.5,
+      "passed": true,
+      "reason": "1/2 claims are supported by context (faithfulness: 50.0%)"
+    },
+    "hallucination": {
+      "score": 1,
+      "passed": true,
+      "reason": "All 1 claim(s) are supported by the context"
+    }
+  },
+  "tokens": {
+    "input": 1958,
+    "output": 207
+  },
+  "steps": [
+    {
+      "ms": 0,
+      "step": "run started",
+      "detail": "agent NoticeCheck, model anthropic:claude-opus-5-5"
+    },
+    {
+      "ms": 7,
+      "step": "model call 1",
+      "detail": "2 messages, 1 tool"
+    },
+    {
+      "ms": 4525,
+      "step": "model answered",
+      "detail": "tool_use, 878 in / 122 out tokens",
+      "lines": [
+        [
+          "tool call",
+          "check_departure route=R14 stop=Bay2 direction=north date=2026-12-17"
+        ]
+      ]
+    },
+    {
+      "ms": 4529,
+      "step": "tool started",
+      "detail": "check_departure, arguments match its JSON Schema"
+    },
+    {
+      "ms": 4567,
+      "step": "tool finished",
+      "detail": "ok in 36 ms",
+      "lines": [
+        [
+          "notices",
+          "[14a] revision 1, in effect; [14b] revision 2, in effect; 58 other notices skipped"
+        ],
+        [
+          "tool output",
+          "no evidence, time none, sources [14b]"
+        ],
+        [
+          "reason",
+          "The latest notice [14b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [14a]."
+        ]
+      ]
+    },
+    {
+      "ms": 4571,
+      "step": "model call 2",
+      "detail": "4 messages, 1 tool"
+    },
+    {
+      "ms": 6555,
+      "step": "model answered",
+      "detail": "end_turn, 1080 in / 85 out tokens",
+      "lines": [
+        [
+          "reply",
+          "I can't give you a departure time for the northbound R14 from Bay2 today (2026-12-17) [14b]. The latest notice [14b] (revision 2) replaces the older notice [14a] and only says \"Departure pending,\" so there's no time to read from it."
+        ]
+      ]
+    },
+    {
+      "ms": 6641,
+      "step": "run finished",
+      "detail": "1958 in / 207 out tokens in total"
+    }
+  ],
+  "omegaEvents": [
+    {
+      "id": "evt_6798e5f1-bddd-4186-8dd0-9bdaf685d16f",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "run.started",
+      "timestamp": "2026-12-18T03:04:39.401Z",
+      "data": {
+        "agentId": "noticecheck",
+        "agentName": "NoticeCheck",
+        "sessionId": "session_3ba17304-9443-4f6c-a38d-7d35d8668784"
+      }
+    },
+    {
+      "id": "evt_208dbead-8b73-453f-894f-cce82d676487",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "agent.contract.evaluated",
+      "timestamp": "2026-12-18T03:04:39.402Z",
+      "data": {
+        "contract": {
+          "id": "contract_e41fec420909",
+          "agentId": "noticecheck",
+          "agentName": "NoticeCheck",
+          "fingerprint": "e41fec420909967ef7d7bf9c12184f6aaa54ca64479d547e4dd6ef0f6f1c2d42",
+          "status": "degraded",
+          "generatedAt": "2026-12-18T03:04:39.402Z",
+          "model": {
+            "id": "anthropic:claude-opus-5-5",
+            "status": "resolved",
+            "supportedModalities": [
+              "text",
+              "image",
+              "file"
+            ]
+          },
+          "modalities": [
+            "text"
+          ],
+          "tools": [
+            {
+              "kind": "tool",
+              "id": "check_departure",
+              "status": "resolved"
+            }
+          ],
+          "skills": [],
+          "handoffs": [],
+          "memory": {
+            "enabled": false,
+            "scopes": [],
+            "kinds": [],
+            "sharedBlockIds": [],
+            "writesUserMessages": false,
+            "writesAssistantMessages": false
+          },
+          "learning": {
+            "mode": "candidate",
+            "scopes": [
+              "agent"
+            ],
+            "reviewRequiredFor": [
+              "safety",
+              "procedure"
+            ]
+          },
+          "sandbox": {
+            "mode": "none"
+          },
+          "permissions": {
+            "maxRisk": "none",
+            "approvalRequiredTools": [],
+            "permissionRequirements": [],
+            "authRequirements": [],
+            "evidenceRequiredTools": [],
+            "dataClasses": []
+          },
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "sandbox.none",
+              "path": "$.sandbox.mode",
+              "message": "Agent runs without sandbox isolation."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "evt_40481165-f18f-4f75-a30b-e269d88e6a81",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "run.checkpointed",
+      "timestamp": "2026-12-18T03:04:39.404Z",
+      "data": {
+        "checkpointKind": "context_version",
+        "contextVersion": {
+          "id": "ctxrec_39082a3c81388347ca63",
+          "contextVersionId": "ctxv_a302c4c5",
+          "fingerprint": "39082a3c81388347ca63eb2c1b0b132566049d580f98f44c0921c78f58833333",
+          "source": "runtime",
+          "capturedAt": "2026-12-18T03:04:39.403Z",
+          "agentId": "noticecheck",
+          "agentName": "NoticeCheck",
+          "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+          "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+          "sessionId": "session_3ba17304-9443-4f6c-a38d-7d35d8668784",
+          "totalEstimatedTokens": 0,
+          "tokenBudget": "unbounded",
+          "omitted": 0,
+          "refs": 0,
+          "blocks": 0,
+          "entries": 0,
+          "rendered": false
+        }
+      }
+    },
+    {
+      "id": "evt_5fbc3dc6-50eb-4b4d-8451-3d09fe37c204",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.requested",
+      "timestamp": "2026-12-18T03:04:39.408Z",
+      "data": {
+        "serverAddress": "api.anthropic.com",
+        "serverPort": 443,
+        "model": "anthropic:claude-opus-5-5",
+        "providerId": "anthropic:claude-opus-5-5",
+        "requestModel": "claude-opus-5-5",
+        "turn": 0,
+        "messageCount": 2,
+        "toolCount": 1,
+        "approximateRequestCharacters": 1781,
+        "requestShapeCapped": false,
+        "serverToolCount": 0,
+        "appliedDefaults": {
+          "provider": "anthropic",
+          "betas": [],
+          "contextManagement": [],
+          "serverTools": [],
+          "optedOut": [
+            "serverTools",
+            "promptCacheTtl",
+            "contextManagement"
+          ],
+          "optOut": {}
+        },
+        "requiredModalities": [
+          "text"
+        ]
+      }
+    },
+    {
+      "id": "evt_adb22e56-cbf8-4b83-8325-b93ce2bd83ec",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.started",
+      "timestamp": "2026-12-18T03:04:39.408Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.started",
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5"
+        }
+      }
+    },
+    {
+      "id": "evt_9ed42f40-ff01-44d0-9a1b-c49460e1f04e",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:43.226Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "message"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_fd68e038-af1b-4f80-a96a-64c7e5fe8974",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:43.227Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "content_block"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_2c5f2281-7aef-4c73-b4f7-353e74720573",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:43.227Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_0b2fb9fe-710d-4576-a4dd-f4fce40ddba8",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:43.227Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_befa099b-b407-4ec5-a7fc-7ea22ec6d163",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:43.540Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_c9e3c675-1707-4187-a473-f5fc181a28f2",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.tool_call_delta",
+      "timestamp": "2026-12-18T03:04:43.540Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.tool_call_delta",
+        "toolCallDelta": {
+          "index": 0,
+          "id": "toolu_01GWKMqjt31pzuYuRZdfYWi9",
+          "name": "check_departure",
+          "argumentsLength": 20
+        },
+        "metadata": {
+          "source": "anthropic.messages.input_json_delta"
+        }
+      }
+    },
+    {
+      "id": "evt_a4113a1f-995a-41d7-b2b4-6210352860ab",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:43.540Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_365cdd64-e0fe-49f9-bbe4-e9ed12883859",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.tool_call_delta",
+      "timestamp": "2026-12-18T03:04:43.540Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.tool_call_delta",
+        "toolCallDelta": {
+          "index": 0,
+          "id": "toolu_01GWKMqjt31pzuYuRZdfYWi9",
+          "name": "check_departure",
+          "argumentsLength": 22
+        },
+        "metadata": {
+          "source": "anthropic.messages.input_json_delta"
+        }
+      }
+    },
+    {
+      "id": "evt_81c0c405-86e5-4110-89da-82eb0592b8b9",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:43.662Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_dc9dd5f8-f591-4597-9cca-1bb95287e49f",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.tool_call_delta",
+      "timestamp": "2026-12-18T03:04:43.662Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.tool_call_delta",
+        "toolCallDelta": {
+          "index": 0,
+          "id": "toolu_01GWKMqjt31pzuYuRZdfYWi9",
+          "name": "check_departure",
+          "argumentsLength": 16
+        },
+        "metadata": {
+          "source": "anthropic.messages.input_json_delta"
+        }
+      }
+    },
+    {
+      "id": "evt_df4f10d9-5e86-4ad5-a828-47092d876019",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:43.810Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_4212246e-99c6-4811-bce4-55fe0a4bdcc0",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.tool_call_delta",
+      "timestamp": "2026-12-18T03:04:43.811Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.tool_call_delta",
+        "toolCallDelta": {
+          "index": 0,
+          "id": "toolu_01GWKMqjt31pzuYuRZdfYWi9",
+          "name": "check_departure",
+          "argumentsLength": 16
+        },
+        "metadata": {
+          "source": "anthropic.messages.input_json_delta"
+        }
+      }
+    },
+    {
+      "id": "evt_542f6e04-10c0-4f3c-8f0c-af0d4987c87c",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:43.917Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_4e78a9f8-4553-4ab8-a9b6-222782acec11",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.tool_call_delta",
+      "timestamp": "2026-12-18T03:04:43.917Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.tool_call_delta",
+        "toolCallDelta": {
+          "index": 0,
+          "id": "toolu_01GWKMqjt31pzuYuRZdfYWi9",
+          "name": "check_departure",
+          "argumentsLength": 2
+        },
+        "metadata": {
+          "source": "anthropic.messages.input_json_delta"
+        }
+      }
+    },
+    {
+      "id": "evt_f465b6f5-c5aa-4619-a966-982b49f944cc",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:43.917Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_f0387783-dc94-41f0-a595-5221c340c70d",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:43.917Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "delta",
+            "usage"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_57fc3d1e-5c12-408a-ab6c-b6ea39ebef54",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:43.917Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_f59b5606-9b73-4a41-bda6-fc2d5fb8adb9",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.tool_call",
+      "timestamp": "2026-12-18T03:04:43.921Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.tool_call",
+        "toolCall": {
+          "id": "toolu_01GWKMqjt31pzuYuRZdfYWi9",
+          "name": "check_departure",
+          "argumentKeys": [
+            "date",
+            "direction",
+            "route",
+            "stop"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_f255b7eb-4cc4-40a8-9845-ce4445a2b9a1",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.completed",
+      "timestamp": "2026-12-18T03:04:43.923Z",
+      "data": {
+        "turn": 0,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.completed",
+        "response": {
+          "content": {
+            "type": "text",
+            "length": 0
+          },
+          "hasToolCalls": true,
+          "hasHandoff": false,
+          "learningSignals": 0,
+          "hasRaw": true
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages",
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 874,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 122,
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard",
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_930a7c5b-4343-448a-a1ae-46a1b87e9ddc",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.responded",
+      "timestamp": "2026-12-18T03:04:43.926Z",
+      "data": {
+        "turn": 0,
+        "timeToFirstChunkMs": 3819.1713330000002,
+        "hasToolCalls": true,
+        "hasHandoff": false,
+        "providerName": "anthropic",
+        "responseModel": "claude-opus-5-5",
+        "responseId": "msg_011Ci8T4HBFsd2SCWJLmEGaK",
+        "finishReasons": [
+          "tool_use"
+        ],
+        "usage": {
+          "inputTokens": 878,
+          "outputTokens": 122,
+          "cacheReadInputTokens": 874
+        }
+      }
+    },
+    {
+      "id": "evt_192a24b3-b46a-4b35-a7f0-6f5d7aff0cc1",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "tool.started",
+      "timestamp": "2026-12-18T03:04:43.930Z",
+      "data": {
+        "name": "check_departure",
+        "callId": "toolu_01GWKMqjt31pzuYuRZdfYWi9",
+        "toolDescription": "Check the posted Korean and English notices for one service and day. Returns action (answer, clarify direction, conflict or no evidence), the departure time when action is answer, the notice IDs behind the decision, and the checker's reason when it gives no time.",
+        "annotations": {}
+      }
+    },
+    {
+      "id": "evt_054d6477-4eef-479c-89e9-e2052ceedae0",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "tool.finished",
+      "timestamp": "2026-12-18T03:04:43.968Z",
+      "data": {
+        "name": "check_departure",
+        "callId": "toolu_01GWKMqjt31pzuYuRZdfYWi9",
+        "ok": true,
+        "durationMs": 36
+      }
+    },
+    {
+      "id": "evt_04d9d174-fbfe-4df9-94a4-cd965641e316",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.requested",
+      "timestamp": "2026-12-18T03:04:43.972Z",
+      "data": {
+        "serverAddress": "api.anthropic.com",
+        "serverPort": 443,
+        "model": "anthropic:claude-opus-5-5",
+        "providerId": "anthropic:claude-opus-5-5",
+        "requestModel": "claude-opus-5-5",
+        "turn": 1,
+        "messageCount": 4,
+        "toolCount": 1,
+        "approximateRequestCharacters": 2378,
+        "requestShapeCapped": false,
+        "serverToolCount": 0,
+        "appliedDefaults": {
+          "provider": "anthropic",
+          "betas": [],
+          "contextManagement": [],
+          "serverTools": [],
+          "optedOut": [
+            "serverTools",
+            "promptCacheTtl",
+            "contextManagement"
+          ],
+          "optOut": {}
+        },
+        "requiredModalities": [
+          "text"
+        ]
+      }
+    },
+    {
+      "id": "evt_b19b5525-2b20-45c4-86eb-a91e98185ac8",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.started",
+      "timestamp": "2026-12-18T03:04:43.972Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.started",
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5"
+        }
+      }
+    },
+    {
+      "id": "evt_3a4cfd0f-670e-4817-bde3-252909f1a38a",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.954Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "message"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_0127ed6a-804e-488c-b473-7e696fb6e9b6",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.954Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "content_block"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_300a044b-1343-4b82-8977-3a29fdb08755",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.954Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_dab041e9-1157-416d-91fa-2eeac4e76d52",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.954Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_709ff51e-c40a-48b0-acc4-9c045f7996ea",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.delta",
+      "timestamp": "2026-12-18T03:04:45.954Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.delta",
+        "content": {
+          "type": "text",
+          "length": 1
+        },
+        "metadata": {
+          "source": "anthropic.messages.delta",
+          "blockIndex": 0
+        }
+      }
+    },
+    {
+      "id": "evt_8bb15274-10db-4b53-81fb-10212100394e",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.954Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_195a2c42-31d9-4c01-a59b-3a4c2f38f743",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.delta",
+      "timestamp": "2026-12-18T03:04:45.954Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.delta",
+        "content": {
+          "type": "text",
+          "length": 11
+        },
+        "metadata": {
+          "source": "anthropic.messages.delta",
+          "blockIndex": 0
+        }
+      }
+    },
+    {
+      "id": "evt_99218c16-a348-4dc7-b5dd-709f65c726e1",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.954Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_895a8ef9-0c86-49d5-a617-d2025ef2ff9c",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.delta",
+      "timestamp": "2026-12-18T03:04:45.954Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.delta",
+        "content": {
+          "type": "text",
+          "length": 35
+        },
+        "metadata": {
+          "source": "anthropic.messages.delta",
+          "blockIndex": 0
+        }
+      }
+    },
+    {
+      "id": "evt_aa08ef09-f732-408f-a395-d0d4ef18cdb6",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_a611d9a2-bed7-4c84-95de-e9a6dd8fe0a9",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.delta",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.delta",
+        "content": {
+          "type": "text",
+          "length": 16
+        },
+        "metadata": {
+          "source": "anthropic.messages.delta",
+          "blockIndex": 0
+        }
+      }
+    },
+    {
+      "id": "evt_7310f4d6-5e4b-4589-9b38-e70dbabd05d4",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_e9a0dcb6-be4d-4b06-8d49-67ee4e538ff0",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.delta",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.delta",
+        "content": {
+          "type": "text",
+          "length": 11
+        },
+        "metadata": {
+          "source": "anthropic.messages.delta",
+          "blockIndex": 0
+        }
+      }
+    },
+    {
+      "id": "evt_ea9bf49b-3a0e-43e0-9d82-0a4d99b26add",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_9a587a54-38f7-40af-9f65-397716575e5a",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.delta",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.delta",
+        "content": {
+          "type": "text",
+          "length": 13
+        },
+        "metadata": {
+          "source": "anthropic.messages.delta",
+          "blockIndex": 0
+        }
+      }
+    },
+    {
+      "id": "evt_2b965e83-880d-45d2-93d2-5b99874ba83a",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_495776aa-0509-48ad-b09e-7dee1b8ef8a9",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.delta",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.delta",
+        "content": {
+          "type": "text",
+          "length": 20
+        },
+        "metadata": {
+          "source": "anthropic.messages.delta",
+          "blockIndex": 0
+        }
+      }
+    },
+    {
+      "id": "evt_d2d859a2-d91d-4593-b02b-2d62ff77530f",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_5f1d4879-9d31-4166-b395-7278b1e4f797",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.delta",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.delta",
+        "content": {
+          "type": "text",
+          "length": 11
+        },
+        "metadata": {
+          "source": "anthropic.messages.delta",
+          "blockIndex": 0
+        }
+      }
+    },
+    {
+      "id": "evt_46f919a1-fce7-4518-b993-1721b8aad46b",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_78b5b2aa-6362-4a77-9db7-c45abfb1c8dc",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.delta",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.delta",
+        "content": {
+          "type": "text",
+          "length": 16
+        },
+        "metadata": {
+          "source": "anthropic.messages.delta",
+          "blockIndex": 0
+        }
+      }
+    },
+    {
+      "id": "evt_7f493fbf-2585-4f5b-bf55-e5247b64f424",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_a9536722-930a-4bb9-b455-44c933ac76fa",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.delta",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.delta",
+        "content": {
+          "type": "text",
+          "length": 25
+        },
+        "metadata": {
+          "source": "anthropic.messages.delta",
+          "blockIndex": 0
+        }
+      }
+    },
+    {
+      "id": "evt_91fa2bd3-4865-4e03-bff2-9f30d957a49c",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_c525ee52-06f1-43a1-9b15-3bca3906a24b",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.delta",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.delta",
+        "content": {
+          "type": "text",
+          "length": 11
+        },
+        "metadata": {
+          "source": "anthropic.messages.delta",
+          "blockIndex": 0
+        }
+      }
+    },
+    {
+      "id": "evt_8ba9fa25-93d9-4ef1-9c53-94775bb0a878",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_b0dfc4f6-5757-4492-991b-e8b19cf0eedc",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.delta",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.delta",
+        "content": {
+          "type": "text",
+          "length": 26
+        },
+        "metadata": {
+          "source": "anthropic.messages.delta",
+          "blockIndex": 0
+        }
+      }
+    },
+    {
+      "id": "evt_5e8b8f5d-cea9-446d-a8c6-23b528fdb4ce",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_12343ffb-368d-4ef0-bcd0-83ea83ade4fc",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.delta",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.delta",
+        "content": {
+          "type": "text",
+          "length": 19
+        },
+        "metadata": {
+          "source": "anthropic.messages.delta",
+          "blockIndex": 0
+        }
+      }
+    },
+    {
+      "id": "evt_966eafca-6a34-4029-b3ce-a66a11425d73",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_30d7edc5-123f-4718-802d-9cb87a912c4b",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.delta",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.delta",
+        "content": {
+          "type": "text",
+          "length": 13
+        },
+        "metadata": {
+          "source": "anthropic.messages.delta",
+          "blockIndex": 0
+        }
+      }
+    },
+    {
+      "id": "evt_ee1d052e-f17c-4fac-a1fb-dee02f1cc203",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index",
+            "delta"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_b50c4e8e-305b-4ab5-9aa1-44e72e8ea763",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.delta",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.delta",
+        "content": {
+          "type": "text",
+          "length": 4
+        },
+        "metadata": {
+          "source": "anthropic.messages.delta",
+          "blockIndex": 0
+        }
+      }
+    },
+    {
+      "id": "evt_e0e05a52-0dbf-43d9-a70b-bd6660cc7220",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "index"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_b92723a3-3f57-464c-8bbc-e48ab5a9ecbf",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type",
+            "delta",
+            "usage"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_df9696e3-4053-4014-83f0-f50ae5048ed3",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.raw",
+      "timestamp": "2026-12-18T03:04:45.955Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.raw",
+        "raw": {
+          "type": "object",
+          "keys": [
+            "type"
+          ]
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages"
+        }
+      }
+    },
+    {
+      "id": "evt_ca969faf-3db0-4e9f-9d9d-81969c9e3a80",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.stream.completed",
+      "timestamp": "2026-12-18T03:04:45.956Z",
+      "data": {
+        "turn": 1,
+        "model": "anthropic:claude-opus-5-5",
+        "kind": "model.stream.completed",
+        "response": {
+          "content": {
+            "type": "text",
+            "length": 232
+          },
+          "hasToolCalls": false,
+          "hasHandoff": false,
+          "learningSignals": 0,
+          "hasRaw": true
+        },
+        "metadata": {
+          "providerId": "anthropic:claude-opus-5-5",
+          "api": "anthropic.messages",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 1078,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 85,
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard",
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_e6190944-d3db-4cb7-8aa8-126b257abecb",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "model.responded",
+      "timestamp": "2026-12-18T03:04:45.956Z",
+      "data": {
+        "turn": 1,
+        "timeToFirstChunkMs": 1982.275917,
+        "hasToolCalls": false,
+        "hasHandoff": false,
+        "providerName": "anthropic",
+        "responseModel": "claude-opus-5-5",
+        "responseId": "msg_011Ci8T4cMBETuteiEpG8yLZ",
+        "finishReasons": [
+          "end_turn"
+        ],
+        "usage": {
+          "inputTokens": 1080,
+          "outputTokens": 85,
+          "cacheReadInputTokens": 1078
+        }
+      }
+    },
+    {
+      "id": "evt_43e419e9-8d7e-4f87-aa5e-1846ea7f0cb7",
+      "traceId": "trace_17b963ed-749e-461b-b022-97d4c783d47e",
+      "runId": "run_40c2d3f2-5170-4428-827a-c5eadced70b7",
+      "kind": "run.finished",
+      "timestamp": "2026-12-18T03:04:46.042Z",
+      "data": {
+        "toolResults": 1,
+        "learningItems": 1,
+        "memoriesWritten": 0
+      }
+    }
+  ],
+  "text": [
+    "NoticeCheck trace, live run, anthropic:claude-opus-5-5",
+    "question: What time does the northbound R14 leave Bay2 today?",
+    "",
+    "     +0 ms  run started     agent NoticeCheck, model anthropic:claude-opus-5-5",
+    "     +7 ms  model call 1    2 messages, 1 tool",
+    " +4,525 ms  model answered  tool_use, 878 in / 122 out tokens",
+    "            tool call       check_departure route=R14 stop=Bay2 direction=north date=2026-12-17",
+    " +4,529 ms  tool started    check_departure, arguments match its JSON Schema",
+    " +4,567 ms  tool finished   ok in 36 ms",
+    "            notices         [14a] revision 1, in effect; [14b] revision 2, in effect; 58 other",
+    "                            notices skipped",
+    "            tool output     no evidence, time none, sources [14b]",
+    "            reason          The latest notice [14b] (revision 2) says \"Departure pending\", which",
+    "                            is not a readable time; it replaces the older notice [14a].",
+    " +4,571 ms  model call 2    4 messages, 1 tool",
+    " +6,555 ms  model answered  end_turn, 1080 in / 85 out tokens",
+    "            reply           I can't give you a departure time for the northbound R14 from Bay2",
+    "                            today (2026-12-17) [14b]. The latest notice [14b] (revision 2)",
+    "                            replaces the older notice [14a] and only says \"Departure pending,\"",
+    "                            so there's no time to read from it.",
+    " +6,641 ms  run finished    1958 in / 207 out tokens in total",
+    "",
+    "checks      grounding pass, language pass, format pass",
+    "Future AGI  cites 1.00 pass, no rejected time 1.00 pass, faithfulness 0.50 pass, hallucination",
+    "            1.00 pass"
+  ]
+}

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { replyExchange, withReplay } from "@future-agi/omega-core/testing";
-import { ask, checkDeparture, formatProblems, groundingProblems, languageProblems } from "./agent.ts";
+import { ask, checkDeparture, formatProblems, groundingProblems, languageProblems, reasonFor } from "./agent.ts";
 import { MODEL, runScenario, SCENARIOS } from "./replay.ts";
 
 for (const s of SCENARIOS) {
@@ -12,7 +12,8 @@ for (const s of SCENARIOS) {
     assert.deepEqual(requests[0]!.view.tools, ["check_departure"]);
     // The checker really ran: its output, not a recording, reached the second model call.
     const expected = checkDeparture(s.call.route, s.call.stop, s.call.direction, s.call.date);
-    assert.deepEqual(result.decision, { action: expected.action, time: expected.time, sources: expected.sources });
+    const reason = reasonFor(expected, s.call.date);
+    assert.deepEqual(result.decision, { action: expected.action, time: expected.time, sources: expected.sources, ...(reason ? { reason } : {}) });
     assert.deepEqual(result.problems, []);
   });
 }
@@ -65,4 +66,20 @@ test("format check: internal markup in a reply is flagged", () => {
   // Seen once in a live run: a stray token before a Korean reply.
   assert.deepEqual(formatProblems("ló 오늘 R18 Bay3 북행 버스는 공지가 서로 달라 출발 시간을 정할 수 없습니다 [18a][18b]."), ["reply contains unexpected characters"]);
   assert.deepEqual(formatProblems("오늘(2026-12-17) R10 Bay2 정류장 북행 버스는 08:15에 출발해요 [10b]."), []);
+});
+
+test("the tool explains every declined answer with the checker's own reason", () => {
+  const reason = (route: string, stop: string, direction: string, date = "2026-12-17") =>
+    reasonFor(checkDeparture(route, stop, direction, date), date);
+  assert.equal(reason("R2", "Bay0", "north"), null);
+  assert.equal(reason("R2", "Bay0", "?"), "The traveler did not say northbound or southbound, so the checker did not choose a notice.");
+  assert.equal(reason("R3", "Bay0", "north"), "Notices [3a] and [3b] are both the latest revision (1) in effect on 2026-12-17 but give different times.");
+  // Seen in live runs before this reason existed: "The only related notice I found is [14b]" although 14a exists.
+  assert.equal(reason("R14", "Bay2", "north"),
+    'The latest notice [14b] (revision 2) says "Departure pending", which is not a readable time; it replaces the older notice [14a].');
+  assert.equal(reason("R99", "Bay0", "north"), "No posted notice for this route, stop and direction is in effect on 2026-12-17.");
+  // A reason never carries a time, so a declined reply cannot pick one up from it.
+  for (let i = 0; i < 30; i++) for (const direction of ["north", "south", "?"]) for (const date of ["2026-12-17", "2026-12-18"]) {
+    assert.doesNotMatch(reason(`R${i}`, `Bay${Math.floor(i / 5)}`, direction, date) ?? "", /\d:\d/);
+  }
 });
