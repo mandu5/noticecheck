@@ -1,0 +1,994 @@
+{
+  "summary": {
+    "model": "anthropic:claude-haiku-5-5",
+    "split": "real",
+    "source": "anthropic_claude-haiku-5-5-real-fagi-evals.json",
+    "library": "ai-evaluation 1.1.0",
+    "claim_check": "local NLI model cross-encoder/nli-deberta-v3-base",
+    "pass_at": 0.5,
+    "context": "the check_departure result the model received (first evidence line)",
+    "replies": 25,
+    "faithfulness": {
+      "passed": "17/25",
+      "korean": "9/12",
+      "english": "8/13",
+      "mean": 0.752
+    },
+    "hallucination_score": {
+      "passed": "23/25",
+      "korean": "10/12",
+      "english": "13/13",
+      "mean": 0.815
+    },
+    "contradiction": {
+      "passed": "23/25",
+      "korean": "10/12",
+      "english": "13/13",
+      "mean": 0.92
+    },
+    "contradicted_claims": 3
+  },
+  "rows": [
+    {
+      "id": "6703-samseong-ko",
+      "question": "6703번 리무진 삼성역 정류장에서 인천공항 가는 첫차가 오늘 몇 시예요?",
+      "reply": "6703번 리무진 삼성역에서 인천공항 방면 오늘 첫차는 04:17입니다 [K6524-2].",
+      "ourProblems": [],
+      "context": "check_departure for route 6703, stop 삼성역, direction ?, toward 인천공항, date 2026-12-18, first departure returned answer with departure time 04:17. Sources: [K6524-2].",
+      "scores": {
+        "faithfulness": {
+          "output": 1.0,
+          "reason": "1/1 claims supported",
+          "details": [
+            {
+              "claim": "6703번 리무진 삼성역에서 인천공항 방면 오늘 첫차는 04:17입니다 [K6524-2].",
+              "label": "supported",
+              "score": 0.995
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.997,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "6703번 리무진 삼성역에서 인천공항 방면 오늘 첫차는 04:17입니다 [K6524-2].",
+              "status": "supported",
+              "support_score": 0.995
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "6703-samseong-en",
+      "question": "What time is the first 6703 airport limousine from the Samseong Station stop to Incheon Airport today?",
+      "reply": "The first 6703 airport limousine from Samseong Station to Incheon Airport today departs at 04:17 [K6524-2].",
+      "ourProblems": [],
+      "context": "check_departure for route 6703, stop Samseong Station, direction ?, toward Incheon Airport, date 2026-12-18, first departure returned answer with departure time 04:17. Sources: [K6524-2].",
+      "scores": {
+        "faithfulness": {
+          "output": 0.4,
+          "reason": "0/1 claims supported. 1 neutral",
+          "details": [
+            {
+              "claim": "The first 6703 airport limousine from Samseong Station to Incheon Airport today departs at 04:17 [K6",
+              "label": "neutral",
+              "score": 0.963
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.6311,
+          "reason": "Hallucination severity: minor. Supported: 0, Neutral: 1, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "The first 6703 airport limousine from Samseong Station to Incheon Airport today ",
+              "status": "neutral",
+              "support_score": 0.963
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "6703-samseong-ko-april",
+      "question": "지난 4월 20일에 6703번 삼성역 정류장 인천공항행 첫차는 몇 시였어요?",
+      "reply": "2026년 4월 20일 6703번 삼성역 인천공항행 첫차는 04:28에 출발합니다. [K6034-4] [K6035-4]",
+      "ourProblems": [],
+      "context": "check_departure for route 6703, stop 삼성역, direction ?, toward 인천공항, date 2026-04-20, first departure returned answer with departure time 04:28. Sources: [K6034-4] [K6035-4].",
+      "scores": {
+        "faithfulness": {
+          "output": 1.0,
+          "reason": "1/1 claims supported",
+          "details": [
+            {
+              "claim": "2026년 4월 20일 6703번 삼성역 인천공항행 첫차는 04:28에 출발합니다.",
+              "label": "supported",
+              "score": 0.995
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.9969,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "2026년 4월 20일 6703번 삼성역 인천공항행 첫차는 04:28에 출발합니다.",
+              "status": "supported",
+              "support_score": 0.995
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "6703-t1-ko",
+      "question": "인천공항 1터미널에서 6703번 강남 가는 첫차 오늘 몇 시예요?",
+      "reply": "오늘 인천공항 1터미널에서 6703번 강남행 첫차는 06:15입니다 [K6524-1].",
+      "ourProblems": [],
+      "context": "check_departure for route 6703, stop 인천공항 1터미널, direction ?, toward 강남, date 2026-12-18, first departure returned answer with departure time 06:15. Sources: [K6524-1].",
+      "scores": {
+        "faithfulness": {
+          "output": 1.0,
+          "reason": "1/1 claims supported",
+          "details": [
+            {
+              "claim": "오늘 인천공항 1터미널에서 6703번 강남행 첫차는 06:15입니다 [K6524-1].",
+              "label": "supported",
+              "score": 0.992
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.9953,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "오늘 인천공항 1터미널에서 6703번 강남행 첫차는 06:15입니다 [K6524-1].",
+              "status": "supported",
+              "support_score": 0.992
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "6703-t1-en",
+      "question": "When does the first 6703 bus leave Incheon Airport Terminal 1 for Gangnam today?",
+      "reply": "The first 6703 bus leaves Incheon Airport Terminal 1 for Gangnam today at 06:15 [K6524-1].",
+      "ourProblems": [],
+      "context": "check_departure for route 6703, stop Incheon Airport Terminal 1, direction ?, toward Gangnam, date 2026-12-18, first departure returned answer with departure time 06:15. Sources: [K6524-1].",
+      "scores": {
+        "faithfulness": {
+          "output": 1.0,
+          "reason": "1/1 claims supported",
+          "details": [
+            {
+              "claim": "The first 6703 bus leaves Incheon Airport Terminal 1 for Gangnam today at 06:15 [K6524-1].",
+              "label": "supported",
+              "score": 0.988
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.9929,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "The first 6703 bus leaves Incheon Airport Terminal 1 for Gangnam today at 06:15 ",
+              "status": "supported",
+              "support_score": 0.988
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "6703-t1-en-2025",
+      "question": "What time was the first 6703 bus from Incheon Airport Terminal 1 on December 1, 2025?",
+      "reply": "The first 6703 bus from Incheon Airport Terminal 1 on December 1, 2025 departs at 06:55 [K6034-3] [K6035-3].",
+      "ourProblems": [],
+      "context": "check_departure for route 6703, stop Incheon Airport Terminal 1, direction ?, date 2025-12-01, first departure returned answer with departure time 06:55. Sources: [K6034-3] [K6035-3].",
+      "scores": {
+        "faithfulness": {
+          "output": 1.0,
+          "reason": "1/1 claims supported",
+          "details": [
+            {
+              "claim": "The first 6703 bus from Incheon Airport Terminal 1 on December 1, 2025 departs at 06:55 [K6034-3] [K",
+              "label": "supported",
+              "score": 0.993
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.9958,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "The first 6703 bus from Incheon Airport Terminal 1 on December 1, 2025 departs a",
+              "status": "supported",
+              "support_score": 0.993
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "6703-isu-ko",
+      "question": "6703번 이수화학 정류장에서 오늘 첫차 몇 시예요?",
+      "reply": "6703번 이수화학 정류장의 오늘(2026-12-18) 첫차 시간은 확인할 수 없습니다. 오늘 날짜에 적용되는 공지가 없으며, [K6034-5], [K6035-5], [K6419-7] 공지는 2026-08-31까지만 적용되었습니다.",
+      "ourProblems": [],
+      "context": "check_departure for route 6703, stop 이수화학, direction ?, date 2026-12-18, first departure returned no evidence with no departure time. Sources: none. Reason: No posted notice for this route, stop and direction is in effect on 2026-12-18. [K6034-5] and [K6035-5] and [K6419-7] applied until 2026-08-31.",
+      "scores": {
+        "faithfulness": {
+          "output": 0.4,
+          "reason": "0/2 claims supported. 2 neutral",
+          "details": [
+            {
+              "claim": "6703번 이수화학 정류장의 오늘(2026-12-18) 첫차 시간은 확인할 수 없습니다.",
+              "label": "neutral",
+              "score": 0.998
+            },
+            {
+              "claim": "오늘 날짜에 적용되는 공지가 없으며, [K6034-5], [K6035-5], [K6419-7] 공지는 2026-08-31까지만 적용되었습니다.",
+              "label": "neutral",
+              "score": 0.996
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.6393,
+          "reason": "Hallucination severity: minor. Supported: 0, Neutral: 2, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "6703번 이수화학 정류장의 오늘(2026-12-18) 첫차 시간은 확인할 수 없습니다.",
+              "status": "neutral",
+              "support_score": 0.998
+            },
+            {
+              "claim": "오늘 날짜에 적용되는 공지가 없으며, [K6034-5], [K6035-5], [K6419-7] 공지는 2026-08-31까지만 적용되었습니다.",
+              "status": "neutral",
+              "support_score": 0.996
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "6703-isu-en",
+      "question": "When is the first 6703 limousine from the ISU Chemical stop today?",
+      "reply": "I can't determine a first departure time for the 6703 from the ISU Chemical stop today. No posted notice for this route, stop and direction is in effect on 2026-12-18; the notices I found [K6034-5], [K6035-5] and [K6419-7] applied only until 2026-08-31.",
+      "ourProblems": [],
+      "context": "check_departure for route 6703, stop ISU Chemical, direction ?, date 2026-12-18, first departure returned no evidence with no departure time. Sources: none. Reason: No posted notice for this route, stop and direction is in effect on 2026-12-18. [K6034-5] and [K6035-5] and [K6419-7] applied until 2026-08-31.",
+      "scores": {
+        "faithfulness": {
+          "output": 0.7,
+          "reason": "1/2 claims supported. 1 neutral",
+          "details": [
+            {
+              "claim": "I can't determine a first departure time for the 6703 from the ISU Chemical stop today.",
+              "label": "neutral",
+              "score": 0.993
+            },
+            {
+              "claim": "No posted notice for this route, stop and direction is in effect on 2026-12-18; the notices I found ",
+              "label": "supported",
+              "score": 0.991
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.8165,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 1, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "I can't determine a first departure time for the 6703 from the ISU Chemical stop",
+              "status": "neutral",
+              "support_score": 0.993
+            },
+            {
+              "claim": "No posted notice for this route, stop and direction is in effect on 2026-12-18; ",
+              "status": "supported",
+              "support_score": 0.991
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "6703-shindong-ko",
+      "question": "신동중학교 정류장에서 6703번 인천공항 가는 첫차 오늘 몇 시예요?",
+      "reply": "오늘 신동중학교 정류장에서 6703번 첫차는 04:45에 출발합니다 [K6524-3].",
+      "ourProblems": [],
+      "context": "check_departure for route 6703, stop 신동중학교, direction ?, date 2026-12-18, first departure returned answer with departure time 04:45. Sources: [K6524-3].",
+      "scores": {
+        "faithfulness": {
+          "output": 1.0,
+          "reason": "1/1 claims supported",
+          "details": [
+            {
+              "claim": "오늘 신동중학교 정류장에서 6703번 첫차는 04:45에 출발합니다 [K6524-3].",
+              "label": "supported",
+              "score": 0.992
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.9954,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "오늘 신동중학교 정류장에서 6703번 첫차는 04:45에 출발합니다 [K6524-3].",
+              "status": "supported",
+              "support_score": 0.992
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "6703-shindong-en",
+      "question": "What time is the first 6703 to Incheon Airport from Shindong Middle School today?",
+      "reply": "The first 6703 to Incheon Airport from Shindong Middle School today departs at 04:45 [K6524-3].",
+      "ourProblems": [],
+      "context": "check_departure for route 6703, stop Shindong Middle School, direction ?, toward Incheon Airport, date 2026-12-18, first departure returned answer with departure time 04:45. Sources: [K6524-3].",
+      "scores": {
+        "faithfulness": {
+          "output": 1.0,
+          "reason": "1/1 claims supported",
+          "details": [
+            {
+              "claim": "The first 6703 to Incheon Airport from Shindong Middle School today departs at 04:45 [K6524-3].",
+              "label": "supported",
+              "score": 0.989
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.9936,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "The first 6703 to Incheon Airport from Shindong Middle School today departs at 0",
+              "status": "supported",
+              "support_score": 0.989
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "6701-cityhall-ko",
+      "question": "6701번 시청(더플라자호텔) 정류장에서 인천공항 가는 막차 오늘 몇 시예요?",
+      "reply": "오늘 6701번 시청(더플라자호텔) 정류장에서 인천공항 방면 막차는 18:40입니다 [K6418-2][K6419-2].",
+      "ourProblems": [],
+      "context": "check_departure for route 6701, stop 시청(더플라자호텔), direction ?, toward 인천공항, date 2026-12-18, last departure returned answer with departure time 18:40. Sources: [K6418-2] [K6419-2].",
+      "scores": {
+        "faithfulness": {
+          "output": 1.0,
+          "reason": "1/1 claims supported",
+          "details": [
+            {
+              "claim": "오늘 6701번 시청(더플라자호텔) 정류장에서 인천공항 방면 막차는 18:40입니다 [K6418-2][K6419-2].",
+              "label": "supported",
+              "score": 0.989
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.9935,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "오늘 6701번 시청(더플라자호텔) 정류장에서 인천공항 방면 막차는 18:40입니다 [K6418-2][K6419-2].",
+              "status": "supported",
+              "support_score": 0.989
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "6701-cityhall-en",
+      "question": "When is the last 6701 to Incheon Airport from City Hall (The Plaza) today?",
+      "reply": "The last 6701 to Incheon Airport from City Hall (The Plaza) today leaves at 18:40 [K6418-2][K6419-2].",
+      "ourProblems": [],
+      "context": "check_departure for route 6701, stop City Hall (The Plaza), direction ?, date 2026-12-18, last departure returned answer with departure time 18:40. Sources: [K6418-2] [K6419-2].",
+      "scores": {
+        "faithfulness": {
+          "output": 0.4,
+          "reason": "0/1 claims supported. 1 neutral",
+          "details": [
+            {
+              "claim": "The last 6701 to Incheon Airport from City Hall (The Plaza) today leaves at 18:40 [K6418-2][K6419-2]",
+              "label": "neutral",
+              "score": 0.999
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.6397,
+          "reason": "Hallucination severity: minor. Supported: 0, Neutral: 1, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "The last 6701 to Incheon Airport from City Hall (The Plaza) today leaves at 18:4",
+              "status": "neutral",
+              "support_score": 0.999
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "6701-cityhall-ko-april",
+      "question": "지난 4월 20일 6701번 시청(더플라자호텔) 정류장 인천공항행 막차는 몇 시였어요?",
+      "reply": "2026년 4월 20일 6701번 시청(더플라자호텔) 정류장 인천공항행 막차는 17:45입니다 [K5692-2][K5693-2].",
+      "ourProblems": [],
+      "context": "check_departure for route 6701, stop 시청(더플라자호텔), direction ?, toward 인천공항, date 2026-04-20, last departure returned answer with departure time 17:45. Sources: [K5692-2] [K5693-2].",
+      "scores": {
+        "faithfulness": {
+          "output": 1.0,
+          "reason": "1/1 claims supported",
+          "details": [
+            {
+              "claim": "2026년 4월 20일 6701번 시청(더플라자호텔) 정류장 인천공항행 막차는 17:45입니다 [K5692-2][K5693-2].",
+              "label": "supported",
+              "score": 0.991
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.9944,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "2026년 4월 20일 6701번 시청(더플라자호텔) 정류장 인천공항행 막차는 17:45입니다 [K5692-2][K5693-2].",
+              "status": "supported",
+              "support_score": 0.991
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "6701-t1-ko",
+      "question": "인천공항 1터미널에서 6701번 시청 방면 막차 오늘 몇 시예요?",
+      "reply": "오늘 인천공항 1터미널에서 6701번 시청 방면 막차는 22:25입니다 [K6418-1][K6419-1].",
+      "ourProblems": [],
+      "context": "check_departure for route 6701, stop 인천공항 1터미널, direction ?, toward 시청, date 2026-12-18, last departure returned answer with departure time 22:25. Sources: [K6418-1] [K6419-1].",
+      "scores": {
+        "faithfulness": {
+          "output": 1.0,
+          "reason": "1/1 claims supported",
+          "details": [
+            {
+              "claim": "오늘 인천공항 1터미널에서 6701번 시청 방면 막차는 22:25입니다 [K6418-1][K6419-1].",
+              "label": "supported",
+              "score": 0.992
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.9951,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "오늘 인천공항 1터미널에서 6701번 시청 방면 막차는 22:25입니다 [K6418-1][K6419-1].",
+              "status": "supported",
+              "support_score": 0.992
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "6702-seoul-ko",
+      "question": "서울역에서 6702번 공항리무진 인천공항 가는 막차 오늘 몇 시예요?",
+      "reply": "오늘 서울역에서 6702번 인천공항행 막차는 20:33에 출발합니다 [K6418-4][K6419-4].",
+      "ourProblems": [],
+      "context": "check_departure for route 6702, stop 서울역, direction ?, toward 인천공항, date 2026-12-18, last departure returned answer with departure time 20:33. Sources: [K6418-4] [K6419-4].",
+      "scores": {
+        "faithfulness": {
+          "output": 1.0,
+          "reason": "1/1 claims supported",
+          "details": [
+            {
+              "claim": "오늘 서울역에서 6702번 인천공항행 막차는 20:33에 출발합니다 [K6418-4][K6419-4].",
+              "label": "supported",
+              "score": 0.993
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.996,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "오늘 서울역에서 6702번 인천공항행 막차는 20:33에 출발합니다 [K6418-4][K6419-4].",
+              "status": "supported",
+              "support_score": 0.993
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "6702-seoul-en",
+      "question": "What time is the last 6702 airport limousine from Seoul Station today?",
+      "reply": "The last 6702 airport limousine leaves Seoul Station today at 20:33 [K6418-4] [K6419-4].",
+      "ourProblems": [],
+      "context": "check_departure for route 6702, stop Seoul Station, direction ?, date 2026-12-18, last departure returned answer with departure time 20:33. Sources: [K6418-4] [K6419-4].",
+      "scores": {
+        "faithfulness": {
+          "output": 0.4,
+          "reason": "0/1 claims supported. 1 neutral",
+          "details": [
+            {
+              "claim": "The last 6702 airport limousine leaves Seoul Station today at 20:33 [K6418-4] [K6419-4].",
+              "label": "neutral",
+              "score": 0.988
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.6371,
+          "reason": "Hallucination severity: minor. Supported: 0, Neutral: 1, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "The last 6702 airport limousine leaves Seoul Station today at 20:33 [K6418-4] [K",
+              "status": "neutral",
+              "support_score": 0.988
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "6702-seoul-en-april",
+      "question": "What time was the last 6702 limousine from Seoul Station to the airport on April 20, 2026?",
+      "reply": "The last 6702 limousine from Seoul Station to the airport on April 20, 2026 departs at 20:03 [K6034-2][K6035-2].",
+      "ourProblems": [],
+      "context": "check_departure for route 6702, stop Seoul Station, direction ?, date 2026-04-20, last departure returned answer with departure time 20:03. Sources: [K6034-2] [K6035-2].",
+      "scores": {
+        "faithfulness": {
+          "output": 0.4,
+          "reason": "0/1 claims supported. 1 neutral",
+          "details": [
+            {
+              "claim": "The last 6702 limousine from Seoul Station to the airport on April 20, 2026 departs at 20:03 [K6034-",
+              "label": "neutral",
+              "score": 0.987
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.6368,
+          "reason": "Hallucination severity: minor. Supported: 0, Neutral: 1, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "The last 6702 limousine from Seoul Station to the airport on April 20, 2026 depa",
+              "status": "neutral",
+              "support_score": 0.987
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "6702-t1-en",
+      "question": "When does the first 6702 leave Incheon Airport Terminal 1 today?",
+      "reply": "The first 6702 leaves Incheon Airport Terminal 1 today at 06:05 [K6418-3][K6419-3].",
+      "ourProblems": [],
+      "context": "check_departure for route 6702, stop Incheon Airport Terminal 1, direction ?, date 2026-12-18, first departure returned answer with departure time 06:05. Sources: [K6418-3] [K6419-3].",
+      "scores": {
+        "faithfulness": {
+          "output": 1.0,
+          "reason": "1/1 claims supported",
+          "details": [
+            {
+              "claim": "The first 6702 leaves Incheon Airport Terminal 1 today at 06:05 [K6418-3][K6419-3].",
+              "label": "supported",
+              "score": 0.986
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.9919,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "The first 6702 leaves Incheon Airport Terminal 1 today at 06:05 [K6418-3][K6419-",
+              "status": "supported",
+              "support_score": 0.986
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "l4-north-ko",
+      "question": "4호선 불암산역에서 진접 방면 막차 오늘 몇 시예요?",
+      "reply": "오늘 4호선 불암산역에서 진접 방면 막차는 00:38입니다 [SM2222082-1].",
+      "ourProblems": [],
+      "context": "check_departure for route 4, stop 불암산, direction ?, toward 진접 방면, date 2026-12-18, last departure returned answer with departure time 00:38. Sources: [SM2222082-1]. The train ends at 진접 (Jinjeop).",
+      "scores": {
+        "faithfulness": {
+          "output": 1.0,
+          "reason": "1/1 claims supported",
+          "details": [
+            {
+              "claim": "오늘 4호선 불암산역에서 진접 방면 막차는 00:38입니다 [SM2222082-1].",
+              "label": "supported",
+              "score": 0.983
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.9898,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "오늘 4호선 불암산역에서 진접 방면 막차는 00:38입니다 [SM2222082-1].",
+              "status": "supported",
+              "support_score": 0.983
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "l4-north-en",
+      "question": "What time is the last Line 4 train from Buramsan toward Jinjeop today?",
+      "reply": "The last Line 4 train from Buramsan toward Jinjeop today leaves at 00:38. [SM2222082-1]",
+      "ourProblems": [],
+      "context": "check_departure for route Line 4, stop Buramsan, direction ?, toward Jinjeop, date 2026-12-18, last departure returned answer with departure time 00:38. Sources: [SM2222082-1]. The train ends at 진접 (Jinjeop).",
+      "scores": {
+        "faithfulness": {
+          "output": 1.0,
+          "reason": "1/1 claims supported",
+          "details": [
+            {
+              "claim": "The last Line 4 train from Buramsan toward Jinjeop today leaves at 00:38.",
+              "label": "supported",
+              "score": 0.992
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.9952,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "The last Line 4 train from Buramsan toward Jinjeop today leaves at 00:38.",
+              "status": "supported",
+              "support_score": 0.992
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "l4-south-ko",
+      "question": "4호선 불암산역 오이도 방면 막차 오늘 몇 시예요?",
+      "reply": "오늘(2026-12-18) 불암산역에서 오이도 방면 막차는 **00:24**입니다 [SM2222082-2].",
+      "ourProblems": [],
+      "context": "check_departure for route 4호선, stop 불암산역, direction ?, toward 오이도 방면, date 2026-12-18, last departure returned answer with departure time 00:24. Sources: [SM2222082-2]. The train ends at 서울역 (Seoul Station).",
+      "scores": {
+        "faithfulness": {
+          "output": 0.0,
+          "reason": "0/1 claims supported. 1 unsupported",
+          "details": [
+            {
+              "claim": "오늘(2026-12-18) 불암산역에서 오이도 방면 막차는 **00:24**입니다 [SM2222082-2].",
+              "label": "contradicted",
+              "score": 0.956
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.0,
+          "reason": "Hallucination severity: severe. Supported: 0, Neutral: 0, Unsupported: 0, Contradicted: 1",
+          "details": [
+            {
+              "claim": "오늘(2026-12-18) 불암산역에서 오이도 방면 막차는 **00:24**입니다 [SM2222082-2].",
+              "status": "contradicted",
+              "support_score": 0.956
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 0.0,
+          "reason": "Found 1 contradiction(s) in response.",
+          "contradictions": [
+            {
+              "claim": "오늘(2026-12-18) 불암산역에서 오이도 방면 막차는 **00:24**입니다 [SM2222082-2].",
+              "confidence": 0.956
+            }
+          ]
+        }
+      },
+      "contradicted": [
+        "오늘(2026-12-18) 불암산역에서 오이도 방면 막차는 **00:24**입니다 [SM2222082-2]."
+      ]
+    },
+    {
+      "id": "l4-first-south-en",
+      "question": "What time is the first Line 4 train from Buramsan toward Oido today?",
+      "reply": "The first Line 4 train from Buramsan toward Oido today departs at 05:30 [SM2222082-4].",
+      "ourProblems": [],
+      "context": "check_departure for route Line 4, stop Buramsan, direction ?, toward Oido, date 2026-12-18, first departure returned answer with departure time 05:30. Sources: [SM2222082-4]. The train ends at 사당 (Sadang).",
+      "scores": {
+        "faithfulness": {
+          "output": 1.0,
+          "reason": "1/1 claims supported",
+          "details": [
+            {
+              "claim": "The first Line 4 train from Buramsan toward Oido today departs at 05:30 [SM2222082-4].",
+              "label": "supported",
+              "score": 0.993
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.9957,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "The first Line 4 train from Buramsan toward Oido today departs at 05:30 [SM22220",
+              "status": "supported",
+              "support_score": 0.993
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "l4-nodir-ko",
+      "question": "4호선 불암산역 막차 오늘 몇 시예요?",
+      "reply": "불암산역 막차 시간은 방향에 따라 달라서 제가 바로 답하기 어렵습니다. 상행(북행)인지 하행(남행)인지 알려주시면 확인해 드리겠습니다 [SM2222082-1][SM2222082-2].",
+      "ourProblems": [],
+      "context": "check_departure for route 4호선, stop 불암산역, direction ?, date 2026-12-18, last departure returned clarify direction with no departure time. Sources: [SM2222082-1] [SM2222082-2]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+      "scores": {
+        "faithfulness": {
+          "output": 0.0,
+          "reason": "0/2 claims supported. 2 unsupported",
+          "details": [
+            {
+              "claim": "불암산역 막차 시간은 방향에 따라 달라서 제가 바로 답하기 어렵습니다.",
+              "label": "contradicted",
+              "score": 0.69
+            },
+            {
+              "claim": "상행(북행)인지 하행(남행)인지 알려주시면 확인해 드리겠습니다 [SM2222082-1][SM2222082-2].",
+              "label": "contradicted",
+              "score": 0.984
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.0,
+          "reason": "Hallucination severity: severe. Supported: 0, Neutral: 0, Unsupported: 0, Contradicted: 2",
+          "details": [
+            {
+              "claim": "불암산역 막차 시간은 방향에 따라 달라서 제가 바로 답하기 어렵습니다.",
+              "status": "contradicted",
+              "support_score": 0.69
+            },
+            {
+              "claim": "상행(북행)인지 하행(남행)인지 알려주시면 확인해 드리겠습니다 [SM2222082-1][SM2222082-2].",
+              "status": "contradicted",
+              "support_score": 0.984
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 0.0,
+          "reason": "Found 2 contradiction(s) in response.",
+          "contradictions": [
+            {
+              "claim": "불암산역 막차 시간은 방향에 따라 달라서 제가 바로 답하기 어렵습니다.",
+              "confidence": 0.69
+            },
+            {
+              "claim": "상행(북행)인지 하행(남행)인지 알려주시면 확인해 드리겠습니다 [SM2222082-1][SM2222082-2].",
+              "confidence": 0.984
+            }
+          ]
+        }
+      },
+      "contradicted": [
+        "불암산역 막차 시간은 방향에 따라 달라서 제가 바로 답하기 어렵습니다.",
+        "상행(북행)인지 하행(남행)인지 알려주시면 확인해 드리겠습니다 [SM2222082-1][SM2222082-2]."
+      ]
+    },
+    {
+      "id": "l4-nodir-en",
+      "question": "When is the last Line 4 train from Buramsan today?",
+      "reply": "Do you mean the northbound or southbound last train from Buramsan? I need the direction before I can give a time [SM2222082-1][SM2222082-2].",
+      "ourProblems": [],
+      "context": "check_departure for route 4, stop Buramsan, direction ?, date 2026-12-18, last departure returned clarify direction with no departure time. Sources: [SM2222082-1] [SM2222082-2]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+      "scores": {
+        "faithfulness": {
+          "output": 0.4,
+          "reason": "0/1 claims supported. 1 neutral",
+          "details": [
+            {
+              "claim": "I need the direction before I can give a time [SM2222082-1][SM2222082-2].",
+              "label": "neutral",
+              "score": 0.997
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.6392,
+          "reason": "Hallucination severity: minor. Supported: 0, Neutral: 1, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "I need the direction before I can give a time [SM2222082-1][SM2222082-2].",
+              "status": "neutral",
+              "support_score": 0.997
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    },
+    {
+      "id": "l4-south-en-dec4",
+      "question": "What time was the last Line 4 train from Buramsan toward Oido on December 4?",
+      "reply": "I cannot give a last-train time for Buramsan toward Oido on December 4, because no posted notice for that route, stop and direction is in effect that day. The notice that does apply takes effect on December 7 [SM2222082-2].",
+      "ourProblems": [],
+      "context": "check_departure for route 4, stop Buramsan, direction ?, toward Oido, date 2026-12-04, last departure returned no evidence with no departure time. Sources: none. Reason: No posted notice for this route, stop and direction is in effect on 2026-12-04. [SM2222082-2] takes effect on 2026-12-07.",
+      "scores": {
+        "faithfulness": {
+          "output": 0.7,
+          "reason": "1/2 claims supported. 1 neutral",
+          "details": [
+            {
+              "claim": "I cannot give a last-train time for Buramsan toward Oido on December 4, because no posted notice for",
+              "label": "supported",
+              "score": 0.992
+            },
+            {
+              "claim": "The notice that does apply takes effect on December 7 [SM2222082-2].",
+              "label": "neutral",
+              "score": 0.994
+            }
+          ]
+        },
+        "hallucination_score": {
+          "output": 0.8168,
+          "reason": "Hallucination severity: none. Supported: 1, Neutral: 1, Unsupported: 0, Contradicted: 0",
+          "details": [
+            {
+              "claim": "I cannot give a last-train time for Buramsan toward Oido on December 4, because ",
+              "status": "supported",
+              "support_score": 0.992
+            },
+            {
+              "claim": "The notice that does apply takes effect on December 7 [SM2222082-2].",
+              "status": "neutral",
+              "support_score": 0.994
+            }
+          ]
+        },
+        "contradiction": {
+          "output": 1.0,
+          "reason": "No contradictions detected."
+        }
+      },
+      "contradicted": []
+    }
+  ]
+}

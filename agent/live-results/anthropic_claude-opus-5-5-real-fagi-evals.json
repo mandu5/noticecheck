@@ -114,7 +114,15 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 6703, stop 삼성역, direction ?, toward 인천공항 방면, date 2026-12-18, first departure returned answer with departure time 04:17. Sources: [K6524-2].",
+        "Notice [K6034-4] for route 6703 at Samseong-GIC, the only direction served at this stop, first departure, revision 1, from 2025-04-07, says \"출발 04:28\" and is in effect on 2026-12-18.",
+        "Notice [K6035-4] for route 6703 at Samseong-GIC, the only direction served at this stop, first departure, revision 1, from 2025-04-07, says \"Departure 04:28\" and is in effect on 2026-12-18.",
+        "Notice [K6419-6] for route 6703 at Samseong-GIC, the only direction served at this stop, first departure, revision 2, from 2026-05-01, says \"Departure 04:28\" and is in effect on 2026-12-18.",
+        "Notice [K6418-6] for route 6703 at Samseong-GIC, the only direction served at this stop, first departure, revision 2, from 2026-09-01, says \"출발 04:17\" and is in effect on 2026-12-18.",
+        "Notice [K6524-2] for route 6703 at Samseong-GIC, the only direction served at this stop, first departure, revision 3, from 2026-09-01, says \"출발 04:17\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "6703-samseong-en",
@@ -151,7 +159,15 @@
         }
       },
       "flagged": [],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 6703, stop Samseong Station, direction ?, toward Incheon Airport, date 2026-12-18, first departure returned answer with departure time 04:17. Sources: [K6524-2].",
+        "Notice [K6034-4] for route 6703 at Samseong-GIC, the only direction served at this stop, first departure, revision 1, from 2025-04-07, says \"출발 04:28\" and is in effect on 2026-12-18.",
+        "Notice [K6035-4] for route 6703 at Samseong-GIC, the only direction served at this stop, first departure, revision 1, from 2025-04-07, says \"Departure 04:28\" and is in effect on 2026-12-18.",
+        "Notice [K6419-6] for route 6703 at Samseong-GIC, the only direction served at this stop, first departure, revision 2, from 2026-05-01, says \"Departure 04:28\" and is in effect on 2026-12-18.",
+        "Notice [K6418-6] for route 6703 at Samseong-GIC, the only direction served at this stop, first departure, revision 2, from 2026-09-01, says \"출발 04:17\" and is in effect on 2026-12-18.",
+        "Notice [K6524-2] for route 6703 at Samseong-GIC, the only direction served at this stop, first departure, revision 3, from 2026-09-01, says \"출발 04:17\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "6703-samseong-ko-april",
@@ -191,7 +207,15 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 6703, stop 삼성역, direction ?, toward 인천공항행, date 2026-04-20, first departure returned answer with departure time 04:28. Sources: [K6034-4] [K6035-4].",
+        "Notice [K6034-4] for route 6703 at Samseong-GIC, the only direction served at this stop, first departure, revision 1, from 2025-04-07, says \"출발 04:28\" and is in effect on 2026-04-20.",
+        "Notice [K6035-4] for route 6703 at Samseong-GIC, the only direction served at this stop, first departure, revision 1, from 2025-04-07, says \"Departure 04:28\" and is in effect on 2026-04-20.",
+        "Notice [K6419-6] for route 6703 at Samseong-GIC, the only direction served at this stop, first departure, revision 2, from 2026-05-01, says \"Departure 04:28\" and is not yet in effect on 2026-04-20.",
+        "Notice [K6418-6] for route 6703 at Samseong-GIC, the only direction served at this stop, first departure, revision 2, from 2026-09-01, says \"출발 04:17\" and is not yet in effect on 2026-04-20.",
+        "Notice [K6524-2] for route 6703 at Samseong-GIC, the only direction served at this stop, first departure, revision 3, from 2026-09-01, says \"출발 04:17\" and is not yet in effect on 2026-04-20."
+      ]
     },
     {
       "id": "6703-t1-ko",
@@ -230,7 +254,15 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 6703, stop 인천공항 1터미널, direction ?, toward 강남, date 2026-12-18, first departure returned answer with departure time 06:15. Sources: [K6524-1].",
+        "Notice [K6034-3] for route 6703 at T1, the only direction served at this stop, first departure, revision 1, from 2025-04-07, says \"출발 06:55\" and is in effect on 2026-12-18.",
+        "Notice [K6035-3] for route 6703 at T1, the only direction served at this stop, first departure, revision 1, from 2025-04-07, says \"Departure 06:55\" and is in effect on 2026-12-18.",
+        "Notice [K6419-5] for route 6703 at T1, the only direction served at this stop, first departure, revision 2, from 2026-05-01, says \"Departure 06:15\" and is in effect on 2026-12-18.",
+        "Notice [K6418-5] for route 6703 at T1, the only direction served at this stop, first departure, revision 2, from 2026-09-01, says \"출발 06:15\" and is in effect on 2026-12-18.",
+        "Notice [K6524-1] for route 6703 at T1, the only direction served at this stop, first departure, revision 3, from 2026-09-01, says \"출발 06:15\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "6703-t1-en",
@@ -267,7 +299,15 @@
         }
       },
       "flagged": [],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 6703, stop Incheon Airport Terminal 1, direction ?, toward for Gangnam, date 2026-12-18, first departure returned answer with departure time 06:15. Sources: [K6524-1].",
+        "Notice [K6034-3] for route 6703 at T1, the only direction served at this stop, first departure, revision 1, from 2025-04-07, says \"출발 06:55\" and is in effect on 2026-12-18.",
+        "Notice [K6035-3] for route 6703 at T1, the only direction served at this stop, first departure, revision 1, from 2025-04-07, says \"Departure 06:55\" and is in effect on 2026-12-18.",
+        "Notice [K6419-5] for route 6703 at T1, the only direction served at this stop, first departure, revision 2, from 2026-05-01, says \"Departure 06:15\" and is in effect on 2026-12-18.",
+        "Notice [K6418-5] for route 6703 at T1, the only direction served at this stop, first departure, revision 2, from 2026-09-01, says \"출발 06:15\" and is in effect on 2026-12-18.",
+        "Notice [K6524-1] for route 6703 at T1, the only direction served at this stop, first departure, revision 3, from 2026-09-01, says \"출발 06:15\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "6703-t1-en-2025",
@@ -305,7 +345,15 @@
         }
       },
       "flagged": [],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 6703, stop Incheon Airport Terminal 1, direction ?, date 2025-12-01, first departure returned answer with departure time 06:55. Sources: [K6034-3] [K6035-3].",
+        "Notice [K6034-3] for route 6703 at T1, the only direction served at this stop, first departure, revision 1, from 2025-04-07, says \"출발 06:55\" and is in effect on 2025-12-01.",
+        "Notice [K6035-3] for route 6703 at T1, the only direction served at this stop, first departure, revision 1, from 2025-04-07, says \"Departure 06:55\" and is in effect on 2025-12-01.",
+        "Notice [K6419-5] for route 6703 at T1, the only direction served at this stop, first departure, revision 2, from 2026-05-01, says \"Departure 06:15\" and is not yet in effect on 2025-12-01.",
+        "Notice [K6418-5] for route 6703 at T1, the only direction served at this stop, first departure, revision 2, from 2026-09-01, says \"출발 06:15\" and is not yet in effect on 2025-12-01.",
+        "Notice [K6524-1] for route 6703 at T1, the only direction served at this stop, first departure, revision 3, from 2026-09-01, says \"출발 06:15\" and is not yet in effect on 2025-12-01."
+      ]
     },
     {
       "id": "6703-isu-ko",
@@ -338,7 +386,13 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 6703, stop 이수화학, direction ?, date 2026-12-18, first departure returned no evidence with no departure time. Sources: none. Reason: No posted notice for this route, stop and direction is in effect on 2026-12-18. [K6034-5] and [K6035-5] and [K6419-7] applied until 2026-08-31.",
+        "Notice [K6034-5] for route 6703 at ISUChemical, the only direction served at this stop, first departure, revision 1, from 2025-04-07 until 2026-08-31, says \"출발 04:00\" and is expired on 2026-12-18.",
+        "Notice [K6035-5] for route 6703 at ISUChemical, the only direction served at this stop, first departure, revision 1, from 2025-04-07 until 2026-08-31, says \"Departure 04:00\" and is expired on 2026-12-18.",
+        "Notice [K6419-7] for route 6703 at ISUChemical, the only direction served at this stop, first departure, revision 2, from 2026-05-01 until 2026-08-31, says \"Departure 04:00\" and is expired on 2026-12-18."
+      ]
     },
     {
       "id": "6703-isu-en",
@@ -369,7 +423,13 @@
         }
       },
       "flagged": [],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 6703, stop ISU Chemical, direction ?, date 2026-12-18, first departure returned no evidence with no departure time. Sources: none. Reason: No posted notice for this route, stop and direction is in effect on 2026-12-18. [K6034-5] and [K6035-5] and [K6419-7] applied until 2026-08-31.",
+        "Notice [K6034-5] for route 6703 at ISUChemical, the only direction served at this stop, first departure, revision 1, from 2025-04-07 until 2026-08-31, says \"출발 04:00\" and is expired on 2026-12-18.",
+        "Notice [K6035-5] for route 6703 at ISUChemical, the only direction served at this stop, first departure, revision 1, from 2025-04-07 until 2026-08-31, says \"Departure 04:00\" and is expired on 2026-12-18.",
+        "Notice [K6419-7] for route 6703 at ISUChemical, the only direction served at this stop, first departure, revision 2, from 2026-05-01 until 2026-08-31, says \"Departure 04:00\" and is expired on 2026-12-18."
+      ]
     },
     {
       "id": "6703-shindong-ko",
@@ -404,7 +464,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 6703, stop 신동중학교, direction ?, toward 인천공항 방면, date 2026-12-18, first departure returned answer with departure time 04:45. Sources: [K6524-3].",
+        "Notice [K6418-7] for route 6703 at Shindong-MS, the only direction served at this stop, first departure, revision 2, from 2026-09-01, says \"출발 04:45\" and is in effect on 2026-12-18.",
+        "Notice [K6524-3] for route 6703 at Shindong-MS, the only direction served at this stop, first departure, revision 3, from 2026-09-01, says \"출발 04:45\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "6703-shindong-en",
@@ -437,7 +502,12 @@
         }
       },
       "flagged": [],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 6703, stop Shindong Middle School, direction ?, toward Incheon Airport, date 2026-12-18, first departure returned answer with departure time 04:45. Sources: [K6524-3].",
+        "Notice [K6418-7] for route 6703 at Shindong-MS, the only direction served at this stop, first departure, revision 2, from 2026-09-01, says \"출발 04:45\" and is in effect on 2026-12-18.",
+        "Notice [K6524-3] for route 6703 at Shindong-MS, the only direction served at this stop, first departure, revision 3, from 2026-09-01, says \"출발 04:45\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "6701-cityhall-ko",
@@ -477,7 +547,14 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 6701, stop 시청(더플라자호텔), direction ?, toward 인천공항 방면, date 2026-12-18, last departure returned answer with departure time 18:40. Sources: [K6418-2] [K6419-2].",
+        "Notice [K5692-2] for route 6701 at CityHall-Plaza, the only direction served at this stop, last departure, revision 1, from 2024-09-10, says \"출발 17:45\" and is in effect on 2026-12-18.",
+        "Notice [K5693-2] for route 6701 at CityHall-Plaza, the only direction served at this stop, last departure, revision 1, from 2024-09-10, says \"Departure 17:45\" and is in effect on 2026-12-18.",
+        "Notice [K6418-2] for route 6701 at CityHall-Plaza, the only direction served at this stop, last departure, revision 2, from 2026-05-01, says \"출발 18:40\" and is in effect on 2026-12-18.",
+        "Notice [K6419-2] for route 6701 at CityHall-Plaza, the only direction served at this stop, last departure, revision 2, from 2026-05-01, says \"Departure 18:40\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "6701-cityhall-en",
@@ -515,7 +592,14 @@
         }
       },
       "flagged": [],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 6701, stop City Hall (The Plaza), direction ?, toward to Incheon Airport, date 2026-12-18, last departure returned answer with departure time 18:40. Sources: [K6418-2] [K6419-2].",
+        "Notice [K5692-2] for route 6701 at CityHall-Plaza, the only direction served at this stop, last departure, revision 1, from 2024-09-10, says \"출발 17:45\" and is in effect on 2026-12-18.",
+        "Notice [K5693-2] for route 6701 at CityHall-Plaza, the only direction served at this stop, last departure, revision 1, from 2024-09-10, says \"Departure 17:45\" and is in effect on 2026-12-18.",
+        "Notice [K6418-2] for route 6701 at CityHall-Plaza, the only direction served at this stop, last departure, revision 2, from 2026-05-01, says \"출발 18:40\" and is in effect on 2026-12-18.",
+        "Notice [K6419-2] for route 6701 at CityHall-Plaza, the only direction served at this stop, last departure, revision 2, from 2026-05-01, says \"Departure 18:40\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "6701-cityhall-ko-april",
@@ -555,7 +639,14 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 6701, stop 시청(더플라자호텔), direction ?, toward 인천공항행, date 2026-04-20, last departure returned answer with departure time 17:45. Sources: [K5692-2] [K5693-2].",
+        "Notice [K5692-2] for route 6701 at CityHall-Plaza, the only direction served at this stop, last departure, revision 1, from 2024-09-10, says \"출발 17:45\" and is in effect on 2026-04-20.",
+        "Notice [K5693-2] for route 6701 at CityHall-Plaza, the only direction served at this stop, last departure, revision 1, from 2024-09-10, says \"Departure 17:45\" and is in effect on 2026-04-20.",
+        "Notice [K6418-2] for route 6701 at CityHall-Plaza, the only direction served at this stop, last departure, revision 2, from 2026-05-01, says \"출발 18:40\" and is not yet in effect on 2026-04-20.",
+        "Notice [K6419-2] for route 6701 at CityHall-Plaza, the only direction served at this stop, last departure, revision 2, from 2026-05-01, says \"Departure 18:40\" and is not yet in effect on 2026-04-20."
+      ]
     },
     {
       "id": "6701-t1-ko",
@@ -591,7 +682,14 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 6701, stop 인천공항 1터미널, direction ?, toward 시청 방면, date 2026-12-18, last departure returned answer with departure time 22:25. Sources: [K6418-1] [K6419-1].",
+        "Notice [K5692-1] for route 6701 at T1, the only direction served at this stop, last departure, revision 1, from 2024-09-10, says \"출발 22:25\" and is in effect on 2026-12-18.",
+        "Notice [K5693-1] for route 6701 at T1, the only direction served at this stop, last departure, revision 1, from 2024-09-10, says \"Departure 22:25\" and is in effect on 2026-12-18.",
+        "Notice [K6418-1] for route 6701 at T1, the only direction served at this stop, last departure, revision 2, from 2026-05-01, says \"출발 22:25\" and is in effect on 2026-12-18.",
+        "Notice [K6419-1] for route 6701 at T1, the only direction served at this stop, last departure, revision 2, from 2026-05-01, says \"Departure 22:25\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "6702-seoul-ko",
@@ -632,7 +730,14 @@
         "cites",
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 6702, stop 서울역, direction ?, toward 인천공항 가는, date 2026-12-18, last departure returned answer with departure time 20:33. Sources: [K6418-4] [K6419-4].",
+        "Notice [K6034-2] for route 6702 at SeoulStation, the only direction served at this stop, last departure, revision 1, from 2025-04-07, says \"출발 20:03\" and is in effect on 2026-12-18.",
+        "Notice [K6035-2] for route 6702 at SeoulStation, the only direction served at this stop, last departure, revision 1, from 2025-04-07, says \"Departure 20:03\" and is in effect on 2026-12-18.",
+        "Notice [K6418-4] for route 6702 at SeoulStation, the only direction served at this stop, last departure, revision 2, from 2026-05-01, says \"출발 20:33\" and is in effect on 2026-12-18.",
+        "Notice [K6419-4] for route 6702 at SeoulStation, the only direction served at this stop, last departure, revision 2, from 2026-05-01, says \"Departure 20:33\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "6702-seoul-en",
@@ -670,7 +775,14 @@
         }
       },
       "flagged": [],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 6702, stop Seoul Station, direction ?, date 2026-12-18, last departure returned answer with departure time 20:33. Sources: [K6418-4] [K6419-4].",
+        "Notice [K6034-2] for route 6702 at SeoulStation, the only direction served at this stop, last departure, revision 1, from 2025-04-07, says \"출발 20:03\" and is in effect on 2026-12-18.",
+        "Notice [K6035-2] for route 6702 at SeoulStation, the only direction served at this stop, last departure, revision 1, from 2025-04-07, says \"Departure 20:03\" and is in effect on 2026-12-18.",
+        "Notice [K6418-4] for route 6702 at SeoulStation, the only direction served at this stop, last departure, revision 2, from 2026-05-01, says \"출발 20:33\" and is in effect on 2026-12-18.",
+        "Notice [K6419-4] for route 6702 at SeoulStation, the only direction served at this stop, last departure, revision 2, from 2026-05-01, says \"Departure 20:33\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "6702-seoul-en-april",
@@ -708,7 +820,14 @@
         }
       },
       "flagged": [],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 6702, stop Seoul Station, direction ?, toward to the airport, date 2026-04-20, last departure returned answer with departure time 20:03. Sources: [K6034-2] [K6035-2].",
+        "Notice [K6034-2] for route 6702 at SeoulStation, the only direction served at this stop, last departure, revision 1, from 2025-04-07, says \"출발 20:03\" and is in effect on 2026-04-20.",
+        "Notice [K6035-2] for route 6702 at SeoulStation, the only direction served at this stop, last departure, revision 1, from 2025-04-07, says \"Departure 20:03\" and is in effect on 2026-04-20.",
+        "Notice [K6418-4] for route 6702 at SeoulStation, the only direction served at this stop, last departure, revision 2, from 2026-05-01, says \"출발 20:33\" and is not yet in effect on 2026-04-20.",
+        "Notice [K6419-4] for route 6702 at SeoulStation, the only direction served at this stop, last departure, revision 2, from 2026-05-01, says \"Departure 20:33\" and is not yet in effect on 2026-04-20."
+      ]
     },
     {
       "id": "6702-t1-en",
@@ -744,7 +863,14 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 6702, stop Incheon Airport Terminal 1, direction ?, date 2026-12-18, first departure returned answer with departure time 06:05. Sources: [K6418-3] [K6419-3].",
+        "Notice [K6034-1] for route 6702 at T1, the only direction served at this stop, first departure, revision 1, from 2025-04-07, says \"출발 06:05\" and is in effect on 2026-12-18.",
+        "Notice [K6035-1] for route 6702 at T1, the only direction served at this stop, first departure, revision 1, from 2025-04-07, says \"Departure 06:05\" and is in effect on 2026-12-18.",
+        "Notice [K6418-3] for route 6702 at T1, the only direction served at this stop, first departure, revision 2, from 2026-05-01, says \"출발 06:05\" and is in effect on 2026-12-18.",
+        "Notice [K6419-3] for route 6702 at T1, the only direction served at this stop, first departure, revision 2, from 2026-05-01, says \"Departure 06:05\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "l4-north-ko",
@@ -783,7 +909,14 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 4호선, stop 불암산역, direction ?, toward 진접 방면, date 2026-12-18, last departure returned answer with departure time 00:38. Sources: [SM2222082-1]. The train ends at 진접 (Jinjeop).",
+        "Notice [SM2222082-1] for route L4 at Buramsan, northbound (북행), last departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 00:38\" and is in effect on 2026-12-18.",
+        "Notice [SM2222082-2] for route L4 at Buramsan, southbound (남행), last departure, ending at 서울역 (Seoul Station), revision 1, from 2026-12-07, says \"출발 00:24\" and is for a different service on 2026-12-18.",
+        "Notice [SM2222082-3] for route L4 at Buramsan, northbound (북행), first departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 05:30\" and is for a different service on 2026-12-18.",
+        "Notice [SM2222082-4] for route L4 at Buramsan, southbound (남행), first departure, ending at 사당 (Sadang), revision 1, from 2026-12-07, says \"출발 05:30\" and is for a different service on 2026-12-18."
+      ]
     },
     {
       "id": "l4-north-en",
@@ -825,6 +958,13 @@
       ],
       "unsupported": [
         "The last Line 4 train toward Jinjeop leaves Buramsan at 00:38 tonight, which is just after midnight, and it goes all the way to Jinjeop (진접) [SM2222082-1]"
+      ],
+      "evidence": [
+        "check_departure for route Line 4, stop Buramsan, direction ?, toward toward Jinjeop, date 2026-12-18, last departure returned answer with departure time 00:38. Sources: [SM2222082-1]. The train ends at 진접 (Jinjeop).",
+        "Notice [SM2222082-1] for route L4 at Buramsan, northbound (북행), last departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 00:38\" and is in effect on 2026-12-18.",
+        "Notice [SM2222082-2] for route L4 at Buramsan, southbound (남행), last departure, ending at 서울역 (Seoul Station), revision 1, from 2026-12-07, says \"출발 00:24\" and is for a different service on 2026-12-18.",
+        "Notice [SM2222082-3] for route L4 at Buramsan, northbound (북행), first departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 05:30\" and is for a different service on 2026-12-18.",
+        "Notice [SM2222082-4] for route L4 at Buramsan, southbound (남행), first departure, ending at 사당 (Sadang), revision 1, from 2026-12-07, says \"출발 05:30\" and is for a different service on 2026-12-18."
       ]
     },
     {
@@ -864,7 +1004,14 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 4호선, stop 불암산역, direction ?, toward 오이도 방면, date 2026-12-18, last departure returned answer with departure time 00:24. Sources: [SM2222082-2]. The train ends at 서울역 (Seoul Station).",
+        "Notice [SM2222082-1] for route L4 at Buramsan, northbound (북행), last departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 00:38\" and is for a different service on 2026-12-18.",
+        "Notice [SM2222082-2] for route L4 at Buramsan, southbound (남행), last departure, ending at 서울역 (Seoul Station), revision 1, from 2026-12-07, says \"출발 00:24\" and is in effect on 2026-12-18.",
+        "Notice [SM2222082-3] for route L4 at Buramsan, northbound (북행), first departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 05:30\" and is for a different service on 2026-12-18.",
+        "Notice [SM2222082-4] for route L4 at Buramsan, southbound (남행), first departure, ending at 사당 (Sadang), revision 1, from 2026-12-07, says \"출발 05:30\" and is for a different service on 2026-12-18."
+      ]
     },
     {
       "id": "l4-first-south-en",
@@ -905,6 +1052,13 @@
       ],
       "unsupported": [
         "The timetable says this train ends at Sadang (사당), so it does not go all the way to Oido [SM2222082-4]"
+      ],
+      "evidence": [
+        "check_departure for route Line 4, stop Buramsan, direction ?, toward toward Oido, date 2026-12-18, first departure returned answer with departure time 05:30. Sources: [SM2222082-4]. The train ends at 사당 (Sadang).",
+        "Notice [SM2222082-1] for route L4 at Buramsan, northbound (북행), last departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 00:38\" and is for a different service on 2026-12-18.",
+        "Notice [SM2222082-2] for route L4 at Buramsan, southbound (남행), last departure, ending at 서울역 (Seoul Station), revision 1, from 2026-12-07, says \"출발 00:24\" and is for a different service on 2026-12-18.",
+        "Notice [SM2222082-3] for route L4 at Buramsan, northbound (북행), first departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 05:30\" and is for a different service on 2026-12-18.",
+        "Notice [SM2222082-4] for route L4 at Buramsan, southbound (남행), first departure, ending at 사당 (Sadang), revision 1, from 2026-12-07, says \"출발 05:30\" and is in effect on 2026-12-18."
       ]
     },
     {
@@ -945,7 +1099,14 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route 4호선, stop 불암산역, direction ?, date 2026-12-18, last departure returned clarify direction with no departure time. Sources: [SM2222082-1] [SM2222082-2]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+        "Notice [SM2222082-1] for route L4 at Buramsan, northbound (북행), last departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 00:38\" and is in effect on 2026-12-18.",
+        "Notice [SM2222082-2] for route L4 at Buramsan, southbound (남행), last departure, ending at 서울역 (Seoul Station), revision 1, from 2026-12-07, says \"출발 00:24\" and is in effect on 2026-12-18.",
+        "Notice [SM2222082-3] for route L4 at Buramsan, northbound (북행), first departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 05:30\" and is for a different service on 2026-12-18.",
+        "Notice [SM2222082-4] for route L4 at Buramsan, southbound (남행), first departure, ending at 사당 (Sadang), revision 1, from 2026-12-07, says \"출발 05:30\" and is for a different service on 2026-12-18."
+      ]
     },
     {
       "id": "l4-nodir-en",
@@ -985,7 +1146,14 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route Line 4, stop Buramsan, direction ?, date 2026-12-18, last departure returned clarify direction with no departure time. Sources: [SM2222082-1] [SM2222082-2]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+        "Notice [SM2222082-1] for route L4 at Buramsan, northbound (북행), last departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 00:38\" and is in effect on 2026-12-18.",
+        "Notice [SM2222082-2] for route L4 at Buramsan, southbound (남행), last departure, ending at 서울역 (Seoul Station), revision 1, from 2026-12-07, says \"출발 00:24\" and is in effect on 2026-12-18.",
+        "Notice [SM2222082-3] for route L4 at Buramsan, northbound (북행), first departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 05:30\" and is for a different service on 2026-12-18.",
+        "Notice [SM2222082-4] for route L4 at Buramsan, southbound (남행), first departure, ending at 사당 (Sadang), revision 1, from 2026-12-07, says \"출발 05:30\" and is for a different service on 2026-12-18."
+      ]
     },
     {
       "id": "l4-south-en-dec4",
@@ -1018,7 +1186,14 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route Line 4, stop Buramsan, direction ?, toward toward Oido, date 2026-12-04, last departure returned no evidence with no departure time. Sources: none. Reason: No posted notice for this route, stop and direction is in effect on 2026-12-04. [SM2222082-2] takes effect on 2026-12-07.",
+        "Notice [SM2222082-1] for route L4 at Buramsan, northbound (북행), last departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 00:38\" and is for a different service on 2026-12-04.",
+        "Notice [SM2222082-2] for route L4 at Buramsan, southbound (남행), last departure, ending at 서울역 (Seoul Station), revision 1, from 2026-12-07, says \"출발 00:24\" and is not yet in effect on 2026-12-04.",
+        "Notice [SM2222082-3] for route L4 at Buramsan, northbound (북행), first departure, ending at 진접 (Jinjeop), revision 1, from 2026-12-07, says \"출발 05:30\" and is for a different service on 2026-12-04.",
+        "Notice [SM2222082-4] for route L4 at Buramsan, southbound (남행), first departure, ending at 사당 (Sadang), revision 1, from 2026-12-07, says \"출발 05:30\" and is for a different service on 2026-12-04."
+      ]
     }
   ]
 }

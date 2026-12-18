@@ -7,17 +7,22 @@
   },
   "scripts": {
     "replay": "node --import tsx replay.ts",
-    "test": "node --import tsx --test agent.test.ts evals.test.ts trace.test.ts real.test.ts",
+    "test": "node --import tsx --test agent.test.ts evals.test.ts trace.test.ts real.test.ts traceai.test.ts",
     "ask": "node --import tsx agent.ts",
     "live": "node --import tsx live.ts",
     "evals": "node --import tsx evals.ts",
-    "trace": "node --import tsx trace.ts"
+    "trace": "node --import tsx trace.ts",
+    "traceai": "node --import tsx traceai.ts"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.4.2"
   },
   "devDependencies": {
     "@future-agi/agent-learning-kit": "0.4.1",
+    "@opentelemetry/api": "1.9.1",
+    "@opentelemetry/otlp-transformer": "0.202.0",
+    "@traceai/fi-core": "1.4.2",
+    "@traceai/fi-semantic-conventions": "1.3.0",
     "tsx": "4.23.16"
   }
 }

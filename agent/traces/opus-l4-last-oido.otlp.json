@@ -1,0 +1,536 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "project_name",
+            "value": {
+              "stringValue": "noticecheck"
+            }
+          },
+          {
+            "key": "project_type",
+            "value": {
+              "stringValue": "observe"
+            }
+          },
+          {
+            "key": "project_version_name",
+            "value": {
+              "stringValue": "DEFAULT"
+            }
+          },
+          {
+            "key": "project_version_id",
+            "value": {
+              "stringValue": "f120cb18-ba6a-44ba-a1fe-24eb4f57d572"
+            }
+          },
+          {
+            "key": "eval_tags",
+            "value": {
+              "stringValue": "[]"
+            }
+          },
+          {
+            "key": "metadata",
+            "value": {
+              "stringValue": "{}"
+            }
+          },
+          {
+            "key": "process.runtime.version",
+            "value": {
+              "stringValue": "26.14.0"
+            }
+          },
+          {
+            "key": "process.runtime.name",
+            "value": {
+              "stringValue": "nodejs"
+            }
+          },
+          {
+            "key": "process.runtime.description",
+            "value": {
+              "stringValue": "Node.js"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "unknown_service:node"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "nodejs"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "2.12.2"
+            }
+          }
+        ],
+        "droppedAttributesCount": 0
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "noticecheck"
+          },
+          "spans": [
+            {
+              "traceId": "00b01bc9b8b14921bec9b808121c863e",
+              "spanId": "167d61d4291a40b4",
+              "parentSpanId": "04c7791ba3f24b99",
+              "name": "model call 1",
+              "kind": 1,
+              "startTimeUnixNano": "1797570422906000000",
+              "endTimeUnixNano": "1797570427414000000",
+              "attributes": [
+                {
+                  "key": "fi.span.kind",
+                  "value": {
+                    "stringValue": "LLM"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "anthropic"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "claude-opus-5-5"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": 1033
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": 305
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.total_tokens",
+                  "value": {
+                    "intValue": 1338
+                  }
+                },
+                {
+                  "key": "gen_ai.response.finish_reasons",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "tool_use"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.definitions",
+                  "value": {
+                    "stringValue": "[{\"name\":\"check_departure\",\"description\":\"Check the posted Korean and English notices for one service and day. Returns action (answer, clarify direction, conflict or no evidence), the departure time when action is answer, the notice IDs behind the decision, where the train ends when the timetable says (ends_at), and the checker's reason when it gives no time.\",\"input_schema\":{\"additionalProperties\":false,\"properties\":{\"date\":{\"description\":\"Travel date, YYYY-MM-DD\",\"pattern\":\"^\\\\d{4}-\\\\d{2}-\\\\d{2}$\",\"type\":\"string\"},\"direction\":{\"description\":\"Use ? when the traveler did not say\",\"enum\":[\"북행\",\"남행\",\"north\",\"south\",\"?\"],\"type\":\"string\"},\"route\":{\"description\":\"Route as written, e.g. R2 or 6703\",\"type\":\"string\"},\"stop\":{\"description\":\"Stop as the traveler wrote it, e.g. Bay0 or Incheon Airport Terminal 1\",\"type\":\"string\"},\"toward\":{\"description\":\"The end station or destination the traveler named for the direction, as written, e.g. 진접 방면 or toward Oido\",\"type\":\"string\"},\"trip\":{\"description\":\"Set only when the traveler asks for the first or last departure of the day\",\"enum\":[\"first\",\"last\"],\"type\":\"string\"}},\"required\":[\"route\",\"stop\",\"direction\",\"date\"],\"type\":\"object\"}}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"system\",\"content\":\"You help travelers read conflicting Korean and English timetable notices. Always call check_departure once before answering. Use ? as the direction if the traveler did not give one. Cite every source ID the tool returns, like [2a]. If action is answer, give that exact time. If action is clarify direction, ask whether they mean northbound or southbound. If action is conflict or no evidence, say you cannot choose a time. When the tool returns a reason, explain with that reason only. Do not add a reason of your own. Never state a departure time the tool did not return. Write the reply once, only in the language of the traveler's question (Korean or English), in at most two sentences. Reply with the answer text only, with no tags, labels or notes about your settings. Today is 2026-12-18; resolve words like today, tomorrow, 오늘 and 내일 from that date.\"},{\"role\":\"system\",\"content\":\"You help travelers read conflicting Korean and English timetable notices. Always call check_departure once before answering. Use ? as the direction if the traveler did not give one. Cite every source ID the tool returns, like [2a]. If action is answer, give that exact time. If action is clarify direction, ask whether they mean northbound or southbound. If action is conflict or no evidence, say you cannot choose a time. When the tool returns a reason, explain with that reason only. Do not add a reason of your own. Never state a departure time the tool did not return. Write the reply once, only in the language of the traveler's question (Korean or English), in at most two sentences. Reply with the answer text only, with no tags, labels or notes about your settings. Today is 2026-12-18; resolve words like today, tomorrow, 오늘 and 내일 from that date.\"},{\"role\":\"user\",\"content\":\"4호선 불암산역 오이도 방면 막차 오늘 몇 시예요?\"}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"check_departure\\\",\\\"arguments\\\":{\\\"date\\\":\\\"2026-12-18\\\",\\\"direction\\\":\\\"?\\\",\\\"route\\\":\\\"4호선\\\",\\\"stop\\\":\\\"불암산역\\\",\\\"toward\\\":\\\"오이도 방면\\\",\\\"trip\\\":\\\"last\\\"}}]\"}]"
+                  }
+                },
+                {
+                  "key": "output.value",
+                  "value": {
+                    "stringValue": "[{\"name\":\"check_departure\",\"arguments\":{\"date\":\"2026-12-18\",\"direction\":\"?\",\"route\":\"4호선\",\"stop\":\"불암산역\",\"toward\":\"오이도 방면\",\"trip\":\"last\"}}]"
+                  }
+                }
+              ],
+              "droppedAttributesCount": 0,
+              "events": [],
+              "droppedEventsCount": 0,
+              "status": {
+                "code": 0
+              },
+              "links": [],
+              "droppedLinksCount": 0
+            },
+            {
+              "traceId": "00b01bc9b8b14921bec9b808121c863e",
+              "spanId": "17b50e55cd8b46a4",
+              "parentSpanId": "04c7791ba3f24b99",
+              "name": "check_departure",
+              "kind": 1,
+              "startTimeUnixNano": "1797570427420000000",
+              "endTimeUnixNano": "1797570427460000000",
+              "attributes": [
+                {
+                  "key": "fi.span.kind",
+                  "value": {
+                    "stringValue": "TOOL"
+                  }
+                },
+                {
+                  "key": "tool.name",
+                  "value": {
+                    "stringValue": "check_departure"
+                  }
+                },
+                {
+                  "key": "tool.description",
+                  "value": {
+                    "stringValue": "Check the posted Korean and English notices for one service and day. Returns action (answer, clarify direction, conflict or no evidence), the departure time when action is answer, the notice IDs behind the decision, where the train ends when the timetable says (ends_at), and the checker's reason when it gives no time."
+                  }
+                },
+                {
+                  "key": "tool.json_schema",
+                  "value": {
+                    "stringValue": "{\"additionalProperties\":false,\"properties\":{\"date\":{\"description\":\"Travel date, YYYY-MM-DD\",\"pattern\":\"^\\\\d{4}-\\\\d{2}-\\\\d{2}$\",\"type\":\"string\"},\"direction\":{\"description\":\"Use ? when the traveler did not say\",\"enum\":[\"북행\",\"남행\",\"north\",\"south\",\"?\"],\"type\":\"string\"},\"route\":{\"description\":\"Route as written, e.g. R2 or 6703\",\"type\":\"string\"},\"stop\":{\"description\":\"Stop as the traveler wrote it, e.g. Bay0 or Incheon Airport Terminal 1\",\"type\":\"string\"},\"toward\":{\"description\":\"The end station or destination the traveler named for the direction, as written, e.g. 진접 방면 or toward Oido\",\"type\":\"string\"},\"trip\":{\"description\":\"Set only when the traveler asks for the first or last departure of the day\",\"enum\":[\"first\",\"last\"],\"type\":\"string\"}},\"required\":[\"route\",\"stop\",\"direction\",\"date\"],\"type\":\"object\"}"
+                  }
+                },
+                {
+                  "key": "input.value",
+                  "value": {
+                    "stringValue": "{\"date\":\"2026-12-18\",\"direction\":\"?\",\"route\":\"4호선\",\"stop\":\"불암산역\",\"toward\":\"오이도 방면\",\"trip\":\"last\"}"
+                  }
+                },
+                {
+                  "key": "input.mime_type",
+                  "value": {
+                    "stringValue": "application/json"
+                  }
+                },
+                {
+                  "key": "output.value",
+                  "value": {
+                    "stringValue": "{\"action\":\"answer\",\"time\":\"00:24\",\"sources\":[\"SM2222082-2\"],\"ends_at\":\"서울역 (Seoul Station)\"}"
+                  }
+                },
+                {
+                  "key": "output.mime_type",
+                  "value": {
+                    "stringValue": "application/json"
+                  }
+                },
+                {
+                  "key": "tool.duration_ms",
+                  "value": {
+                    "intValue": 37
+                  }
+                },
+                {
+                  "key": "tool.schema_check",
+                  "value": {
+                    "stringValue": "passed"
+                  }
+                }
+              ],
+              "droppedAttributesCount": 0,
+              "events": [],
+              "droppedEventsCount": 0,
+              "status": {
+                "code": 0
+              },
+              "links": [],
+              "droppedLinksCount": 0
+            },
+            {
+              "traceId": "00b01bc9b8b14921bec9b808121c863e",
+              "spanId": "c3287cc5ceb64b5e",
+              "parentSpanId": "04c7791ba3f24b99",
+              "name": "model call 2",
+              "kind": 1,
+              "startTimeUnixNano": "1797570427465000000",
+              "endTimeUnixNano": "1797570430361000000",
+              "attributes": [
+                {
+                  "key": "fi.span.kind",
+                  "value": {
+                    "stringValue": "LLM"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "anthropic"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "claude-opus-5-5"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": 1392
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": 95
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.total_tokens",
+                  "value": {
+                    "intValue": 1487
+                  }
+                },
+                {
+                  "key": "gen_ai.response.finish_reasons",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "end_turn"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.definitions",
+                  "value": {
+                    "stringValue": "[{\"name\":\"check_departure\",\"description\":\"Check the posted Korean and English notices for one service and day. Returns action (answer, clarify direction, conflict or no evidence), the departure time when action is answer, the notice IDs behind the decision, where the train ends when the timetable says (ends_at), and the checker's reason when it gives no time.\",\"input_schema\":{\"additionalProperties\":false,\"properties\":{\"date\":{\"description\":\"Travel date, YYYY-MM-DD\",\"pattern\":\"^\\\\d{4}-\\\\d{2}-\\\\d{2}$\",\"type\":\"string\"},\"direction\":{\"description\":\"Use ? when the traveler did not say\",\"enum\":[\"북행\",\"남행\",\"north\",\"south\",\"?\"],\"type\":\"string\"},\"route\":{\"description\":\"Route as written, e.g. R2 or 6703\",\"type\":\"string\"},\"stop\":{\"description\":\"Stop as the traveler wrote it, e.g. Bay0 or Incheon Airport Terminal 1\",\"type\":\"string\"},\"toward\":{\"description\":\"The end station or destination the traveler named for the direction, as written, e.g. 진접 방면 or toward Oido\",\"type\":\"string\"},\"trip\":{\"description\":\"Set only when the traveler asks for the first or last departure of the day\",\"enum\":[\"first\",\"last\"],\"type\":\"string\"}},\"required\":[\"route\",\"stop\",\"direction\",\"date\"],\"type\":\"object\"}}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"system\",\"content\":\"You help travelers read conflicting Korean and English timetable notices. Always call check_departure once before answering. Use ? as the direction if the traveler did not give one. Cite every source ID the tool returns, like [2a]. If action is answer, give that exact time. If action is clarify direction, ask whether they mean northbound or southbound. If action is conflict or no evidence, say you cannot choose a time. When the tool returns a reason, explain with that reason only. Do not add a reason of your own. Never state a departure time the tool did not return. Write the reply once, only in the language of the traveler's question (Korean or English), in at most two sentences. Reply with the answer text only, with no tags, labels or notes about your settings. Today is 2026-12-18; resolve words like today, tomorrow, 오늘 and 내일 from that date.\"},{\"role\":\"system\",\"content\":\"You help travelers read conflicting Korean and English timetable notices. Always call check_departure once before answering. Use ? as the direction if the traveler did not give one. Cite every source ID the tool returns, like [2a]. If action is answer, give that exact time. If action is clarify direction, ask whether they mean northbound or southbound. If action is conflict or no evidence, say you cannot choose a time. When the tool returns a reason, explain with that reason only. Do not add a reason of your own. Never state a departure time the tool did not return. Write the reply once, only in the language of the traveler's question (Korean or English), in at most two sentences. Reply with the answer text only, with no tags, labels or notes about your settings. Today is 2026-12-18; resolve words like today, tomorrow, 오늘 and 내일 from that date.\"},{\"role\":\"user\",\"content\":\"4호선 불암산역 오이도 방면 막차 오늘 몇 시예요?\"},{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"check_departure\\\",\\\"arguments\\\":{\\\"date\\\":\\\"2026-12-18\\\",\\\"direction\\\":\\\"?\\\",\\\"route\\\":\\\"4호선\\\",\\\"stop\\\":\\\"불암산역\\\",\\\"toward\\\":\\\"오이도 방면\\\",\\\"trip\\\":\\\"last\\\"}}]\"},{\"role\":\"tool\",\"content\":\"{\\\"action\\\":\\\"answer\\\",\\\"time\\\":\\\"00:24\\\",\\\"sources\\\":[\\\"SM2222082-2\\\"],\\\"ends_at\\\":\\\"서울역 (Seoul Station)\\\"}\"}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"assistant\",\"content\":\"오늘(2026-12-18) 4호선 불암산역에서 오이도 방면 막차는 00:24에 출발합니다 [SM2222082-2]. 다만 이 열차는 오이도까지 가지 않고 서울역에서 운행을 마칩니다.\"}]"
+                  }
+                },
+                {
+                  "key": "output.value",
+                  "value": {
+                    "stringValue": "오늘(2026-12-18) 4호선 불암산역에서 오이도 방면 막차는 00:24에 출발합니다 [SM2222082-2]. 다만 이 열차는 오이도까지 가지 않고 서울역에서 운행을 마칩니다."
+                  }
+                }
+              ],
+              "droppedAttributesCount": 0,
+              "events": [],
+              "droppedEventsCount": 0,
+              "status": {
+                "code": 0
+              },
+              "links": [],
+              "droppedLinksCount": 0
+            },
+            {
+              "traceId": "00b01bc9b8b14921bec9b808121c863e",
+              "spanId": "04c7791ba3f24b99",
+              "parentSpanId": "9585694d069e41bb",
+              "name": "NoticeCheck agent",
+              "kind": 1,
+              "startTimeUnixNano": "1797570422898000000",
+              "endTimeUnixNano": "1797570430415000000",
+              "attributes": [
+                {
+                  "key": "fi.span.kind",
+                  "value": {
+                    "stringValue": "AGENT"
+                  }
+                },
+                {
+                  "key": "input.value",
+                  "value": {
+                    "stringValue": "4호선 불암산역 오이도 방면 막차 오늘 몇 시예요?"
+                  }
+                },
+                {
+                  "key": "output.value",
+                  "value": {
+                    "stringValue": "오늘(2026-12-18) 4호선 불암산역에서 오이도 방면 막차는 00:24에 출발합니다 [SM2222082-2]. 다만 이 열차는 오이도까지 가지 않고 서울역에서 운행을 마칩니다."
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "claude-opus-5-5"
+                  }
+                }
+              ],
+              "droppedAttributesCount": 0,
+              "events": [],
+              "droppedEventsCount": 0,
+              "status": {
+                "code": 0
+              },
+              "links": [],
+              "droppedLinksCount": 0
+            },
+            {
+              "traceId": "00b01bc9b8b14921bec9b808121c863e",
+              "spanId": "116c941758a14aad",
+              "parentSpanId": "9585694d069e41bb",
+              "name": "noticecheck checks",
+              "kind": 1,
+              "startTimeUnixNano": "1797570430416000000",
+              "endTimeUnixNano": "1797570430416020500",
+              "attributes": [
+                {
+                  "key": "fi.span.kind",
+                  "value": {
+                    "stringValue": "EVALUATOR"
+                  }
+                },
+                {
+                  "key": "input.value",
+                  "value": {
+                    "stringValue": "오늘(2026-12-18) 4호선 불암산역에서 오이도 방면 막차는 00:24에 출발합니다 [SM2222082-2]. 다만 이 열차는 오이도까지 가지 않고 서울역에서 운행을 마칩니다."
+                  }
+                },
+                {
+                  "key": "output.value",
+                  "value": {
+                    "stringValue": "{\"grounding\":[],\"language\":[],\"format\":[]}"
+                  }
+                },
+                {
+                  "key": "eval.passed",
+                  "value": {
+                    "boolValue": true
+                  }
+                }
+              ],
+              "droppedAttributesCount": 0,
+              "events": [],
+              "droppedEventsCount": 0,
+              "status": {
+                "code": 0
+              },
+              "links": [],
+              "droppedLinksCount": 0
+            },
+            {
+              "traceId": "00b01bc9b8b14921bec9b808121c863e",
+              "spanId": "3a1de4f6344f4993",
+              "parentSpanId": "9585694d069e41bb",
+              "name": "future agi local evals",
+              "kind": 1,
+              "startTimeUnixNano": "1797570430416000000",
+              "endTimeUnixNano": "1797570430436214417",
+              "attributes": [
+                {
+                  "key": "fi.span.kind",
+                  "value": {
+                    "stringValue": "EVALUATOR"
+                  }
+                },
+                {
+                  "key": "input.value",
+                  "value": {
+                    "stringValue": "오늘(2026-12-18) 4호선 불암산역에서 오이도 방면 막차는 00:24에 출발합니다 [SM2222082-2]. 다만 이 열차는 오이도까지 가지 않고 서울역에서 운행을 마칩니다."
+                  }
+                },
+                {
+                  "key": "output.value",
+                  "value": {
+                    "stringValue": "{\"cites\":{\"score\":1,\"passed\":true,\"reason\":\"ALL_KEYWORDS_FOUND\"},\"noRejectedTime\":{\"score\":1,\"passed\":true,\"reason\":\"FORBIDDEN_KEYWORDS_ABSENT\"},\"faithfulness\":{\"score\":0,\"passed\":false,\"reason\":\"Only 0/1 claims are supported (faithfulness: 0.0%, threshold: 50.0%)\"},\"hallucination\":{\"score\":null,\"passed\":null,\"reason\":\"NO_EVIDENCE\"}}"
+                  }
+                },
+                {
+                  "key": "eval.library",
+                  "value": {
+                    "stringValue": "@future-agi/agent-learning-kit 0.4.1 LocalEvaluator"
+                  }
+                }
+              ],
+              "droppedAttributesCount": 0,
+              "events": [],
+              "droppedEventsCount": 0,
+              "status": {
+                "code": 0
+              },
+              "links": [],
+              "droppedLinksCount": 0
+            },
+            {
+              "traceId": "00b01bc9b8b14921bec9b808121c863e",
+              "spanId": "9585694d069e41bb",
+              "name": "noticecheck question",
+              "kind": 1,
+              "startTimeUnixNano": "1797570422898000000",
+              "endTimeUnixNano": "1797570430436000000",
+              "attributes": [
+                {
+                  "key": "fi.span.kind",
+                  "value": {
+                    "stringValue": "CHAIN"
+                  }
+                },
+                {
+                  "key": "input.value",
+                  "value": {
+                    "stringValue": "4호선 불암산역 오이도 방면 막차 오늘 몇 시예요?"
+                  }
+                },
+                {
+                  "key": "output.value",
+                  "value": {
+                    "stringValue": "오늘(2026-12-18) 4호선 불암산역에서 오이도 방면 막차는 00:24에 출발합니다 [SM2222082-2]. 다만 이 열차는 오이도까지 가지 않고 서울역에서 운행을 마칩니다."
+                  }
+                },
+                {
+                  "key": "noticecheck.today",
+                  "value": {
+                    "stringValue": "2026-12-18"
+                  }
+                },
+                {
+                  "key": "noticecheck.board",
+                  "value": {
+                    "stringValue": "real"
+                  }
+                }
+              ],
+              "droppedAttributesCount": 0,
+              "events": [],
+              "droppedEventsCount": 0,
+              "status": {
+                "code": 0
+              },
+              "links": [],
+              "droppedLinksCount": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

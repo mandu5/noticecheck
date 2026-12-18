@@ -1,0 +1,25 @@
+NoticeCheck traceAI spans, live run, anthropic:claude-opus-5-5, project noticecheck
+question: 4호선 불암산역 오이도 방면 막차 오늘 몇 시예요?
+
+     +0 ms  CHAIN        noticecheck question     7,538 ms  
+     +0 ms    AGENT      NoticeCheck agent        7,517 ms  
+     +8 ms      LLM      model call 1             4,508 ms  1033 in / 305 out, tool_use
+                         output  [{"name":"check_departure","arguments":{"date":"2026-12-18","direction":"?",
+                                 "route":"4호선","stop":"불암산역","toward":"오이도 방면","trip":"last"}}]
+ +4,522 ms      TOOL     check_departure             40 ms  schema passed
+                         input   {"date":"2026-12-18","direction":"?","route":"4호선","stop":"불암산역",
+                                 "toward":"오이도 방면","trip":"last"}
+                         output  {"action":"answer","time":"00:24","sources":["SM2222082-2"],
+                                 "ends_at":"서울역 (Seoul Station)"}
+ +4,567 ms      LLM      model call 2             2,896 ms  1392 in / 95 out, end_turn
+                         output  오늘(2026-12-18) 4호선 불암산역에서 오이도 방면 막차는 00:24에 출발합니다
+                                 [SM2222082-2]. 다만 이 열차는 오이도까지 가지 않고 서울역에서 운행을
+                                 마칩니다.
+ +7,518 ms    EVALUATOR  noticecheck checks           0 ms  
+                         result  grounding, language and format pass
+ +7,518 ms    EVALUATOR  future agi local evals      20 ms  
+                         result  cites pass, noRejectedTime pass, faithfulness flag, hallucination not scored
+
+reply: 오늘(2026-12-18) 4호선 불암산역에서 오이도 방면 막차는 00:24에 출발합니다 [SM2222082-2]. 다만 이 열차는 오이도까지 가지 않고 서울역에서 운행을 마칩니다.
+checks: pass
+HTTP requests by this process: https://api.anthropic.com

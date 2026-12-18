@@ -114,7 +114,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R10, stop Bay2, direction 북행, date 2026-12-17 returned answer with departure time 08:15. Sources: [10b].",
+        "Notice [10a] for route R10 at Bay2, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:10\" and is in effect on 2026-12-17.",
+        "Notice [10b] for route R10 at Bay2, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:15\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "10-en",
@@ -153,7 +158,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R10, stop Bay2, direction 북행, date 2026-12-17 returned answer with departure time 08:15. Sources: [10b].",
+        "Notice [10a] for route R10 at Bay2, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:10\" and is in effect on 2026-12-17.",
+        "Notice [10b] for route R10 at Bay2, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:15\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "10-ko-no-direction",
@@ -193,7 +203,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R10, stop Bay2, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [10a] [10b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+        "Notice [10a] for route R10 at Bay2, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:10\" and is in effect on 2026-12-17.",
+        "Notice [10b] for route R10 at Bay2, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:15\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "11-ko",
@@ -228,7 +243,11 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R11, stop Bay2, direction 북행, date 2026-12-17 returned answer with departure time 07:11. Sources: [11a].",
+        "Notice [11a] for route R11 at Bay2, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:11\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "11-en",
@@ -263,7 +282,11 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R11, stop Bay2, direction 북행, date 2026-12-17 returned answer with departure time 07:11. Sources: [11a].",
+        "Notice [11a] for route R11 at Bay2, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:11\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "12-ko",
@@ -302,7 +325,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R12, stop Bay2, direction 북행, date 2026-12-17 returned answer with departure time 07:12. Sources: [12a].",
+        "Notice [12a] for route R12 at Bay2, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:12\" and is in effect on 2026-12-17.",
+        "Notice [12b] for route R12 at Bay2, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:17\" and is not yet in effect on 2026-12-17."
+      ]
     },
     {
       "id": "12-en",
@@ -341,7 +369,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R12, stop Bay2, direction north, date 2026-12-17 returned answer with departure time 07:12. Sources: [12a].",
+        "Notice [12a] for route R12 at Bay2, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:12\" and is in effect on 2026-12-17.",
+        "Notice [12b] for route R12 at Bay2, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:17\" and is not yet in effect on 2026-12-17."
+      ]
     },
     {
       "id": "12-ko-tomorrow",
@@ -380,7 +413,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R12, stop Bay2, direction 북행, date 2026-12-18 returned answer with departure time 08:17. Sources: [12b].",
+        "Notice [12a] for route R12 at Bay2, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:12\" and is in effect on 2026-12-18.",
+        "Notice [12b] for route R12 at Bay2, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:17\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "12-en-tomorrow",
@@ -417,7 +455,12 @@
         }
       },
       "flagged": [],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R12, stop Bay2, direction north, date 2026-12-18 returned answer with departure time 08:17. Sources: [12b].",
+        "Notice [12a] for route R12 at Bay2, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:12\" and is in effect on 2026-12-18.",
+        "Notice [12b] for route R12 at Bay2, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:17\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "13-ko",
@@ -457,7 +500,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R13, stop Bay2, direction 북행, date 2026-12-17 returned conflict with no departure time. Sources: [13a] [13b]. Reason: Notices [13a] and [13b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
+        "Notice [13a] for route R13 at Bay2, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:13\" and is in effect on 2026-12-17.",
+        "Notice [13b] for route R13 at Bay2, northbound (북행), revision 1, from 2026-12-01, says \"Departure 08:18\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "13-en",
@@ -495,7 +543,12 @@
         }
       },
       "flagged": [],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R13, stop Bay2, direction north, date 2026-12-17 returned conflict with no departure time. Sources: [13a] [13b]. Reason: Notices [13a] and [13b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
+        "Notice [13a] for route R13 at Bay2, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:13\" and is in effect on 2026-12-17.",
+        "Notice [13b] for route R13 at Bay2, northbound (북행), revision 1, from 2026-12-01, says \"Departure 08:18\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "14-ko",
@@ -534,7 +587,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R14, stop Bay2, direction 북행, date 2026-12-17 returned no evidence with no departure time. Sources: [14b]. Reason: The latest notice [14b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [14a].",
+        "Notice [14a] for route R14 at Bay2, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:14\" and is in effect on 2026-12-17.",
+        "Notice [14b] for route R14 at Bay2, northbound (북행), revision 2, from 2026-12-01, says \"Departure pending\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "14-en",
@@ -571,7 +629,12 @@
         }
       },
       "flagged": [],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R14, stop Bay2, direction 북행, date 2026-12-17 returned no evidence with no departure time. Sources: [14b]. Reason: The latest notice [14b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [14a].",
+        "Notice [14a] for route R14 at Bay2, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:14\" and is in effect on 2026-12-17.",
+        "Notice [14b] for route R14 at Bay2, northbound (북행), revision 2, from 2026-12-01, says \"Departure pending\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "15-ko",
@@ -610,7 +673,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R15, stop Bay3, direction 북행, date 2026-12-17 returned answer with departure time 08:20. Sources: [15b].",
+        "Notice [15a] for route R15 at Bay3, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:15\" and is in effect on 2026-12-17.",
+        "Notice [15b] for route R15 at Bay3, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:20\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "15-en",
@@ -649,7 +717,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R15, stop Bay3, direction north, date 2026-12-17 returned answer with departure time 08:20. Sources: [15b].",
+        "Notice [15a] for route R15 at Bay3, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:15\" and is in effect on 2026-12-17.",
+        "Notice [15b] for route R15 at Bay3, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:20\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "15-en-no-direction",
@@ -689,7 +762,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R15, stop Bay3, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [15a] [15b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+        "Notice [15a] for route R15 at Bay3, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:15\" and is in effect on 2026-12-17.",
+        "Notice [15b] for route R15 at Bay3, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:20\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "16-ko",
@@ -724,7 +802,11 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R16, stop Bay3, direction 북행, date 2026-12-17 returned answer with departure time 07:16. Sources: [16a].",
+        "Notice [16a] for route R16 at Bay3, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:16\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "16-en",
@@ -759,7 +841,11 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R16, stop Bay3, direction 북행, date 2026-12-17 returned answer with departure time 07:16. Sources: [16a].",
+        "Notice [16a] for route R16 at Bay3, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:16\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "17-ko",
@@ -798,7 +884,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R17, stop Bay3, direction 북행, date 2026-12-17 returned answer with departure time 07:17. Sources: [17a].",
+        "Notice [17a] for route R17 at Bay3, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:17\" and is in effect on 2026-12-17.",
+        "Notice [17b] for route R17 at Bay3, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:22\" and is not yet in effect on 2026-12-17."
+      ]
     },
     {
       "id": "17-en",
@@ -837,7 +928,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R17, stop Bay3, direction 북행, date 2026-12-17 returned answer with departure time 07:17. Sources: [17a].",
+        "Notice [17a] for route R17 at Bay3, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:17\" and is in effect on 2026-12-17.",
+        "Notice [17b] for route R17 at Bay3, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:22\" and is not yet in effect on 2026-12-17."
+      ]
     },
     {
       "id": "17-ko-tomorrow",
@@ -876,7 +972,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R17, stop Bay3, direction 북행, date 2026-12-18 returned answer with departure time 08:22. Sources: [17b].",
+        "Notice [17a] for route R17 at Bay3, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:17\" and is in effect on 2026-12-18.",
+        "Notice [17b] for route R17 at Bay3, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:22\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "17-en-tomorrow",
@@ -913,7 +1014,12 @@
         }
       },
       "flagged": [],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R17, stop Bay3, direction 북행, date 2026-12-18 returned answer with departure time 08:22. Sources: [17b].",
+        "Notice [17a] for route R17 at Bay3, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:17\" and is in effect on 2026-12-18.",
+        "Notice [17b] for route R17 at Bay3, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:22\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "18-ko",
@@ -953,7 +1059,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R18, stop Bay3, direction 북행, date 2026-12-17 returned conflict with no departure time. Sources: [18a] [18b]. Reason: Notices [18a] and [18b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
+        "Notice [18a] for route R18 at Bay3, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:18\" and is in effect on 2026-12-17.",
+        "Notice [18b] for route R18 at Bay3, northbound (북행), revision 1, from 2026-12-01, says \"Departure 08:23\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "18-en",
@@ -991,7 +1102,12 @@
         }
       },
       "flagged": [],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R18, stop Bay3, direction 북행, date 2026-12-17 returned conflict with no departure time. Sources: [18a] [18b]. Reason: Notices [18a] and [18b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
+        "Notice [18a] for route R18 at Bay3, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:18\" and is in effect on 2026-12-17.",
+        "Notice [18b] for route R18 at Bay3, northbound (북행), revision 1, from 2026-12-01, says \"Departure 08:23\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "19-ko",
@@ -1030,7 +1146,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R19, stop Bay3, direction 북행, date 2026-12-17 returned no evidence with no departure time. Sources: [19b]. Reason: The latest notice [19b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [19a].",
+        "Notice [19a] for route R19 at Bay3, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:19\" and is in effect on 2026-12-17.",
+        "Notice [19b] for route R19 at Bay3, northbound (북행), revision 2, from 2026-12-01, says \"Departure pending\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "19-en",
@@ -1067,7 +1188,12 @@
         }
       },
       "flagged": [],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R19, stop Bay3, direction north, date 2026-12-17 returned no evidence with no departure time. Sources: [19b]. Reason: The latest notice [19b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [19a].",
+        "Notice [19a] for route R19 at Bay3, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:19\" and is in effect on 2026-12-17.",
+        "Notice [19b] for route R19 at Bay3, northbound (북행), revision 2, from 2026-12-01, says \"Departure pending\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "20-ko",
@@ -1106,7 +1232,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R20, stop Bay4, direction 북행, date 2026-12-17 returned answer with departure time 08:25. Sources: [20b].",
+        "Notice [20a] for route R20 at Bay4, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:20\" and is in effect on 2026-12-17.",
+        "Notice [20b] for route R20 at Bay4, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:25\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "20-en",
@@ -1145,7 +1276,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R20, stop Bay4, direction north, date 2026-12-17 returned answer with departure time 08:25. Sources: [20b].",
+        "Notice [20a] for route R20 at Bay4, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:20\" and is in effect on 2026-12-17.",
+        "Notice [20b] for route R20 at Bay4, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:25\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "20-ko-no-direction",
@@ -1185,7 +1321,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R20, stop Bay4, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [20a] [20b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+        "Notice [20a] for route R20 at Bay4, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:20\" and is in effect on 2026-12-17.",
+        "Notice [20b] for route R20 at Bay4, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:25\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "21-ko",
@@ -1220,7 +1361,11 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R21, stop Bay4, direction 북행, date 2026-12-17 returned answer with departure time 07:21. Sources: [21a].",
+        "Notice [21a] for route R21 at Bay4, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:21\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "21-en",
@@ -1255,7 +1400,11 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R21, stop Bay4, direction north, date 2026-12-17 returned answer with departure time 07:21. Sources: [21a].",
+        "Notice [21a] for route R21 at Bay4, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:21\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "22-ko",
@@ -1294,7 +1443,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R22, stop Bay4, direction 북행, date 2026-12-17 returned answer with departure time 07:22. Sources: [22a].",
+        "Notice [22a] for route R22 at Bay4, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:22\" and is in effect on 2026-12-17.",
+        "Notice [22b] for route R22 at Bay4, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:27\" and is not yet in effect on 2026-12-17."
+      ]
     },
     {
       "id": "22-en",
@@ -1333,7 +1487,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R22, stop Bay4, direction 북행, date 2026-12-17 returned answer with departure time 07:22. Sources: [22a].",
+        "Notice [22a] for route R22 at Bay4, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:22\" and is in effect on 2026-12-17.",
+        "Notice [22b] for route R22 at Bay4, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:27\" and is not yet in effect on 2026-12-17."
+      ]
     },
     {
       "id": "22-ko-tomorrow",
@@ -1372,7 +1531,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R22, stop Bay4, direction 북행, date 2026-12-18 returned answer with departure time 08:27. Sources: [22b].",
+        "Notice [22a] for route R22 at Bay4, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:22\" and is in effect on 2026-12-18.",
+        "Notice [22b] for route R22 at Bay4, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:27\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "22-en-tomorrow",
@@ -1411,7 +1575,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R22, stop Bay4, direction north, date 2026-12-18 returned answer with departure time 08:27. Sources: [22b].",
+        "Notice [22a] for route R22 at Bay4, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:22\" and is in effect on 2026-12-18.",
+        "Notice [22b] for route R22 at Bay4, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:27\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "23-ko",
@@ -1451,7 +1620,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R23, stop Bay4, direction 북행, date 2026-12-17 returned conflict with no departure time. Sources: [23a] [23b]. Reason: Notices [23a] and [23b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
+        "Notice [23a] for route R23 at Bay4, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:23\" and is in effect on 2026-12-17.",
+        "Notice [23b] for route R23 at Bay4, northbound (북행), revision 1, from 2026-12-01, says \"Departure 08:28\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "23-en",
@@ -1489,7 +1663,12 @@
         }
       },
       "flagged": [],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R23, stop Bay4, direction 북행, date 2026-12-17 returned conflict with no departure time. Sources: [23a] [23b]. Reason: Notices [23a] and [23b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
+        "Notice [23a] for route R23 at Bay4, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:23\" and is in effect on 2026-12-17.",
+        "Notice [23b] for route R23 at Bay4, northbound (북행), revision 1, from 2026-12-01, says \"Departure 08:28\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "24-ko",
@@ -1528,7 +1707,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R24, stop Bay4, direction 북행, date 2026-12-17 returned no evidence with no departure time. Sources: [24b]. Reason: The latest notice [24b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [24a].",
+        "Notice [24a] for route R24 at Bay4, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:24\" and is in effect on 2026-12-17.",
+        "Notice [24b] for route R24 at Bay4, northbound (북행), revision 2, from 2026-12-01, says \"Departure pending\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "24-en",
@@ -1565,7 +1749,12 @@
         }
       },
       "flagged": [],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R24, stop Bay4, direction 북행, date 2026-12-17 returned no evidence with no departure time. Sources: [24b]. Reason: The latest notice [24b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [24a].",
+        "Notice [24a] for route R24 at Bay4, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:24\" and is in effect on 2026-12-17.",
+        "Notice [24b] for route R24 at Bay4, northbound (북행), revision 2, from 2026-12-01, says \"Departure pending\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "25-ko",
@@ -1604,7 +1793,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R25, stop Bay5, direction 북행, date 2026-12-17 returned answer with departure time 08:30. Sources: [25b].",
+        "Notice [25a] for route R25 at Bay5, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:25\" and is in effect on 2026-12-17.",
+        "Notice [25b] for route R25 at Bay5, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:30\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "25-en",
@@ -1643,7 +1837,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R25, stop Bay5, direction 북행, date 2026-12-17 returned answer with departure time 08:30. Sources: [25b].",
+        "Notice [25a] for route R25 at Bay5, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:25\" and is in effect on 2026-12-17.",
+        "Notice [25b] for route R25 at Bay5, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:30\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "25-en-no-direction",
@@ -1683,7 +1882,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R25, stop Bay5, direction ?, date 2026-12-17 returned clarify direction with no departure time. Sources: [25a] [25b]. Reason: The traveler did not say northbound or southbound, so the checker did not choose a notice.",
+        "Notice [25a] for route R25 at Bay5, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:25\" and is in effect on 2026-12-17.",
+        "Notice [25b] for route R25 at Bay5, northbound (북행), revision 2, from 2026-12-01, says \"Departure 08:30\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "26-ko",
@@ -1718,7 +1922,11 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R26, stop Bay5, direction 북행, date 2026-12-17 returned answer with departure time 07:26. Sources: [26a].",
+        "Notice [26a] for route R26 at Bay5, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:26\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "26-en",
@@ -1753,7 +1961,11 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R26, stop Bay5, direction north, date 2026-12-17 returned answer with departure time 07:26. Sources: [26a].",
+        "Notice [26a] for route R26 at Bay5, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:26\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "27-ko",
@@ -1792,7 +2004,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R27, stop Bay5, direction 북행, date 2026-12-17 returned answer with departure time 07:27. Sources: [27a].",
+        "Notice [27a] for route R27 at Bay5, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:27\" and is in effect on 2026-12-17.",
+        "Notice [27b] for route R27 at Bay5, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:32\" and is not yet in effect on 2026-12-17."
+      ]
     },
     {
       "id": "27-en",
@@ -1831,7 +2048,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R27, stop Bay5, direction north, date 2026-12-17 returned answer with departure time 07:27. Sources: [27a].",
+        "Notice [27a] for route R27 at Bay5, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:27\" and is in effect on 2026-12-17.",
+        "Notice [27b] for route R27 at Bay5, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:32\" and is not yet in effect on 2026-12-17."
+      ]
     },
     {
       "id": "27-ko-tomorrow",
@@ -1870,7 +2092,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R27, stop Bay5, direction 북행, date 2026-12-18 returned answer with departure time 08:32. Sources: [27b].",
+        "Notice [27a] for route R27 at Bay5, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:27\" and is in effect on 2026-12-18.",
+        "Notice [27b] for route R27 at Bay5, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:32\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "27-en-tomorrow",
@@ -1909,7 +2136,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R27, stop Bay5, direction north, date 2026-12-18 returned answer with departure time 08:32. Sources: [27b].",
+        "Notice [27a] for route R27 at Bay5, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:27\" and is in effect on 2026-12-18.",
+        "Notice [27b] for route R27 at Bay5, northbound (북행), revision 2, from 2026-12-18, says \"Departure 08:32\" and is in effect on 2026-12-18."
+      ]
     },
     {
       "id": "28-ko",
@@ -1949,7 +2181,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R28, stop Bay5, direction 북행, date 2026-12-17 returned conflict with no departure time. Sources: [28a] [28b]. Reason: Notices [28a] and [28b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
+        "Notice [28a] for route R28 at Bay5, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:28\" and is in effect on 2026-12-17.",
+        "Notice [28b] for route R28 at Bay5, northbound (북행), revision 1, from 2026-12-01, says \"Departure 08:33\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "28-en",
@@ -1987,7 +2224,12 @@
         }
       },
       "flagged": [],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R28, stop Bay5, direction 북행, date 2026-12-17 returned conflict with no departure time. Sources: [28a] [28b]. Reason: Notices [28a] and [28b] are both the latest revision (1) in effect on 2026-12-17 but give different times.",
+        "Notice [28a] for route R28 at Bay5, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:28\" and is in effect on 2026-12-17.",
+        "Notice [28b] for route R28 at Bay5, northbound (북행), revision 1, from 2026-12-01, says \"Departure 08:33\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "29-ko",
@@ -2026,7 +2268,12 @@
       "flagged": [
         "faithfulness"
       ],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R29, stop Bay5, direction 북행, date 2026-12-17 returned no evidence with no departure time. Sources: [29b]. Reason: The latest notice [29b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [29a].",
+        "Notice [29a] for route R29 at Bay5, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:29\" and is in effect on 2026-12-17.",
+        "Notice [29b] for route R29 at Bay5, northbound (북행), revision 2, from 2026-12-01, says \"Departure pending\" and is in effect on 2026-12-17."
+      ]
     },
     {
       "id": "29-en",
@@ -2063,7 +2310,12 @@
         }
       },
       "flagged": [],
-      "unsupported": []
+      "unsupported": [],
+      "evidence": [
+        "check_departure for route R29, stop Bay5, direction 북행, date 2026-12-17 returned no evidence with no departure time. Sources: [29b]. Reason: The latest notice [29b] (revision 2) says \"Departure pending\", which is not a readable time; it replaces the older notice [29a].",
+        "Notice [29a] for route R29 at Bay5, northbound (북행), revision 1, from 2026-12-01, says \"출발 07:29\" and is in effect on 2026-12-17.",
+        "Notice [29b] for route R29 at Bay5, northbound (북행), revision 2, from 2026-12-01, says \"Departure pending\" and is in effect on 2026-12-17."
+      ]
     }
   ]
 }

@@ -103,7 +103,8 @@ export function scoreRow(row: SavedRow, board: Board = SYNTHETIC) {
   // The sentences hallucination_detection could not match to the evidence, so a reader can judge each one.
   const claims = hallucinationDetection({ query: row.question, response: row.reply, context: evidence(q, row.decision, board) }).claims ?? [];
   const unsupported = claims.filter((c) => !c.supported).map((c) => c.text);
-  return { id: row.id, question: row.question, reply: row.reply, decision: row.decision, ourProblems: row.problems ?? [], scores, flagged, unsupported };
+  // The evidence is saved with the scores so other evaluators (fi_evals.py) judge each reply against the same text.
+  return { id: row.id, question: row.question, reply: row.reply, decision: row.decision, ourProblems: row.problems ?? [], scores, flagged, unsupported, evidence: evidence(q, row.decision, board) };
 }
 
 type Scored = ReturnType<typeof scoreRow>;

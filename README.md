@@ -22,7 +22,7 @@ Use Node.js 22.18 or later.
 
     cd agent && npm install
     npm run replay     # five scenarios, no API key, network blocked
-    npm test           # 29 tests
+    npm test           # 30 tests
     npm run evals      # Future AGI evals on the saved replies, offline
     ANTHROPIC_API_KEY=... npm run live -- anthropic:claude-opus-5-5 test
 
@@ -73,7 +73,33 @@ The change did not help questions without a direction: replies adding "times dep
 
 ![Trace of one live run of NoticeCheck with Claude Opus 5.5](agent/traces/opus-r14-no-evidence.png)
 
-The full trace, with Omega's raw events, is in `agent/traces/opus-r14-no-evidence.json`. Sending traces to the Future AGI platform needs `FI_API_KEY` and `FI_SECRET_KEY`; these traces stay local.
+The full trace, with Omega's raw events, is in `agent/traces/opus-r14-no-evidence.json`. These traces stay local (see "Future AGI platform" below).
+
+**traceAI spans.** `npm run traceai` records one live run with Future AGI's traceAI (`@traceai/fi-core` 1.4.2) as OpenTelemetry spans named with traceAI's attributes. There is a CHAIN span for the question and an AGENT span for the Omega run. Each model call gets an LLM span with the model, token counts, messages and finish reason. `check_departure` gets a TOOL span with its arguments, the schema check and the checker's output. Our checks and the Future AGI scores are EVALUATOR spans. `@traceai/anthropic` instruments the Anthropic SDK, which Omega does not use. So an Omega `TraceSink` opens each span when Omega starts a step and closes it at the time Omega recorded. The text comes from the run's result, because Omega's events carry none. `register()` gets our own span processor, which replaces traceAI's Future AGI exporter, so the spans stay on this machine. The run below asks a question about the real notices described later, and its only HTTP requests went to api.anthropic.com.
+
+    ANTHROPIC_API_KEY=... npm run traceai -- "4호선 불암산역 오이도 방면 막차 오늘 몇 시예요?" anthropic:claude-opus-5-5 opus-l4-last-oido
+
+![traceAI spans of one live NoticeCheck run with Claude Opus 5.5](agent/traces/opus-l4-last-oido-traceai.png)
+
+The spans are in `agent/traces/opus-l4-last-oido.traceai.json`. The same spans, as an OTLP/HTTP JSON request body, are in `agent/traces/opus-l4-last-oido.otlp.json`. `npm test` replays a run with no network and checks the span tree, the attributes and the OTLP body.
+
+**ai-evaluation (Python).** `agent/fi_evals.py` scores the saved replies with three offline metrics from Future AGI's `ai-evaluation` 1.1.0: Faithfulness, HallucinationScore and ContradictionDetection. Its `LocalEvaluator` runs only string and similarity metrics locally and sends faithfulness to the hosted service, so we call the metrics directly. They check each claim with a local NLI model (`cross-encoder/nli-deberta-v3-base`, 714 MB, installed with the `nli` extra). Every socket is blocked while they run. The library does not install on Python 3.15, because its `fastuuid` dependency fails to build, so the venv uses Python 3.12.
+
+    python3.12 -m venv .venv-fi && .venv-fi/bin/pip install "ai-evaluation[nli]==1.1.0"
+    HF_HOME=.venv-fi/hf .venv-fi/bin/python -c "from transformers import pipeline; pipeline('text-classification', model='cross-encoder/nli-deberta-v3-base')"
+    .venv-fi/bin/python fi_evals.py
+
+The context is what `check_departure` returned to the model. We first passed every notice for the route and stop as separate passages, as `npm run evals` does. These metrics let a contradiction from any one passage win, so a correct 04:17 was "contradicted" by the 2025 notice that said 04:28. That happened to 18 of 30 claims in Opus's real replies and 48 of 68 in its test replies. With the tool output as the context:
+
+| ai-evaluation metric (pass at 0.5) | Opus real | Haiku real | Opus test | Haiku test |
+|---|---|---|---|---|
+| Faithfulness | 20/25 | 17/25 | 47/52 | 45/52 |
+| HallucinationScore | 23/25 | 23/25 | 51/52 | 48/52 |
+| Claims marked contradicted | 2 | 3 | 1 | 4 |
+
+We read all 10 contradicted claims. All are in Korean replies, and the NLI model was trained on English. Three are the problem noted above: a reply adding that times depend on direction (방향에 따라 달라서). The other seven are true. No English claim was marked contradicted. The English replies below 0.5 restate the traveler's own words, such as "airport limousine", which the tool output does not contain, so the model calls them neutral. Without the `nli` extra the library falls back to word overlap. That fallback marks a claim contradicted whenever it holds a number the passage lacks, such as a date, so we do not use it.
+
+**Future AGI platform.** On 2026-12-18 the hosted dashboard was on an early-access waitlist, so no trace or eval has been sent to it. With access, set `FI_API_KEY` and `FI_SECRET_KEY` and call `register()` in `traceai.ts` without `spanProcessors`; fi-core then exports the spans to Future AGI under the project `noticecheck`. `FI_BASE_URL` selects a self-hosted collector. The same keys enable `ai-evaluation`'s hosted evaluators. We have not run either path.
 
 These questions are synthetic and the notice board is fictional, so the results above do not measure real-world accuracy. The next section tests real notices.
 

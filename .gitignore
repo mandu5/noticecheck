@@ -2,3 +2,4 @@ node_modules/
 .omega/
 __pycache__/
 runs.json
+.venv-fi/
