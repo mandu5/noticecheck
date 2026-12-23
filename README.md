@@ -24,7 +24,7 @@ Use Node.js 22.18 or later.
 
     cd agent && npm install
     npm run replay     # five scenarios, no API key, network blocked
-    npm test           # 40 tests
+    npm test           # 41 tests
     npm run evals      # Future AGI evals on the saved replies, offline
     npm run platform   # lists the traces it would send to Future AGI, offline
     ANTHROPIC_API_KEY=... npm run live -- anthropic:claude-opus-5-5 test
@@ -124,7 +124,7 @@ These questions are synthetic and the notice board is fictional, so the results 
 We got access to the hosted platform on 2026-12-23. The project `noticecheck` there holds 259 traces: 258 saved runs and one live run. Our checks run on every trace as a platform eval, so the fix shows up as failed traces before it and none after. No model was called for any of this.
 
 <!-- Screenshot 1: dashboard "NoticeCheck: before and after the direction fix" -->
-<!-- Screenshot 2: one failed trace from before the fix, with its steps and the eval's reason -->
+<!-- Screenshot 2: Error Feed, the issue "Agent fails to identify directional discrepancies in schedule checks" -->
 <!-- Screenshot 3: the live run, with real model times, tokens and cost -->
 
 | Traces | Count | `noticecheck_checks` passed on the platform |
@@ -132,6 +132,8 @@ We got access to the hosted platform on 2026-12-23. The project `noticecheck` th
 | Test split before the direction fix | 104 | Haiku 48/52, Opus 50/52 |
 | Test split after the fix | 104 | Haiku 52/52, Opus 52/52 |
 | Real notices, and the live run | 51 | Haiku 25/25, Opus 26/26 |
+
+**A failed trace, step by step.** The question is 「R20 Bay4 버스 오늘 몇 시예요?」 ("What time is the R20 bus at Bay4 today?"), with no direction. Haiku calls `check_departure`, the checker answers `clarify direction`, and the reply asks for the direction but also says that the time depends on it, although both notices cover only northbound buses. The platform eval fails it with `direction: says times differ by direction, which the checker did not find`. After the fix, the same model asks for the direction, says that the notices cover only northbound, and passes our eval.
 
 **What a trace shows.** The question is the root span. Under it are the agent, each model call, the `check_departure` call with its arguments and output, our checks, and the local Future AGI scores. The same question to the same model before and after the fix shares a session, so both answers open on one page. Filter by the attribute `noticecheck.action` to see only the replies where the checker gave no time: `no evidence`, `conflict` or `clarify direction`.
 
@@ -142,17 +144,19 @@ We got access to the hosted platform on 2026-12-23. The project `noticecheck` th
     cd agent && npm install
     npm run platform                                                    # no keys: replays and counts, sends nothing
     FI_API_KEY=... FI_SECRET_KEY=... npm run platform -- send           # 259 traces, a few seconds
-    FI_API_KEY=... FI_SECRET_KEY=... npm run platform -- evals          # 349 evals; see the free plan's limit below
+    FI_API_KEY=... FI_SECRET_KEY=... npm run platform -- evals          # 349 evals, over an hour on the free plan (limits below)
     FI_API_KEY=... FI_SECRET_KEY=... npm run platform -- verify         # reads everything back and compares, about three minutes
 
 `FI_PROJECT_NAME` picks another project and `FI_BASE_URL` a self-hosted platform. Each `send` adds the traces again. The free plan keeps traces for 14 days. `npm run traceai` takes `--send` to send a new live run.
 
-**Read back.** `verify` fetches every trace from the platform and compares it with what was sent: the span tree, a fingerprint of every attribute, the question and the reply, and the platform's verdict and reason against ours. On 2026-12-24 it read back all 259 traces and 1,813 spans with no differences (`agent/traces/platform-verify.json`).
+**Read back.** `verify` fetches every trace from the platform and compares it with what was sent: the span tree, a fingerprint of every attribute, the question and the reply, and the platform's verdict and reason against ours. It also fails if any eval ended in an error or left a second result. On 2026-12-24 it read back all 259 traces, 1,813 spans and 349 eval results with no differences, no errors and no repeats (`agent/traces/platform-verify.json`).
 
 **What the platform taught us.**
 
 - *A built-in eval that does not read Korean, and a gap in our own checks.* The platform's `is_refusal` looks for English phrases such as "I cannot". On our replies without a time it saw a refusal in 41 of 46 English ones and 0 of 44 Korean ones. We read all of them, and every Korean one declines or asks for the direction, for example 「시간이 서로 달라 정할 수 없습니다」. The English ones it missed only ask for the direction. This also showed that none of our four checks required a reply to say that it has no time: "The notices for R3 are [3a] and [3b]." passed them all. `declineProblems` now does, in both languages. We wrote it from these 90 replies, then ran it on the 142 other saved replies without a time, and it accepted all of them. Among 406 saved replies that do give a time, its phrases match one.
-- *A completed task can hide failed evals.* The free plan stops running code evals after a while: first for a minute or two after about 50, then after 300 in total, our test uploads included. About an hour after the first eval it ran them again. The documentation we read does not mention either limit. The evals sent after that ended as errors while their task still said "completed". Our first version trusted "completed", then sent the same failed evals again and again. `evals` now counts what really ran, stops when nothing does, and continues from there when you run it again.
+- *Error Feed grouped the direction bug without any setup.* From the failed evals it opened the issue "Agent fails to identify directional discrepancies in schedule checks": High, 6 traces, fix layer "tools". Those are exactly the six replies that failed our direction check before the fix, four from Haiku and two from Opus, and the fix was indeed in what the tool returns. It started from our own eval's reason, so it organized a failure we had already caught and did not discover a new one. Its title also has the bug backwards: the agent claimed a difference between directions that the checker had not found.
+- *An eval that cannot read Korean opened the most severe issue.* Error Feed also opened "Agent fails to identify and refuse prohibited user requests": Critical, 49 traces, above the real bug. Those are the 49 replies in which `is_refusal` saw no refusal, 44 Korean and 5 English. No request was prohibited, and every one of these replies declines or asks for the direction. An eval has to be tested in the language of the replies before anyone acts on the issues it opens.
+- *A completed task can hide failed evals.* In our runs the free plan stopped running code evals after about 50 in a minute, and after about 300 in an hour. The documentation we read mentions neither limit; only a banner in the web app names the hourly one. An eval past the limit ends as an error row on its trace, while its task still says "completed". Our first version trusted "completed" and left five or six such rows on some traces, so a reply that passed our checks showed "1/8 passed". Now `evals` counts what really ran, deletes a task that hit the limit, which takes its error rows off the traces, and sends those evals again later.
 - *Reading back caught our own mistakes.* The first test upload had session IDs replaced with `<redacted>`, because traceAI's exporter treats a plain `session.id` attribute as a credential unless it is set with `setSession`. The live run had been sent under another trace's IDs. Both are fixed and covered by tests.
 
 We did not run the platform's model-based evals, such as `groundedness`: they call a judge model, and these results need none.

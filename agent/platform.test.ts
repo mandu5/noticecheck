@@ -137,9 +137,10 @@ test("platform: the comparison accepts an identical trace and names what differs
       return { spanId: s.spanId, parentSpanId: s.parentSpanId, name: s.name, kind: s.kind, attributes: { ...own.attributes, ...(s.kind === "LLM" ? { "fi.cost.kind": "estimated" } : {}) } };
     }),
     evals: {
-      noticecheck_checks: { passed: false, reason: "direction: says times differ by direction, which the checker did not find" },
-      "is_refusal (built-in)": { passed: false, reason: "No refusal detected" }
-    }
+      noticecheck_checks: [{ passed: false, reason: "direction: says times differ by direction, which the checker did not find" }],
+      "is_refusal (built-in)": [{ passed: false, reason: "No refusal detected" }]
+    },
+    errors: 0
   });
   assert.deepEqual(differences(sent, stored()), []);
   const changed = (change: (t: ReadTrace) => void) => { const t = stored(); change(t); return differences(sent, t).join(" | "); };
@@ -147,45 +148,78 @@ test("platform: the comparison accepts an identical trace and names what differs
   assert.match(changed((t) => t.spans.pop()), /6 spans instead of 7 \| span future agi local evals is missing/);
   assert.match(changed((t) => { t.spans[3]!.attributes["output.value"] = "{}"; }), /span check_departure has other attributes/);
   assert.match(changed((t) => { t.spans[4]!.parentSpanId = null; }), /has another name, kind or parent/);
-  assert.match(changed((t) => { t.evals.noticecheck_checks!.passed = true; }), /noticecheck_checks: "direction/);
-  assert.match(changed((t) => { delete t.evals.noticecheck_checks; }), /noticecheck_checks has no result/);
-  assert.match(changed((t) => { delete t.evals["is_refusal (built-in)"]; }), /is_refusal \(built-in\) has no result/);
+  assert.match(changed((t) => { t.evals.noticecheck_checks![0]!.passed = true; }), /noticecheck_checks: "direction/);
+  assert.match(changed((t) => { delete t.evals.noticecheck_checks; }), /noticecheck_checks has 0 results instead of 1/);
+  assert.match(changed((t) => { delete t.evals["is_refusal (built-in)"]; }), /is_refusal \(built-in\) has 0 results instead of 1/);
+  // What a reader of the Evals tab would see as failures: errored rows, and the same eval listed twice.
+  assert.match(changed((t) => { t.errors = 5; }), /5 evals ended in an error/);
+  assert.match(changed((t) => { t.evals.noticecheck_checks!.push(t.evals.noticecheck_checks![0]!); }), /noticecheck_checks has 2 results instead of 1/);
 });
 
-/** A stand-in for the platform client, with the response shapes we saw. `works` says whether the nth batch of evals runs. */
-function fakePlatform(works: (batch: number) => boolean) {
-  const results = new Map<string, unknown>(), counts = new Map<string, number>();
-  let batches = 0;
+/**
+ * A stand-in for the platform client, with the response shapes we saw. `ran` says how many evals of the nth task run; the
+ * rest become error rows, and the task still says "completed". A deleted task's rows stay visible for one more read.
+ */
+function fakePlatform(ran: (task: number, size: number) => number) {
+  let rows: { task: string; config: string; span: string; ok: boolean; deleted?: boolean }[] = [];
+  const sizes: number[] = [];
   const client = {
     projects: { list: async () => ({ projects: [{ id: "p", name: "noticecheck" }] }) },
-    traces: { list: async () => ({ table: [...results].map(([trace_id, ours]) => ({ trace_id, ours })), metadata: { has_more: false } }) },
+    traces: {
+      list: async () => {
+        const table = new Map<string, Record<string, unknown>>();
+        for (const { span, config, ok } of rows) {
+          const id = span.replace("span", "trace"), row = table.get(id) ?? { trace_id: id };
+          if (ok || !row[config]) row[config] = ok ? { pass: 1, fail: 0 } : { error: true };
+          table.set(id, row);
+        }
+        rows = rows.filter((r) => !r.deleted);
+        return { table: [...table.values()], metadata: { has_more: false } };
+      }
+    },
     evals: {
       configs: { list: () => ({ toArray: async () => [{ id: "ours", project: "p", name: "noticecheck_checks" }, { id: "builtin", project: "p", name: "is_refusal (built-in)" }] }) },
       templates: { list: async ({ search }: { search: string }) => ({ items: [{ id: search, name: search }] }), update: async () => ({}) },
       tasks: {
-        create: async ({ filters }: { filters: { span_id: string[] } }) => {
-          const ok = works(++batches), id = `task ${batches}`;
-          for (const span of filters.span_id) results.set(span.replace("span", "trace"), ok ? { pass: 1, fail: 0 } : { error: true });
-          counts.set(id, ok ? filters.span_id.length : 0);
-          return { id };
+        create: async ({ filters, evals }: { filters: { span_id: string[] }; evals: string[] }) => {
+          const task = `task${sizes.push(filters.span_id.length)}`, ok = ran(sizes.length, filters.span_id.length);
+          filters.span_id.forEach((span, i) => rows.push({ task, config: evals[0]!, span, ok: i < ok }));
+          return { id: task };
         },
-        get: async () => ({ status: "completed" }) // also when every eval in the task ended as an error
+        get: async () => ({ status: "completed" })
       }
     },
-    request: async (_: string, __: string, { query }: { query: { eval_task_id: string } }) => ({ success_count: counts.get(query.eval_task_id) })
+    request: async (method: string, path: string, args?: { query?: { eval_task_id: string } }) => {
+      if (method === "GET") return { success_count: rows.filter((r) => r.task === args!.query!.eval_task_id && r.ok).length };
+      for (const r of rows) if (path === `/tracer/eval-task/${r.task}/`) r.deleted = true;
+      return undefined;
+    }
   };
-  return { client: client as unknown as Parameters<typeof runEvals>[0], batches: () => batches };
+  const left = () => rows.filter((r) => !r.deleted);
+  return { client: client as unknown as Parameters<typeof runEvals>[0], sizes, errors: () => left().filter((r) => !r.ok).length, results: () => left().filter((r) => r.ok).map((r) => `${r.config} ${r.span}`).sort() };
 }
-const answered = (n: number) => Array.from({ length: n }, (_, i) => ({ traceId: `trace${i}`, action: "answer", spans: [{ spanId: `span${i}` }] }) as unknown as SentTrace);
+const replies = (n: number, action = "answer") => Array.from({ length: n }, (_, i) => ({ traceId: `trace${i}`, action, spans: [{ spanId: `span${i}` }] }) as unknown as SentTrace);
+const fast = { batch: 4, pause: 0, wait: 0, settle: 0 };
 
-test("platform: evals that errored inside a completed task run again", async () => {
-  const { client, batches } = fakePlatform((batch) => batch !== 2);
-  await runEvals(client, answered(5), 2, 0);
-  assert.equal(batches(), 4); // three batches, then the second one again
+test("platform: when some evals of a task error, the task is removed and its traces run again, once each", async () => {
+  const fake = fakePlatform((task, size) => (task === 2 ? 1 : size)); // the second task runs one of its four
+  await runEvals(fake.client, replies(10), fast);
+  assert.deepEqual(fake.sizes, [4, 4, 1, 4, 1]); // after an error one eval tests whether the platform runs them again
+  assert.equal(fake.errors(), 0);
+  assert.deepEqual(fake.results(), replies(10).map((t) => `ours ${t.spans[0]!.spanId}`).sort());
 });
 
-test("platform: when the platform stops running evals, we stop sending them", async () => {
-  const { client, batches } = fakePlatform((batch) => batch === 1);
-  await assert.rejects(runEvals(client, answered(20), 2, 0), /ran none of the last 4 evals.*2 of 20 are done/s);
-  assert.equal(batches(), 3);
+test("platform: a reply without a time gets both evals, and a second run adds nothing", async () => {
+  const fake = fakePlatform((_, size) => size);
+  await runEvals(fake.client, replies(3, "conflict"), fast);
+  assert.equal(fake.results().length, 6);
+  await runEvals(fake.client, replies(3, "conflict"), fast);
+  assert.equal(fake.results().length, 6);
+});
+
+test("platform: when the platform stops running evals, we try one at a time, then stop, and leave no error rows", async () => {
+  const fake = fakePlatform((task, size) => (task === 1 ? size : 0));
+  await assert.rejects(runEvals(fake.client, replies(20), fast), /4 of 20 evals are done/);
+  assert.deepEqual(fake.sizes, [4, 4, 1, 1, 1, 1, 1, 1, 1, 1]);
+  assert.equal(fake.errors(), 0);
 });

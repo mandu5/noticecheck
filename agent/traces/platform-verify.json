@@ -1,6 +1,6 @@
 {
   "project": "noticecheck",
-  "checkedAt": "2026-12-23T19:09:11.419Z",
+  "checkedAt": "2026-12-23T19:28:12.178Z",
   "traces": {
     "sent": 259,
     "readBack": 259
@@ -8,6 +8,11 @@
   "spans": {
     "sent": 1813,
     "readBack": 1813
+  },
+  "evalRows": {
+    "results": 349,
+    "repeated": 0,
+    "errors": 0
   },
   "noticecheck_checks passed": {
     "before direction fix": {

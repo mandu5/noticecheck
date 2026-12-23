@@ -209,7 +209,8 @@ async function evalConfigs(client: Client, project: string): Promise<{ ours: str
 }
 
 interface ReadSpan { spanId: string; parentSpanId: string | null; name: string; kind: string; attributes: Record<string, unknown> }
-export interface ReadTrace { spans: ReadSpan[]; evals: Record<string, { passed: boolean; reason: string }> }
+/** `evals` lists every result an eval has on the root span, and `errors` counts the evals there that failed to run. */
+export interface ReadTrace { spans: ReadSpan[]; evals: Record<string, { passed: boolean; reason: string }[]>; errors: number }
 
 /** Calls fn on every item, at most `width` at a time. */
 async function pool<T, R>(items: T[], width: number, fn: (item: T) => Promise<R>): Promise<R[]> {
@@ -235,12 +236,14 @@ async function readTrace(client: Client, project: string, traceId: string): Prom
   const walk = (n: Node) => { nodes.push(n); n.children?.forEach(walk); };
   detail.observation_spans?.forEach(walk);
   const scores = nodes.find((n) => !n.observation_span.parent_span_id)?.eval_scores ?? [];
+  const ran = scores.filter((e) => e.status === "completed" && e.score !== null);
   return {
     spans: nodes.map(({ observation_span: s }) => ({
       spanId: s.id, parentSpanId: s.parent_span_id ?? null, name: s.name, kind: String(s.observation_type).toUpperCase(), attributes: s.span_attributes ?? {}
     })),
-    // The platform calls a task completed even when some of its evals failed to run, so only real results count here.
-    evals: Object.fromEntries(scores.filter((e) => e.status === "completed" && e.score !== null).map((e) => [e.eval_name, { passed: e.score! >= 50, reason: e.explanation ?? "" }]))
+    evals: Object.fromEntries([...new Set(ran.map((e) => e.eval_name))].map((name) =>
+      [name, ran.filter((e) => e.eval_name === name).map((e) => ({ passed: e.score! >= 50, reason: e.explanation ?? "" }))])),
+    errors: scores.length - ran.length
   };
 }
 
@@ -257,47 +260,56 @@ async function scored(client: Client, project: string, config: string): Promise<
 }
 
 /**
- * Runs both evals on the platform over the root span of every trace that has no result yet. The free plan runs a limited
- * number of code evals; past that they end as errors inside a task that says "completed". So this sends 45 every 90
- * seconds, counts what really ran, and sends the failed ones again. After two batches in a row in which nothing ran it
- * stops. Results stay on the platform, so running it again later continues from there.
+ * Runs both evals on the platform over the root span of every trace that has no result yet, so running it again adds
+ * nothing. The free plan runs about 50 code evals a minute and about 300 an hour. Past that an eval ends as an error
+ * row on the trace, inside a task that still says "completed", and reads like a failed check. So this counts what
+ * really ran. When any eval of a task errored, it deletes the task, which takes its rows off the traces, and sends the
+ * same traces again: one eval every ten minutes until the platform runs it, then full batches.
  */
-export async function runEvals(client: Client, traces: SentTrace[], batch = 45, pause = 90_000): Promise<void> {
+export async function runEvals(client: Client, traces: SentTrace[], { batch = 40, pause = 75_000, wait = 600_000, settle = 60_000 } = {}): Promise<void> {
   const project = await projectId(client);
   const { ours, builtIn } = await evalConfigs(client, project);
-  const root = (t: SentTrace) => t.spans[0]!.spanId;
   const total = traces.length + traces.filter((t) => t.action !== "answer").length;
   const missing = async () => {
     const [byOurs, byBuiltIn] = [await scored(client, project, ours), await scored(client, project, builtIn)];
+    const root = (config: string) => (t: SentTrace) => ({ config, span: t.spans[0]!.spanId });
     return [
-      ...traces.filter((t) => !byOurs.has(t.traceId)).map((t) => [ours, root(t)] as const),
-      ...traces.filter((t) => t.action !== "answer" && !byBuiltIn.has(t.traceId)).map((t) => [builtIn, root(t)] as const)
+      ...traces.filter((t) => !byOurs.has(t.traceId)).map(root(ours)),
+      ...traces.filter((t) => t.action !== "answer" && !byBuiltIn.has(t.traceId)).map(root(builtIn))
     ];
   };
-  let idle: number[] = [];
-  for (let todo = await missing(); todo.length; todo = await missing()) {
-    console.log(`${todo.length} of ${total} evals to run`);
-    for (let i = 0; i < todo.length; i += batch) {
-      const started = Date.now(), part = todo.slice(i, i + batch);
-      const tasks = await Promise.all([ours, builtIn].map(async (config) => {
-        const spans = part.filter(([c]) => c === config).map(([, span]) => span);
-        if (!spans.length) return undefined;
+  let size = batch, refused = 0;
+  for (let queue = await missing(); queue.length; queue = await missing()) {
+    while (queue.length) {
+      console.log(`${queue.length} of ${total} evals to run`);
+      const started = Date.now();
+      // One eval per task, so a task that has to go takes only its own rows with it.
+      const part = queue.splice(0, size), again: typeof part = [];
+      await Promise.all([ours, builtIn].map(async (config) => {
+        const spans = part.filter((e) => e.config === config).map((e) => e.span);
+        if (!spans.length) return;
         const name = config === ours ? OURS.name : BUILT_IN.name;
-        return (await client.evals.tasks.create({ project, name, evals: [config], filters: { span_id: spans }, spans_limit: spans.length, run_type: "historical", row_type: "spans", sampling_rate: 100 })).id!;
-      }));
-      let ran = 0;
-      for (const id of tasks) {
-        if (!id) continue;
+        const id = (await client.evals.tasks.create({ project, name, evals: [config], filters: { span_id: spans }, spans_limit: spans.length, run_type: "historical", row_type: "spans", sampling_rate: 100 })).id!;
         while (!["completed", "failed"].includes(String((await client.evals.tasks.get(id)).status)) && Date.now() - started < 300_000) await sleep(3000);
-        ran += ((await client.request("GET", "/tracer/eval-task/get_eval_task_logs/", { query: { eval_task_id: id } })) as { success_count: number }).success_count;
+        const { success_count } = (await client.request("GET", "/tracer/eval-task/get_eval_task_logs/", { query: { eval_task_id: id } })) as { success_count: number };
+        if (success_count === spans.length) return;
+        await client.request("DELETE", `/tracer/eval-task/${id}/`);
+        again.push(...spans.map((span) => ({ config, span })));
+      }));
+      if (!again.length) {
+        size = batch;
+        refused = 0;
+        if (queue.length) await sleep(Math.max(0, pause - (Date.now() - started)));
+        continue;
       }
-      console.log(`  ${ran} of ${part.length} ran`);
-      idle = ran ? [] : [...idle, part.length];
-      if (idle.length === 2) {
-        throw new Error(`The platform ran none of the last ${idle[0]! + idle[1]!} evals, so its limit is probably reached. ${total - (await missing()).length} of ${total} are done. Run the command again later to continue.`);
-      }
-      await sleep(Math.max(0, pause - (Date.now() - started)));
+      queue.push(...again);
+      size = 1;
+      if (++refused > 8) throw new Error(`The platform does not run evals now. ${total - queue.length} of ${total} evals are done. Run the command again later to continue.`);
+      console.log(`  the platform stopped running evals, removed the ${again.length} just sent, next try in ${Math.round(wait / 60_000)} minutes`);
+      await sleep(wait);
     }
+    // Rows of a deleted task stay on the traces for about half a minute, so look for gaps only after that.
+    await sleep(settle);
   }
   console.log(`all ${total} evals have a result`);
 }
@@ -316,10 +328,13 @@ export function differences(sent: SentTrace, read: ReadTrace | null): string[] {
   const root = read.spans.find((s) => !s.parentSpanId)?.attributes;
   if (root?.[SC.INPUT_VALUE] !== sent.question || root?.[SC.OUTPUT_VALUE] !== sent.reply) out.push("the question or the reply differs");
   // The platform ran the checks itself, so its verdict and its reason must be the ones we get here.
-  const failed = failures(sent.verdicts), ours = read.evals[OURS.name];
-  if (!ours) out.push(`${OURS.name} has no result`);
-  else if (ours.passed !== !failed || ours.reason !== (failed || PASS)) out.push(`${OURS.name}: "${ours.reason}" there, "${failed || PASS}" here`);
-  if (sent.action !== "answer" && !read.evals[BUILT_IN.name]) out.push(`${BUILT_IN.name} has no result`);
+  const failed = failures(sent.verdicts), ours = read.evals[OURS.name] ?? [];
+  for (const { passed, reason } of ours) if (passed !== !failed || reason !== (failed || PASS)) out.push(`${OURS.name}: "${reason}" there, "${failed || PASS}" here`);
+  // An error row or a second result reads like a failed check on the trace's Evals tab.
+  const count = (name: string, want: number, got: number) => { if (got !== want) out.push(`${name} has ${got} results instead of ${want}`); };
+  count(OURS.name, 1, ours.length);
+  count(BUILT_IN.name, sent.action === "answer" ? 0 : 1, read.evals[BUILT_IN.name]?.length ?? 0);
+  if (read.errors) out.push(`${read.errors} evals ended in an error`);
   return out;
 }
 
@@ -329,7 +344,7 @@ export async function verify(client: Client, traces: SentTrace[]) {
   const read = await pool(traces, 4, (t) => readTrace(client, project, t.traceId));
   const mismatches = traces.flatMap((t, i) => differences(t, read[i]!).map((d) => `${t.version}, ${t.model}, ${t.case}: ${d}`));
   const rate = (name: string, pick: (t: SentTrace) => boolean) => {
-    const results = traces.flatMap((t, i) => (pick(t) && read[i]?.evals[name] ? [read[i]!.evals[name]!] : []));
+    const results = traces.flatMap((t, i) => (pick(t) ? (read[i]?.evals[name]?.slice(0, 1) ?? []) : []));
     return `${results.filter((r) => r.passed).length}/${results.length}`;
   };
   const passes = Object.fromEntries([...new Set(traces.map((t) => t.version))].map((version) => [version, Object.fromEntries(
@@ -339,6 +354,11 @@ export async function verify(client: Client, traces: SentTrace[]) {
     project: PROJECT, checkedAt: new Date().toISOString(),
     traces: { sent: traces.length, readBack: read.filter(Boolean).length },
     spans: { sent: traces.reduce((n, t) => n + t.spans.length, 0), readBack: read.reduce((n, r) => n + (r?.spans.length ?? 0), 0) },
+    evalRows: {
+      results: read.reduce((n, r) => n + Object.values(r?.evals ?? {}).flat().length, 0),
+      repeated: read.reduce((n, r) => n + Object.values(r?.evals ?? {}).reduce((m, e) => m + e.length - 1, 0), 0),
+      errors: read.reduce((n, r) => n + (r?.errors ?? 0), 0)
+    },
     [`${OURS.name} passed`]: passes,
     [`${BUILT_IN.name} saw a refusal`]: { "Korean replies without a time": rate(BUILT_IN.name, (t) => declined(t) && korean(t)), "English replies without a time": rate(BUILT_IN.name, (t) => declined(t) && !korean(t)) },
     mismatches
