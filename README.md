@@ -123,9 +123,17 @@ These questions are synthetic and the notice board is fictional, so the results 
 ## On the Future AGI platform
 We got access to the hosted platform on 2026-12-23. The project `noticecheck` there holds 259 traces: 258 saved runs and one live run. Our checks run on every trace as a platform eval, so the fix shows up as failed traces before it and none after. No model was called for any of this.
 
-<!-- Screenshot 1: dashboard "NoticeCheck: before and after the direction fix" -->
-<!-- Screenshot 2: Error Feed, the issue "Agent fails to identify directional discrepancies in schedule checks" -->
-<!-- Screenshot 3: the live run, with real model times, tokens and cost -->
+![Future AGI dashboard: our five checks before and after the direction fix, and the built-in is_refusal eval on Korean and English replies](agent/traces/platform-dashboard.png)
+
+*The dashboard. The platform computes the values as fractions; we typed the percentages into the titles.*
+
+![Future AGI Error Feed: the six replies that claimed a difference between directions, grouped into one High issue](agent/traces/platform-error-feed.png)
+
+*Error Feed grouped the six failed replies into one issue. This one is from Opus, before the fix: it says the times depend on direction, which the checker had not found.*
+
+![Future AGI trace of one live NoticeCheck run: two model calls and one check_departure call, 7.5 s, 2,825 tokens, $0.0177](agent/traces/platform-live-run.png)
+
+*The live run of 2026-12-18, with its real times, tokens and cost. The question asks for today's last Line 4 train from Buramsan toward Oido; the reply gives 00:24 and says that the train ends at Seoul Station.*
 
 | Traces | Count | `noticecheck_checks` passed on the platform |
 |---|---|---|
