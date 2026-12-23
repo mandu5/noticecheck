@@ -264,7 +264,8 @@ async function scored(client: Client, project: string, config: string): Promise<
  * nothing. The free plan runs about 50 code evals a minute and about 300 an hour. Past that an eval ends as an error
  * row on the trace, inside a task that still says "completed", and reads like a failed check. So this counts what
  * really ran. When any eval of a task errored, it deletes the task, which takes its rows off the traces, and sends the
- * same traces again: one eval every ten minutes until the platform runs it, then full batches.
+ * same traces again: one eval every ten minutes until the platform runs it, then twice as many each time, up to half
+ * the batch that errored.
  */
 export async function runEvals(client: Client, traces: SentTrace[], { batch = 40, pause = 75_000, wait = 600_000, settle = 60_000 } = {}): Promise<void> {
   const project = await projectId(client);
@@ -278,7 +279,7 @@ export async function runEvals(client: Client, traces: SentTrace[], { batch = 40
       ...traces.filter((t) => t.action !== "answer" && !byBuiltIn.has(t.traceId)).map(root(builtIn))
     ];
   };
-  let size = batch, refused = 0;
+  let size = batch, most = batch, refused = 0;
   for (let queue = await missing(); queue.length; queue = await missing()) {
     while (queue.length) {
       console.log(`${queue.length} of ${total} evals to run`);
@@ -297,12 +298,14 @@ export async function runEvals(client: Client, traces: SentTrace[], { batch = 40
         again.push(...spans.map((span) => ({ config, span })));
       }));
       if (!again.length) {
-        size = batch;
+        size = Math.min(size * 2, most);
         refused = 0;
         if (queue.length) await sleep(Math.max(0, pause - (Date.now() - started)));
         continue;
       }
       queue.push(...again);
+      // A single eval that errors says the platform is closed. A larger batch may itself be over the limit.
+      if (part.length > 1) most = Math.floor(part.length / 2);
       size = 1;
       if (++refused > 8) throw new Error(`The platform does not run evals now. ${total - queue.length} of ${total} evals are done. Run the command again later to continue.`);
       console.log(`  the platform stopped running evals, removed the ${again.length} just sent, next try in ${Math.round(wait / 60_000)} minutes`);

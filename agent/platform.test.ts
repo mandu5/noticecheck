@@ -204,9 +204,18 @@ const fast = { batch: 4, pause: 0, wait: 0, settle: 0 };
 test("platform: when some evals of a task error, the task is removed and its traces run again, once each", async () => {
   const fake = fakePlatform((task, size) => (task === 2 ? 1 : size)); // the second task runs one of its four
   await runEvals(fake.client, replies(10), fast);
-  assert.deepEqual(fake.sizes, [4, 4, 1, 4, 1]); // after an error one eval tests whether the platform runs them again
+  assert.deepEqual(fake.sizes, [4, 4, 1, 2, 2, 1]); // after an error one eval tests whether the platform runs them again
   assert.equal(fake.errors(), 0);
   assert.deepEqual(fake.results(), replies(10).map((t) => `ours ${t.spans[0]!.spanId}`).sort());
+});
+
+// On the real platform, batches of 70 hit the per-minute limit every time and only the single evals between them got through.
+test("platform: a batch over the limit is not sent at that size again", async () => {
+  const fake = fakePlatform((_, size) => Math.min(size, 5));
+  await runEvals(fake.client, replies(40), { ...fast, batch: 16 });
+  assert.deepEqual(fake.sizes, [16, 1, 2, 4, 8, 1, 2, 4, 4, 4, 4, 4, 4, 4, 2]);
+  assert.equal(fake.errors(), 0);
+  assert.equal(fake.results().length, 40);
 });
 
 test("platform: a reply without a time gets both evals, and a second run adds nothing", async () => {
