@@ -100,7 +100,7 @@ The full trace, with Omega's raw events, is in `agent/traces/opus-r14-no-evidenc
 
 ![traceAI spans of one live NoticeCheck run with Claude Opus 5.5](agent/traces/opus-l4-last-oido-traceai.png)
 
-The spans are in `agent/traces/opus-l4-last-oido.traceai.json`. The same spans, as an OTLP/HTTP JSON request body, are in `agent/traces/opus-l4-last-oido.otlp.json`. `npm test` replays a run with no network and checks the span tree, the attributes and the OTLP body.
+The spans are in `agent/traces/opus-l4-last-oido.traceai.json`. The same spans, as an OTLP/HTTP JSON request body, are in `agent/traces/opus-l4-last-oido.otlp.json`. `npm test` replays a run with no network and checks the span tree, the attributes and the OTLP body. This run was recorded before we added the direction check and the check that a reply without a time says so, so its output names three checks. Its reply passes all five.
 
 **ai-evaluation (Python).** `agent/fi_evals.py` scores the saved replies with three offline metrics from Future AGI's `ai-evaluation` 1.1.0: Faithfulness, HallucinationScore and ContradictionDetection. Its `LocalEvaluator` runs only string and similarity metrics locally and sends faithfulness to the hosted service, so we call the metrics directly. They check each claim with a local NLI model (`cross-encoder/nli-deberta-v3-base`, 714 MB, installed with the `nli` extra). Every socket is blocked while they run. The library does not install on Python 3.15, because its `fastuuid` dependency fails to build, so the venv uses Python 3.12.
 
