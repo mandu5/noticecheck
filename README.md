@@ -2,6 +2,8 @@
 
 A traveler sees two departure times. Which one applies today? NoticeCheck compares route, stop, direction, effective dates and revision numbers, then returns a time with its source IDs or explains why it cannot choose.
 
+The test and real-notice runs below are also traces with eval results on the Future AGI platform: see [On the Future AGI platform](#on-the-future-agi-platform).
+
 ## Try it locally
 Use Python 3.10 or later. No packages, credentials or network access are required.
 
@@ -16,14 +18,15 @@ Use ROUTE STOP DIRECTION YYYY-MM-DD with single-token route and stop identifiers
 The evaluator regenerates demo.json and writes runs.json. It compares a last-notice baseline with deterministic rules on 30 synthetic notice pairs in two direction languages. The test split uses 20 pairs with the same five templates as development. These checks do not measure real-world accuracy. This prototype has no live transit feed.
 
 ## Omega agent
-`agent/` wraps the checker in a [Future AGI Omega](https://github.com/future-agi/omega) agent (`@future-agi/omega-core` 1.4.2). The model reads a traveler's question in Korean or English and calls one tool, `check_departure`. Omega validates the call against the tool's JSON Schema, and the tool runs `notice.py`. The time and the notice IDs therefore come from the rules, not the model. When the checker gives no time, the tool also returns the checker's reason, built from its own trace. When it asks for the direction, the reason says which directions the notices cover and whether their times differ, without the times. Four checks then read the reply. `groundingProblems` checks that it repeats the checked time, cites every source ID and states no time when the checker declined. `languageProblems` checks that a Korean question gets a Korean reply and an English question an English one. `formatProblems` rejects internal markup and stray characters. `directionProblems` flags a reply that says times differ by direction unless the checker found that they do.
+`agent/` wraps the checker in a [Future AGI Omega](https://github.com/future-agi/omega) agent (`@future-agi/omega-core` 1.4.2). The model reads a traveler's question in Korean or English and calls one tool, `check_departure`. Omega validates the call against the tool's JSON Schema, and the tool runs `notice.py`. The time and the notice IDs therefore come from the rules, not the model. When the checker gives no time, the tool also returns the checker's reason, built from its own trace. When it asks for the direction, the reason says which directions the notices cover and whether their times differ, without the times. Five checks (`agent/checks.ts`) then read the reply. `groundingProblems` checks that it repeats the checked time, cites every source ID and states no time when the checker declined. `languageProblems` checks that a Korean question gets a Korean reply and an English question an English one. `formatProblems` rejects internal markup and stray characters. `directionProblems` flags a reply that says times differ by direction unless the checker found that they do. `declineProblems` checks that a reply without a time says it cannot give one, or asks for the direction.
 
 Use Node.js 22.18 or later.
 
     cd agent && npm install
     npm run replay     # five scenarios, no API key, network blocked
-    npm test           # 32 tests
+    npm test           # 40 tests
     npm run evals      # Future AGI evals on the saved replies, offline
+    npm run platform   # lists the traces it would send to Future AGI, offline
     ANTHROPIC_API_KEY=... npm run live -- anthropic:claude-opus-5-5 test
 
 The replay mode serves recorded model replies in Anthropic's Messages wire format to Omega's real provider code, with Omega's network guard installed. The tool call, schema validation and checker run are live in every scenario, and each test asserts that the checker's real output reached the second model request. The tests also show that the grounding check flags a reply that invents a time or picks the stale notice, that Omega rejects a call with a direction outside the schema so the model can retry, and that the language and format checks flag the bad replies we saw in live runs. The eval and trace scripts have offline tests too.
@@ -31,14 +34,14 @@ The replay mode serves recorded model replies in Anthropic's Messages wire forma
 To ask one question, run `npm run ask -- "R2 Bay0 북행 버스 오늘 몇 시?" anthropic:claude-opus-5-5` with that vendor's key set. The agent sets `providerDefaults: false` so no billed provider extras are turned on.
 
 ## Live results
-`npm run live` asks a real model 52 questions from the test split (pairs 10-29). Each pair gets a Korean and an English question about today. Four pairs also get questions about tomorrow, when the newer notice takes effect, and four questions give no direction. A run counts as correct only when the model called `check_departure` with the right route, stop, direction and date, the checker's decision matches the expected one, and the reply passes all four checks. Prompt changes were made on the dev split (pairs 0-9, 26 questions), never on the test split.
+`npm run live` asks a real model 52 questions from the test split (pairs 10-29). Each pair gets a Korean and an English question about today. Four pairs also get questions about tomorrow, when the newer notice takes effect, and four questions give no direction. A run counts as correct only when the model called `check_departure` with the right route, stop, direction and date, the checker's decision matches the expected one, and the reply passes all five checks. Prompt changes were made on the dev split (pairs 0-9, 26 questions), never on the test split.
 
-| Model | Correct | Right query | Grounded | Right language | Clean format | No unsupported direction claim |
-|---|---|---|---|---|---|---|
-| Claude Opus 5.5 | 52/52 | 52/52 | 52/52 | 52/52 | 52/52 | 52/52 |
-| Claude Haiku 5.5 | 52/52 | 52/52 | 52/52 | 52/52 | 52/52 | 52/52 |
+| Model | Correct | Right query | Grounded | Right language | Clean format | No unsupported direction claim | Declines clearly |
+|---|---|---|---|---|---|---|---|
+| Claude Opus 5.5 | 52/52 | 52/52 | 52/52 | 52/52 | 52/52 | 52/52 | 52/52 |
+| Claude Haiku 5.5 | 52/52 | 52/52 | 52/52 | 52/52 | 52/52 | 52/52 | 52/52 |
 
-These runs were measured on 2026-12-18 after both fixes described below. The runs before the direction fix are in `agent/live-results/before-direction/`, and the runs before the reason fix are in `agent/live-results/before-reason/` (Opus 52/52, Haiku 51/52 then). Each question took two model calls, about 1,950 input and 200 output tokens. Every reply is saved in `agent/live-results/`, and `npm run live -- --rescore <file>` re-applies the current checks to saved replies without calling the model.
+These runs were measured on 2026-12-18 after both fixes described below. The last column was added on 2026-12-24 and scored on the same saved replies. The runs before the direction fix are in `agent/live-results/before-direction/`, and the runs before the reason fix are in `agent/live-results/before-reason/` (Opus 52/52, Haiku 51/52 then). Each question took two model calls, about 1,950 input and 200 output tokens. Every reply is saved in `agent/live-results/`, and `npm run live -- --rescore <file>` re-applies the current checks to saved replies without calling the model.
 
 We read every reply, not only the scores. On the dev split this showed Haiku answering three Korean questions in English and one English question twice in both languages, and Opus once putting internal control text before its answer. The prompt now asks for one reply in the traveler's language with no tags, and the language and format checks were added for these cases. Before the fix, Haiku also put a stray token ("ló") before one test reply, which the format check catches. These changes came from reading replies; the reason fix below came from a Future AGI eval. Replies to questions with no direction also used to add that times depend on direction, which no notice said; a check and a fix for that are described below. In the runs before it, one Opus reply also put [29b] next to "the older notice", although 29b is the newer one; the latest runs have no such reply.
 
@@ -89,9 +92,9 @@ After the fix the synthetic replies say the notices cover only northbound, and a
 
 ![Trace of one live run of NoticeCheck with Claude Opus 5.5](agent/traces/opus-r14-no-evidence.png)
 
-The full trace, with Omega's raw events, is in `agent/traces/opus-r14-no-evidence.json`. These traces stay local (see "Future AGI platform" below).
+The full trace, with Omega's raw events, is in `agent/traces/opus-r14-no-evidence.json`. This script never sends anything; "On the Future AGI platform" below does.
 
-**traceAI spans.** `npm run traceai` records one live run with Future AGI's traceAI (`@traceai/fi-core` 1.4.2) as OpenTelemetry spans named with traceAI's attributes. There is a CHAIN span for the question and an AGENT span for the Omega run. Each model call gets an LLM span with the model, token counts, messages and finish reason. `check_departure` gets a TOOL span with its arguments, the schema check and the checker's output. Our checks and the Future AGI scores are EVALUATOR spans. `@traceai/anthropic` instruments the Anthropic SDK, which Omega does not use. So an Omega `TraceSink` opens each span when Omega starts a step and closes it at the time Omega recorded. The text comes from the run's result, because Omega's events carry none. `register()` gets our own span processor, which replaces traceAI's Future AGI exporter, so the spans stay on this machine. The run below asks a question about the real notices described later, and its only HTTP requests went to api.anthropic.com.
+**traceAI spans.** `npm run traceai` records one live run with Future AGI's traceAI (`@traceai/fi-core` 1.4.2) as OpenTelemetry spans named with traceAI's attributes. There is a CHAIN span for the question and an AGENT span for the Omega run. Each model call gets an LLM span with the model, token counts, messages and finish reason. `check_departure` gets a TOOL span with its arguments, the schema check and the checker's output. Our checks and the Future AGI scores are EVALUATOR spans. `@traceai/anthropic` instruments the Anthropic SDK, which Omega does not use. So an Omega `TraceSink` opens each span when Omega starts a step and closes it when Omega reports the end of that step. The text comes from the run's result, because Omega's events carry none. `register()` gets our own span processor, which replaces traceAI's Future AGI exporter, so the spans stay on this machine unless you add `--send`. The run below asks a question about the real notices described later, and its only HTTP requests went to api.anthropic.com.
 
     ANTHROPIC_API_KEY=... npm run traceai -- "4호선 불암산역 오이도 방면 막차 오늘 몇 시예요?" anthropic:claude-opus-5-5 opus-l4-last-oido
 
@@ -115,9 +118,44 @@ The context is what `check_departure` returned to the model. We first passed eve
 
 We read all 10 contradicted claims, and all are true. Eight are in Korean replies, and the NLI model was trained on English. The two English ones say a Line 4 train runs all the way to Jinjeop and that the Line 4 notice takes effect on December 7, which the tool output says in other words. Before the direction fix, 3 of the 10 contradicted claims were replies adding that times depend on direction. The English replies below 0.5 restate the traveler's own words, such as "airport limousine", which the tool output does not contain, so the model calls them neutral. Without the `nli` extra the library falls back to word overlap. That fallback marks a claim contradicted whenever it holds a number the passage lacks, such as a date, so we do not use it.
 
-**Future AGI platform.** On 2026-12-18 the hosted dashboard was on an early-access waitlist, so no trace or eval has been sent to it. With access, set `FI_API_KEY` and `FI_SECRET_KEY` and call `register()` in `traceai.ts` without `spanProcessors`; fi-core then exports the spans to Future AGI under the project `noticecheck`. `FI_BASE_URL` selects a self-hosted collector. The same keys enable `ai-evaluation`'s hosted evaluators. We have not run either path.
+These questions are synthetic and the notice board is fictional, so the results above do not measure real-world accuracy. "Real notices" below tests real ones.
 
-These questions are synthetic and the notice board is fictional, so the results above do not measure real-world accuracy. The next section tests real notices.
+## On the Future AGI platform
+We got access to the hosted platform on 2026-12-23. The project `noticecheck` there holds 259 traces: 258 saved runs and one live run. Our checks run on every trace as a platform eval, so the fix shows up as failed traces before it and none after. No model was called for any of this.
+
+<!-- Screenshot 1: dashboard "NoticeCheck: before and after the direction fix" -->
+<!-- Screenshot 2: one failed trace from before the fix, with its steps and the eval's reason -->
+<!-- Screenshot 3: the live run, with real model times, tokens and cost -->
+
+| Traces | Count | `noticecheck_checks` passed on the platform |
+|---|---|---|
+| Test split before the direction fix | 104 | Haiku 48/52, Opus 50/52 |
+| Test split after the fix | 104 | Haiku 52/52, Opus 52/52 |
+| Real notices, and the live run | 51 | Haiku 25/25, Opus 26/26 |
+
+**What a trace shows.** The question is the root span. Under it are the agent, each model call, the `check_departure` call with its arguments and output, our checks, and the local Future AGI scores. The same question to the same model before and after the fix shares a session, so both answers open on one page. Filter by the attribute `noticecheck.action` to see only the replies where the checker gave no time: `no evidence`, `conflict` or `clarify direction`.
+
+**What is replayed and what is live.** A saved run has the question, the tool call, the reply and the token totals, but no step times. So `agent/platform.ts` replays it: Omega runs again with the saved tool call and reply in place of a model, and the checker and the checks really run. Every span of a replay carries `noticecheck.run = replay of a saved run`. Its times are the replay's own, a few milliseconds per model call, and say nothing about model speed. Model spans of a replay have no token counts; the saved totals are on the root span. The runs before the fix show the tool output of that time, which we compared with the old commit's code for all 104. The live run is the Line 4 question above, with the times, tokens and cost of 2026-12-18.
+
+**Send it to your own project.** Create keys in the platform, then:
+
+    cd agent && npm install
+    npm run platform                                                    # no keys: replays and counts, sends nothing
+    FI_API_KEY=... FI_SECRET_KEY=... npm run platform -- send           # 259 traces, a few seconds
+    FI_API_KEY=... FI_SECRET_KEY=... npm run platform -- evals          # 349 evals; see the free plan's limit below
+    FI_API_KEY=... FI_SECRET_KEY=... npm run platform -- verify         # reads everything back and compares, about three minutes
+
+`FI_PROJECT_NAME` picks another project and `FI_BASE_URL` a self-hosted platform. Each `send` adds the traces again. The free plan keeps traces for 14 days. `npm run traceai` takes `--send` to send a new live run.
+
+**Read back.** `verify` fetches every trace from the platform and compares it with what was sent: the span tree, a fingerprint of every attribute, the question and the reply, and the platform's verdict and reason against ours. On 2026-12-24 it read back all 259 traces and 1,813 spans with no differences (`agent/traces/platform-verify.json`).
+
+**What the platform taught us.**
+
+- *A built-in eval that does not read Korean, and a gap in our own checks.* The platform's `is_refusal` looks for English phrases such as "I cannot". On our replies without a time it saw a refusal in 41 of 46 English ones and 0 of 44 Korean ones. We read all of them, and every Korean one declines or asks for the direction, for example 「시간이 서로 달라 정할 수 없습니다」. The English ones it missed only ask for the direction. This also showed that none of our four checks required a reply to say that it has no time: "The notices for R3 are [3a] and [3b]." passed them all. `declineProblems` now does, in both languages. We wrote it from these 90 replies, then ran it on the 142 other saved replies without a time, and it accepted all of them. Among 406 saved replies that do give a time, its phrases match one.
+- *A completed task can hide failed evals.* The free plan stops running code evals after a while: first for a minute or two after about 50, then after 300 in total, our test uploads included. About an hour after the first eval it ran them again. The documentation we read does not mention either limit. The evals sent after that ended as errors while their task still said "completed". Our first version trusted "completed", then sent the same failed evals again and again. `evals` now counts what really ran, stops when nothing does, and continues from there when you run it again.
+- *Reading back caught our own mistakes.* The first test upload had session IDs replaced with `<redacted>`, because traceAI's exporter treats a plain `session.id` attribute as a credential unless it is set with `setSession`. The live run had been sent under another trace's IDs. Both are fixed and covered by tests.
+
+We did not run the platform's model-based evals, such as `groundedness`: they call a judge model, and these results need none.
 
 ## Real notices
 `agent/real/board.json` holds 35 first and last departures from eight official notice pages, fetched on 2026-12-18. `agent/real/questions.json` asks 25 questions about them (12 Korean, 13 English), with answers we derived by hand from the notices. `npm test` checks that the checker gives every one of those answers.

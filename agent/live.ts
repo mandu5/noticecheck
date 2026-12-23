@@ -1,6 +1,6 @@
 // Asks a live model natural-language questions about the fictional notice board and scores every run against the
 // deterministic checker. A run is correct when the model called check_departure with the right query, so the
-// checker's decision matches the expected one, and the reply passes groundingProblems(), languageProblems() and formatProblems().
+// checker's decision matches the expected one, and the reply passes the five checks in checks.ts.
 //
 //   ANTHROPIC_API_KEY=... npm run live -- anthropic:claude-opus-5-5 test
 //
@@ -10,7 +10,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ask, canonical, checkDeparture, directionProblems, formatProblems, groundingProblems, languageProblems, REAL, SYNTHETIC, type Board } from "./agent.ts";
+import { ask, canonical, checkDeparture, declineProblems, directionProblems, formatProblems, groundingProblems, languageProblems, REAL, SYNTHETIC, type Board } from "./agent.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const TODAY = "2026-12-17";
@@ -82,7 +82,7 @@ async function runCase(c: Case, model: string) {
   const want = c.expected ?? checkDeparture(c.query.route, c.query.stop, c.query.direction, c.query.date);
   const expected = { action: want.action, time: want.time, sources: want.sources };
   try {
-    const { result, decision, grounding, language, format, direction, problems } = await ask(c.question, model, today, undefined, board);
+    const { result, decision, grounding, language, format, direction, decline, problems } = await ask(c.question, model, today, undefined, board);
     const calls = result.messages.flatMap((m) => m.toolCalls ?? []).filter((t) => t.name === "check_departure");
     const lastCall = calls.at(-1)?.arguments as Record<string, unknown> | undefined;
     const got = decision ? { action: decision.action, time: decision.time, sources: decision.sources } : null;
@@ -91,7 +91,7 @@ async function runCase(c: Case, model: string) {
       id: c.id, kind: c.kind, question: c.question, expectedQuery: c.query, expected,
       calls: calls.map((t) => t.arguments), queryOk: sameQuery(lastCall, c.query, board), decision: got, decisionOk,
       reply: typeof result.content === "string" ? result.content : JSON.stringify(result.content),
-      grounding, language, format, direction, problems, correct: decisionOk && problems.length === 0,
+      grounding, language, format, direction, decline, problems, correct: decisionOk && problems.length === 0,
       usage: { input: result.usage?.inputTokens ?? 0, output: result.usage?.outputTokens ?? 0 }
     };
   } catch (error) {
@@ -115,6 +115,7 @@ function summarize(model: string, split: string, rows: Row[]) {
     rightLanguage: count((r) => "language" in r && r.language.length === 0),
     cleanFormat: count((r) => "format" in r && r.format.length === 0),
     noDirectionClaim: count((r) => "direction" in r && r.direction.length === 0),
+    declinesClearly: count((r) => "decline" in r && r.decline.length === 0),
     errors: count((r) => "error" in r), byKind,
     tokens: { input: rows.reduce((s, r) => s + r.usage.input, 0), output: rows.reduce((s, r) => s + r.usage.output, 0) }
   };
@@ -132,8 +133,9 @@ function rescore(file: string) {
     // The per-direction decisions come from the checker, run again on the saved call.
     const call = r.calls.at(-1) as Query | undefined;
     const direction = call ? directionProblems(r.reply, checkDeparture(call.route, call.stop, call.direction, call.date, call.trip ?? undefined, board, call.toward)) : [];
-    const problems = [...grounding, ...language, ...format, ...direction];
-    return { ...r, grounding, language, format, direction, problems, correct: r.decisionOk && problems.length === 0 };
+    const decline = r.decision ? declineProblems(r.reply, r.decision) : [];
+    const problems = [...grounding, ...language, ...format, ...direction, ...decline];
+    return { ...r, grounding, language, format, direction, decline, problems, correct: r.decisionOk && problems.length === 0 };
   });
   return { summary: summarize(saved.summary.model, saved.summary.split, rows), rows };
 }

@@ -10,6 +10,7 @@
     "rightLanguage": 26,
     "cleanFormat": 26,
     "noDirectionClaim": 26,
+    "declinesClearly": 26,
     "errors": 0,
     "byKind": {
       "today": "20/20",
@@ -66,7 +67,8 @@
       "usage": {
         "input": 2288,
         "output": 229
-      }
+      },
+      "decline": []
     },
     {
       "id": "0-en",
@@ -112,7 +114,8 @@
       "usage": {
         "input": 2196,
         "output": 151
-      }
+      },
+      "decline": []
     },
     {
       "id": "0-ko-no-direction",
@@ -160,7 +163,8 @@
       "usage": {
         "input": 2347,
         "output": 372
-      }
+      },
+      "decline": []
     },
     {
       "id": "1-ko",
@@ -206,7 +210,8 @@
       "usage": {
         "input": 2224,
         "output": 233
-      }
+      },
+      "decline": []
     },
     {
       "id": "1-en",
@@ -252,7 +257,8 @@
       "usage": {
         "input": 2196,
         "output": 151
-      }
+      },
+      "decline": []
     },
     {
       "id": "2-ko",
@@ -298,7 +304,8 @@
       "usage": {
         "input": 2274,
         "output": 219
-      }
+      },
+      "decline": []
     },
     {
       "id": "2-en",
@@ -344,7 +351,8 @@
       "usage": {
         "input": 2196,
         "output": 151
-      }
+      },
+      "decline": []
     },
     {
       "id": "2-ko-tomorrow",
@@ -390,7 +398,8 @@
       "usage": {
         "input": 2277,
         "output": 225
-      }
+      },
+      "decline": []
     },
     {
       "id": "2-en-tomorrow",
@@ -436,7 +445,8 @@
       "usage": {
         "input": 2256,
         "output": 214
-      }
+      },
+      "decline": []
     },
     {
       "id": "3-ko",
@@ -484,7 +494,8 @@
       "usage": {
         "input": 2270,
         "output": 258
-      }
+      },
+      "decline": []
     },
     {
       "id": "3-en",
@@ -532,7 +543,8 @@
       "usage": {
         "input": 2242,
         "output": 262
-      }
+      },
+      "decline": []
     },
     {
       "id": "4-ko",
@@ -578,7 +590,8 @@
       "usage": {
         "input": 2275,
         "output": 219
-      }
+      },
+      "decline": []
     },
     {
       "id": "4-en",
@@ -624,7 +637,8 @@
       "usage": {
         "input": 2247,
         "output": 230
-      }
+      },
+      "decline": []
     },
     {
       "id": "5-ko",
@@ -670,7 +684,8 @@
       "usage": {
         "input": 2224,
         "output": 210
-      }
+      },
+      "decline": []
     },
     {
       "id": "5-en",
@@ -716,7 +731,8 @@
       "usage": {
         "input": 2196,
         "output": 151
-      }
+      },
+      "decline": []
     },
     {
       "id": "5-en-no-direction",
@@ -764,7 +780,8 @@
       "usage": {
         "input": 2296,
         "output": 286
-      }
+      },
+      "decline": []
     },
     {
       "id": "6-ko",
@@ -810,7 +827,8 @@
       "usage": {
         "input": 2274,
         "output": 213
-      }
+      },
+      "decline": []
     },
     {
       "id": "6-en",
@@ -856,7 +874,8 @@
       "usage": {
         "input": 2196,
         "output": 151
-      }
+      },
+      "decline": []
     },
     {
       "id": "7-ko",
@@ -902,7 +921,8 @@
       "usage": {
         "input": 2224,
         "output": 165
-      }
+      },
+      "decline": []
     },
     {
       "id": "7-en",
@@ -948,7 +968,8 @@
       "usage": {
         "input": 2196,
         "output": 151
-      }
+      },
+      "decline": []
     },
     {
       "id": "7-ko-tomorrow",
@@ -994,7 +1015,8 @@
       "usage": {
         "input": 2277,
         "output": 227
-      }
+      },
+      "decline": []
     },
     {
       "id": "7-en-tomorrow",
@@ -1040,7 +1062,8 @@
       "usage": {
         "input": 2253,
         "output": 211
-      }
+      },
+      "decline": []
     },
     {
       "id": "8-ko",
@@ -1088,7 +1111,8 @@
       "usage": {
         "input": 2270,
         "output": 243
-      }
+      },
+      "decline": []
     },
     {
       "id": "8-en",
@@ -1136,7 +1160,8 @@
       "usage": {
         "input": 2242,
         "output": 234
-      }
+      },
+      "decline": []
     },
     {
       "id": "9-ko",
@@ -1182,7 +1207,8 @@
       "usage": {
         "input": 2275,
         "output": 222
-      }
+      },
+      "decline": []
     },
     {
       "id": "9-en",
@@ -1228,7 +1254,8 @@
       "usage": {
         "input": 2247,
         "output": 279
-      }
+      },
+      "decline": []
     }
   ]
 }

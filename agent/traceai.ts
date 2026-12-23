@@ -1,12 +1,15 @@
 // Records one live run of the agent with Future AGI's traceAI (@traceai/fi-core 1.4.2) and keeps every span on this
-// machine. register() gets our own span processor, which replaces traceAI's Future AGI exporter, so no span is sent.
+// machine. register() gets our own span processor, which replaces traceAI's Future AGI exporter, so no span is sent
+// unless you ask for it: with --send, sendSpans() passes the finished spans to that exporter after the run.
 //
 // An Omega TraceSink opens a traceAI span when Omega starts a step (the run, each model call, each tool call) and closes
-// it at the time Omega recorded for the end of that step. Omega's events carry no text, so the question, the tool
-// arguments, the checker's output and the reply are attached from the run's result before the spans close. Our three
+// it at the time Omega reported the end of that step. Omega's events carry no text, so the question, the tool
+// arguments, the checker's output and the reply are attached from the run's result before the spans close. Our five
 // checks and the Future AGI local evals become EVALUATOR spans. Attribute names follow traceAI's semantic conventions.
 //
-//   ANTHROPIC_API_KEY=... npm run traceai -- "4호선 불암산역 오이도 방면 막차 오늘 몇 시예요?" [vendor:model] [name] [synthetic]
+//   ANTHROPIC_API_KEY=... npm run traceai -- "4호선 불암산역 오이도 방면 막차 오늘 몇 시예요?" [vendor:model] [name] [synthetic] [--send]
+//
+// platform.ts uses the same code to replay saved runs and send them to Future AGI.
 //
 // The board is the real one (real/board.json, today 2026-12-18) unless the last argument is "synthetic". Saves
 // traces/<name>.traceai.json (the spans), traces/<name>.otlp.json (the same spans as an OTLP/HTTP JSON request body)
@@ -15,20 +18,21 @@ import { subscribe } from "node:diagnostics_channel";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { context, trace, type Span } from "@opentelemetry/api";
+import { type Context, ROOT_CONTEXT, trace, type Span } from "@opentelemetry/api";
 import { JsonTraceSerializer } from "@opentelemetry/otlp-transformer";
+import { resourceFromAttributes } from "@opentelemetry/resources";
 import type { Message, TraceEvent } from "@future-agi/omega-core";
-import { ProjectType, register, SimpleSpanProcessor } from "@traceai/fi-core";
+import { createSpanExporter, FITracer, ProjectType, register, setAttributes, setSession, setTags, SimpleSpanProcessor } from "@traceai/fi-core";
 import { FISpanKind, SemanticConventions as SC } from "@traceai/fi-semantic-conventions";
 import { ask, INSTRUCTIONS, makeCheckDepartureTool, REAL, SYNTHETIC, type Board } from "./agent.ts";
 import { scoreReply } from "./evals.ts";
 import { REAL_TODAY } from "./live.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-export const PROJECT = "noticecheck";
+export const PROJECT = process.env.FI_PROJECT_NAME || "noticecheck";
 
 /** The fields of an OpenTelemetry ReadableSpan that we read. */
-interface FinishedSpan {
+export interface FinishedSpan {
   name: string;
   spanContext(): { traceId: string; spanId: string };
   parentSpanContext?: { spanId: string };
@@ -59,43 +63,89 @@ function watchRequests(): Set<string> {
   return origins;
 }
 
+/** Whether this process has Future AGI keys. Without them everything stays local. */
+export const hasPlatformKeys = () => Boolean(process.env.FI_API_KEY && process.env.FI_SECRET_KEY);
+
+/** Sends finished spans to Future AGI with traceAI's own exporter, which reads the keys from the environment. */
+export async function sendSpans(spans: FinishedSpan[]): Promise<void> {
+  if (!hasPlatformKeys()) throw new Error("Set FI_API_KEY and FI_SECRET_KEY to send spans to Future AGI.");
+  const exporter = createSpanExporter();
+  try {
+    for (let i = 0; i < spans.length; i += 100) {
+      await new Promise<void>((resolve, reject) => exporter.export(spans.slice(i, i + 100) as never,
+        (r) => (r.code === 0 ? resolve() : reject(r.error ?? new Error("Future AGI did not accept the spans")))));
+    }
+  } finally {
+    await exporter.shutdown();
+  }
+}
+
+/** Labels for a trace. A replay of a saved run also carries that run's own token totals, because no model is called. */
+export interface TraceLabels {
+  name?: string;
+  /** Set on every span of the trace, as are the session and the tags. */
+  attributes?: Record<string, string>;
+  session?: string;
+  tags?: string[];
+  savedTokens?: { input: number; output: number };
+}
+
+/**
+ * A traceAI tracer whose finished spans stay in memory, and the context that puts the labels on every span. The session
+ * goes through setSession(): traceAI's exporter redacts a session.id that was set as a plain attribute.
+ */
+export function localTracer(labels: TraceLabels = {}, idGenerator?: { generateTraceId(): string; generateSpanId(): string }) {
+  const exporter = new LocalExporter();
+  // spanProcessors replaces the default Future AGI exporter; setGlobalTracerProvider false leaves no global state behind.
+  const provider = register({
+    projectName: PROJECT, projectType: ProjectType.OBSERVE, setGlobalTracerProvider: false, ...(idGenerator ? { idGenerator } : {}),
+    resource: resourceFromAttributes({ "service.name": "noticecheck" }),
+    spanProcessors: [new SimpleSpanProcessor(exporter as never)]
+  });
+  let context: Context = setAttributes(ROOT_CONTEXT, labels.attributes ?? {});
+  if (labels.session) context = setSession(context, { sessionId: labels.session });
+  if (labels.tags) context = setTags(context, labels.tags);
+  const tracer = new FITracer({ tracer: provider.getTracer("noticecheck") });
+  const start = (name: string, attributes: Record<string, unknown>, parent?: Span, startTime?: number | [number, number]): Span =>
+    tracer.startSpan(name, { startTime, attributes: attributes as never }, parent ? trace.setSpan(context, parent) : context);
+  const close = async () => { await provider.forceFlush(); await provider.shutdown(); return exporter.spans; };
+  return { start, close };
+}
+
+/** Now, in milliseconds with a fraction. Omega's timestamps are whole milliseconds, which cannot order steps of a replay. */
+const now = () => performance.timeOrigin + performance.now();
+
 const ms = (t: [number, number]) => t[0] * 1000 + t[1] / 1e6;
 const columns = (s: string) => [...s].reduce((w, c) => w + (/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/.test(c) ? 2 : 1), 0);
 const json = (v: unknown) => JSON.stringify(v);
 const text = (m: Message) => (typeof m.content === "string" ? m.content : json(m.content));
 
-export async function traceAiRun(question: string, model: string, board: Board = REAL, today = board === REAL ? REAL_TODAY : "2026-12-17") {
+export async function traceAiRun(question: string, model: string, board: Board = REAL, today = board === REAL ? REAL_TODAY : "2026-12-17", labels: TraceLabels = {}) {
   const requests = watchRequests();
-  const exporter = new LocalExporter();
-  // spanProcessors replaces the default Future AGI exporter; setGlobalTracerProvider false leaves no global state behind.
-  const provider = register({
-    projectName: PROJECT, projectType: ProjectType.OBSERVE, setGlobalTracerProvider: false,
-    spanProcessors: [new SimpleSpanProcessor(exporter as never)]
-  });
-  const tracer = provider.getTracer("noticecheck");
-  const under = (parent: Span) => trace.setSpan(context.active(), parent);
+  const { start: startSpan, close } = localTracer(labels);
+  const start = (name: string, kind: FISpanKind, parent?: Span, at?: number) => startSpan(name, { [SC.FI_SPAN_KIND]: kind }, parent, at);
 
-  // Spans open live, as Omega records each step; each keeps the end time Omega recorded and closes after the run.
+  // Spans open live, as Omega records each step; each keeps the time its step ended and closes after the run.
   const events: TraceEvent[] = [];
-  const open: { span: Span; kind: "llm" | "tool"; index: number; end?: Date; data?: Record<string, any> }[] = [];
-  let root: Span | undefined, agent: Span | undefined, agentEnd: Date | undefined;
+  const open: { span: Span; kind: "llm" | "tool"; index: number; end?: number; data?: Record<string, any> }[] = [];
+  let root: Span | undefined, agent: Span | undefined, agentEnd: number | undefined;
   let llmIndex = 0, toolIndex = 0;
   const sink = {
     record(e: TraceEvent) {
       events.push(e);
-      const at = new Date(e.timestamp);
+      const at = now();
       const d = e.data as Record<string, any>;
       if (e.kind === "run.started") {
-        root = tracer.startSpan("noticecheck question", { startTime: at, attributes: { [SC.FI_SPAN_KIND]: FISpanKind.CHAIN } });
-        agent = tracer.startSpan(`${d.agentName} agent`, { startTime: at, attributes: { [SC.FI_SPAN_KIND]: FISpanKind.AGENT } }, under(root));
+        root = start(labels.name ?? "noticecheck question", FISpanKind.CHAIN, undefined, at);
+        agent = start(`${d.agentName} agent`, FISpanKind.AGENT, root, at);
       } else if (e.kind === "model.requested") {
-        const span = tracer.startSpan(`model call ${d.turn + 1}`, { startTime: at, attributes: { [SC.FI_SPAN_KIND]: FISpanKind.LLM } }, under(agent!));
+        const span = start(`model call ${d.turn + 1}`, FISpanKind.LLM, agent, at);
         open.push({ span, kind: "llm", index: llmIndex++ });
       } else if (e.kind === "model.responded") {
         const s = open.findLast((x) => x.kind === "llm" && !x.end)!;
         s.end = at; s.data = d;
       } else if (e.kind === "tool.started") {
-        const span = tracer.startSpan(String(d.name), { startTime: at, attributes: { [SC.FI_SPAN_KIND]: FISpanKind.TOOL } }, under(agent!));
+        const span = start(String(d.name), FISpanKind.TOOL, agent, at);
         open.push({ span, kind: "tool", index: toolIndex++ });
       } else if (e.kind === "tool.finished") {
         const s = open.findLast((x) => x.kind === "tool" && !x.end)!;
@@ -122,23 +172,28 @@ export async function traceAiRun(question: string, model: string, board: Board =
     history.push(entry);
   }
 
+  // A replay reports the recording's placeholder usage, so it gets no token counts. The tool also had fewer inputs when
+  // the older runs were made, so their replays leave out its current definition.
+  const tokens = (u?: { inputTokens?: number; outputTokens?: number }) => labels.savedTokens ? {} : {
+    [SC.LLM_TOKEN_COUNT_PROMPT]: u?.inputTokens ?? 0, [SC.LLM_TOKEN_COUNT_COMPLETION]: u?.outputTokens ?? 0,
+    [SC.LLM_TOKEN_COUNT_TOTAL]: (u?.inputTokens ?? 0) + (u?.outputTokens ?? 0)
+  };
+  const sameTool = !board.beforeDirectionFix;
   for (const s of open) {
     const d = s.data ?? {};
     if (s.kind === "llm") {
       const turn = turns[s.index];
       s.span.setAttributes({
-        [SC.LLM_PROVIDER]: vendor, [SC.LLM_MODEL_NAME]: modelName,
-        [SC.LLM_TOKEN_COUNT_PROMPT]: d.usage?.inputTokens ?? 0, [SC.LLM_TOKEN_COUNT_COMPLETION]: d.usage?.outputTokens ?? 0,
-        [SC.LLM_TOKEN_COUNT_TOTAL]: (d.usage?.inputTokens ?? 0) + (d.usage?.outputTokens ?? 0),
+        [SC.LLM_PROVIDER]: vendor, [SC.LLM_MODEL_NAME]: modelName, ...tokens(d.usage),
         [SC.GEN_AI_RESPONSE_FINISH_REASONS]: d.finishReasons ?? [],
-        [SC.GEN_AI_TOOL_DEFINITIONS]: json([{ name: tool.name, description: tool.description, input_schema: tool.inputSchema }]),
+        ...(sameTool ? { [SC.GEN_AI_TOOL_DEFINITIONS]: json([{ name: tool.name, description: tool.description, input_schema: tool.inputSchema }]) } : {}),
         ...(turn ? { [SC.LLM_INPUT_MESSAGES]: json(turn.input), [SC.LLM_OUTPUT_MESSAGES]: json([turn.output]), [SC.OUTPUT_VALUE]: turn.output.content } : {})
       });
     } else {
       const call = result.messages.flatMap((m) => m.toolCalls ?? [])[s.index];
       const out = result.toolResults[s.index];
       s.span.setAttributes({
-        [SC.TOOL_NAME]: tool.name, [SC.TOOL_DESCRIPTION]: tool.description, [SC.TOOL_JSON_SCHEMA]: json(tool.inputSchema),
+        [SC.TOOL_NAME]: tool.name, ...(sameTool ? { [SC.TOOL_DESCRIPTION]: tool.description, [SC.TOOL_JSON_SCHEMA]: json(tool.inputSchema) } : {}),
         [SC.INPUT_VALUE]: json(call?.arguments ?? null), [SC.INPUT_MIME_TYPE]: "application/json",
         [SC.OUTPUT_VALUE]: json(out?.content ?? null), [SC.OUTPUT_MIME_TYPE]: "application/json",
         "tool.duration_ms": d.durationMs ?? 0, "tool.schema_check": out?.ok ? "passed" : "rejected"
@@ -150,24 +205,30 @@ export async function traceAiRun(question: string, model: string, board: Board =
   agent!.end(agentEnd);
 
   // Our checks and the Future AGI local evals on the reply, timed as they run.
-  const checks = tracer.startSpan("noticecheck checks", { attributes: { [SC.FI_SPAN_KIND]: FISpanKind.EVALUATOR } }, under(root!));
+  const verdicts = { grounding: run.grounding, language: run.language, format: run.format, direction: run.direction, decline: run.decline };
+  const checks = start("noticecheck checks", FISpanKind.EVALUATOR, root, now());
   checks.setAttributes({
-    [SC.INPUT_VALUE]: reply, [SC.OUTPUT_VALUE]: json({ grounding: run.grounding, language: run.language, format: run.format }),
+    [SC.INPUT_VALUE]: reply, [SC.OUTPUT_VALUE]: json(verdicts),
     "eval.passed": run.problems.length === 0
   });
-  checks.end();
+  checks.end(now());
   const lastCall = result.messages.flatMap((m) => m.toolCalls ?? []).at(-1)?.arguments as never;
-  const fagi = tracer.startSpan("future agi local evals", { attributes: { [SC.FI_SPAN_KIND]: FISpanKind.EVALUATOR } }, under(root!));
+  const fagi = start("future agi local evals", FISpanKind.EVALUATOR, root, now());
   const scores = run.decision && lastCall ? scoreReply(question, reply, lastCall, run.decision, board) : null;
   fagi.setAttributes({ [SC.INPUT_VALUE]: reply, [SC.OUTPUT_VALUE]: json(scores), "eval.library": "@future-agi/agent-learning-kit 0.4.1 LocalEvaluator" });
-  fagi.end();
-  root!.setAttributes({ [SC.INPUT_VALUE]: question, [SC.OUTPUT_VALUE]: reply, "noticecheck.today": today, "noticecheck.board": board === REAL ? "real" : "synthetic" });
-  root!.end();
-  await provider.forceFlush();
-  await provider.shutdown();
+  fagi.end(now());
+  // The checker's decision with what each direction would get, so a check that runs on the platform has all it needs.
+  const { action, time, sources, by_direction } = run.checked ?? {};
+  root!.setAttributes({
+    [SC.INPUT_VALUE]: question, [SC.OUTPUT_VALUE]: reply, "noticecheck.today": today, "noticecheck.board": board === REAL ? "real" : "synthetic",
+    ...(run.checked ? { "noticecheck.action": action, "noticecheck.decision": json({ action, time, sources, ...(by_direction ? { by_direction } : {}) }) } : {}),
+    ...(labels.savedTokens ? { "noticecheck.saved_input_tokens": labels.savedTokens.input, "noticecheck.saved_output_tokens": labels.savedTokens.output } : {})
+  });
+  root!.end(now());
+  const spans = await close();
 
-  const otlp = JSON.parse(new TextDecoder().decode(JsonTraceSerializer.serializeRequest(exporter.spans as never)!));
-  return { question, model, today, reply, problems: run.problems, scores, spans: exporter.spans, otlp, requests: [...requests].sort(), events };
+  const otlp = JSON.parse(new TextDecoder().decode(JsonTraceSerializer.serializeRequest(spans as never)!));
+  return { question, model, today, reply, decision: run.decision, verdicts, problems: run.problems, scores, spans, otlp, requests: [...requests].sort(), events };
 }
 
 type Run = Awaited<ReturnType<typeof traceAiRun>>;
@@ -210,7 +271,10 @@ export function formatSpans(r: Pick<Run, "question" | "model" | "reply" | "reque
     };
     if (s.kind === "TOOL") { show("input", a[SC.INPUT_VALUE]); show("output", a[SC.OUTPUT_VALUE]); }
     if (s.kind === "LLM") show("output", a[SC.OUTPUT_VALUE]);
-    if (s.name === "noticecheck checks") show("result", a["eval.passed"] ? "grounding, language and format pass" : a[SC.OUTPUT_VALUE]);
+    if (s.name === "noticecheck checks") {
+      const names = Object.keys(JSON.parse(String(a[SC.OUTPUT_VALUE])));
+      show("result", a["eval.passed"] ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)} pass` : a[SC.OUTPUT_VALUE]);
+    }
     if (s.name === "future agi local evals") {
       const scores = JSON.parse(String(a[SC.OUTPUT_VALUE])) as Record<string, { score: number | null; passed: boolean | null } | null> | null;
       show("result", Object.entries(scores ?? {}).map(([k, v]) => (v === null ? `${k} n/a` : v.score === null ? `${k} not scored` : `${k} ${v.passed ? "pass" : "flag"}`)).join(", "));
@@ -222,7 +286,9 @@ export function formatSpans(r: Pick<Run, "question" | "model" | "reply" | "reque
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [question, model = "anthropic:claude-opus-5-5", name = "latest", boardName = "real"] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const send = args.includes("--send");
+  const [question, model = "anthropic:claude-opus-5-5", name = "latest", boardName = "real"] = args.filter((a) => a !== "--send");
   if (!question) throw new Error('Usage: npm run traceai -- "4호선 불암산역 오이도 방면 막차 오늘 몇 시예요?" [vendor:model] [name] [synthetic]');
   if (question === "--from") {
     // Prints a saved trace again, without calling the model: npm run traceai -- --from traces/<name>.traceai.json
@@ -232,13 +298,18 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(lines.join("\n"));
     process.exit(0);
   }
-  const r = await traceAiRun(question, model, boardName === "synthetic" ? SYNTHETIC : REAL);
+  if (send && !hasPlatformKeys()) throw new Error("--send needs FI_API_KEY and FI_SECRET_KEY. Without --send the spans stay on this machine.");
+  const r = await traceAiRun(question, model, boardName === "synthetic" ? SYNTHETIC : REAL, undefined, { attributes: { "noticecheck.run": "live" } });
   const lines = formatSpans({ ...r, spans: spanList(r.spans) }, "live run");
   console.log(lines.join("\n"));
   mkdirSync(join(HERE, "traces"), { recursive: true });
-  const { spans, otlp, ...rest } = r;
-  writeFileSync(join(HERE, "traces", `${name}.traceai.json`), JSON.stringify({ ...rest, project: PROJECT, exporter: "local only (spanProcessors replaces the Future AGI exporter)", spans: spanList(spans) }, null, 2) + "\n");
+  const { spans, otlp, decision, verdicts, ...rest } = r;
+  writeFileSync(join(HERE, "traces", `${name}.traceai.json`), JSON.stringify({ ...rest, project: PROJECT, exporter: send ? "local, then sent to Future AGI" : "local only (spanProcessors replaces the Future AGI exporter)", spans: spanList(spans) }, null, 2) + "\n");
   writeFileSync(join(HERE, "traces", `${name}.otlp.json`), JSON.stringify(otlp, null, 2) + "\n");
   writeFileSync(join(HERE, "traces", `${name}.traceai.txt`), lines.join("\n") + "\n");
   console.log(`\nsaved traces/${name}.traceai.json, traces/${name}.otlp.json and traces/${name}.traceai.txt`);
+  if (send) {
+    await sendSpans(spans);
+    console.log(`sent ${spans.length} spans to the Future AGI project ${PROJECT}, trace ${spans[0]!.spanContext().traceId}`);
+  }
 }

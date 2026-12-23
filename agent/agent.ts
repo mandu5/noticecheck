@@ -7,6 +7,9 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runAgent, tool } from "@future-agi/omega-core";
+import { declineProblems, directionProblems, formatProblems, groundingProblems, languageProblems } from "./checks.ts";
+
+export * from "./checks.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CHECKER = join(HERE, "..", "notice.py");
@@ -19,6 +22,8 @@ export interface Board {
   notices: { id: string; route: string; stop: string; dir: string; trip?: string; to?: string; revision: number; text: string; from: string; until?: string }[];
   /** `toward` maps the end-station names a traveler may use for a direction, per route, to N or S. */
   aliases?: { routes?: Record<string, string[]>; stops?: Record<string, string[]>; toward?: Record<string, Record<string, string[]>> };
+  /** Set on the board of a replayed older run: the tool then says what it said before the direction fix. */
+  beforeDirectionFix?: true;
 }
 export const SYNTHETIC: Board = { notices: BOARD };
 /** Real notices from Korean operators, fetched 2026-12-18 (see real/board.json for sources). */
@@ -127,6 +132,8 @@ export function makeCheckDepartureTool(board: Board) {
     },
     execute: ({ route, stop, direction, date, trip, toward }: ToolInput) => {
       const decision = checkDeparture(route, stop, direction, date, trip, board, toward);
+      // Without by_direction the reason is the earlier one, which did not say what the notices cover per direction.
+      if (board.beforeDirectionFix) delete decision.by_direction;
       const reason = reasonFor(decision, date, board);
       // A train that leaves toward Oido may end at Seoul Station, so the answer carries the end station when it is known.
       const ends = decision.action === "answer" ? [...new Set(decision.sources.map((id) => board.notices.find((n) => n.id === id)?.to))] : [];
@@ -156,88 +163,6 @@ export function noticeAgent(model: string, today = "2026-12-17", board: Board = 
   return { name: "NoticeCheck", instructions, model, tools, providerDefaults: false };
 }
 
-/** Problems with a reply, given the checker's decision. An empty list means the reply is grounded. */
-/**
- * Times a reply states, as written (20:33) or in Korean notation (20시 33분, 오후 8시 반) converted to HH:MM.
- * Without the Korean forms the check missed a correct 20시 33분, and would have missed a wrong one too.
- */
-export function timesIn(reply: string): string[] {
-  const times = reply.match(/\b([01]?\d|2[0-3]):[0-5]\d\b/g) ?? [];
-  for (const m of reply.matchAll(/(오전|오후|새벽|아침|저녁|밤)?\s*(?<![\d:.])(\d{1,2})시(?!간|청)(?:\s*(\d{1,2})분|\s*(반))?/g)) {
-    let hour = Number(m[2]);
-    if ((m[1] === "오후" || m[1] === "저녁") && hour < 12) hour += 12;
-    else if (m[1] === "밤" && hour >= 6 && hour < 12) hour += 12;
-    else if (m[1] && m[1] !== "오후" && m[1] !== "저녁" && hour === 12) hour = 0;
-    const minute = m[4] ? 30 : Number(m[3] ?? 0);
-    if (hour <= 24 && minute < 60) times.push(`${String(hour % 24).padStart(2, "0")}:${String(minute).padStart(2, "0")}`);
-  }
-  return times;
-}
-
-export function groundingProblems(reply: string, decision: { action: string; time: string | null; sources: string[] }): string[] {
-  const problems: string[] = [];
-  const times = timesIn(reply);
-  if (decision.action === "answer") {
-    if (!times.includes(decision.time!)) problems.push(`missing checked time ${decision.time}`);
-    for (const t of times) if (t !== decision.time) problems.push(`unchecked time ${t}`);
-  } else if (times.length > 0) problems.push(`states ${times.join(", ")} although the checker returned ${decision.action}`);
-  for (const id of decision.sources) if (!reply.includes(id)) problems.push(`missing source ${id}`);
-  return problems;
-}
-
-/** Share of Hangul among the letters of a text. Route and notice IDs are Latin, so Korean text stays well above 0.3. */
-function hangulShare(text: string): number {
-  const letters = text.match(/[A-Za-z가-힣]/g) ?? [];
-  return letters.length ? letters.filter((c) => /[가-힣]/.test(c)).length / letters.length : 0;
-}
-
-/** A Korean question needs a Korean reply and an English question an English one, written once. */
-export function languageProblems(question: string, reply: string): string[] {
-  if (hangulShare(question) >= 0.3) return hangulShare(reply) >= 0.3 ? [] : ["reply is not in Korean"];
-  return hangulShare(reply) <= 0.2 ? [] : ["reply is not in English"];
-}
-
-/** Internal markup or control text must never reach the traveler, and the reply must not be empty. */
-export function formatProblems(reply: string): string[] {
-  if (reply.trim() === "") return ["empty reply"];
-  // A control line such as "namespace:key: value", or an XML-style tag.
-  if (/^\s*[a-z]+:[a-z_]+:|<\/?[A-Za-z_][\w:-]*[^<>]*>/m.test(reply)) return ["reply contains internal markup"];
-  // Korean, English, digits and common punctuation only: a stray token such as "ló" is a generation glitch.
-  return /[^\x00-\x7F가-힣\s‘’“”·…–—]/.test(reply) ? ["reply contains unexpected characters"] : [];
-}
-
-/**
- * Sentences that say departure times differ by direction, in English or Korean. Seen in live replies to questions with
- * no direction: "The notices for R25 at Bay5 today depend on direction", "방향에 따라 출발 시간이 다를 수 있어서".
- */
-const DIRECTION_CLAIMS = [
-  /depend\w*\s+on\s+(?:the\s+|your\s+|which\s+)?(?:direction|way)/i,
-  /\bdirections?\b[^.?!]*\bdepend\w*\b/i, // "...which direction you're travelling, and the notices depend on that"
-  /(?:differ\w*|different|var(?:y|ies))\b[^.?!]*\bdirections?\b/i,
-  /\bdirections?\b[^.?!]*\b(?:differ\w*|different|var(?:y|ies))\b/i,
-  /(?:northbound|southbound)[^.?!]*(?:northbound|southbound)[^.?!]*\b(?:differ\w*|different|var(?:y|ies))\b/i,
-  // Korean needs a word for "differ" too: 「북행인지 남행인지에 따라 확인할 수 있으며」 only says the answer needs the direction.
-  /방향\S*\s*(?:에\s*따라|마다|별로)[^.?!]*(?:다[르를릅]|달[라랐]|바뀌)/,
-  /(?:북행|남행|상행|하행)[^.?!]*(?:북행|남행|상행|하행)[^.?!]*(?:다[르를릅]|달[라랐]|바뀌)/,
-  /(?:다[르를릅]|달[라랐])[^.?!]*(?:북행|남행|상행|하행)[^.?!]*(?:북행|남행|상행|하행)/
-];
-
-/** The reply says times differ by direction. */
-export function claimsDirectionDiffers(reply: string): boolean {
-  return reply.split(/(?<=[.?!。])\s+|\n+/).some((sentence) => DIRECTION_CLAIMS.some((p) => p.test(sentence)));
-}
-
-/** True when the checker found notices for both directions that give different decisions. */
-export function directionsDiffer(d: Pick<Decision, "by_direction">): boolean {
-  const per = Object.values(d.by_direction ?? {});
-  return per.length === 2 && new Set(per.map((x) => `${x.action} ${x.time}`)).size === 2;
-}
-
-/** A reply may say that times differ by direction only when the checker found that they do. */
-export function directionProblems(reply: string, decision: Pick<Decision, "by_direction">): string[] {
-  return claimsDirectionDiffers(reply) && !directionsDiffer(decision) ? ["says times differ by direction, which the checker did not find"] : [];
-}
-
 /** Asks the agent one question and checks its reply against the tool output it received. */
 export async function ask(question: string, model: string, today = "2026-12-17", options?: Parameters<typeof runAgent>[2], board: Board = SYNTHETIC) {
   const result = await runAgent(noticeAgent(model, today, board), question, options);
@@ -249,8 +174,10 @@ export async function ask(question: string, model: string, today = "2026-12-17",
   const format = formatProblems(reply);
   // The tool shows the model only the reason; the per-direction decisions come from the same rules on the same call.
   const last = result.messages.flatMap((m) => m.toolCalls ?? []).filter((t) => t.name === "check_departure").at(-1)?.arguments as ToolInput | undefined;
-  const direction = last ? directionProblems(reply, checkDeparture(last.route, last.stop, last.direction, last.date, last.trip, board, last.toward)) : [];
-  return { result, decision, grounding, language, format, direction, problems: [...grounding, ...language, ...format, ...direction] };
+  const checked = last ? checkDeparture(last.route, last.stop, last.direction, last.date, last.trip, board, last.toward) : undefined;
+  const direction = checked ? directionProblems(reply, checked) : [];
+  const decline = decision ? declineProblems(reply, decision) : [];
+  return { result, decision, checked, grounding, language, format, direction, decline, problems: [...grounding, ...language, ...format, ...direction, ...decline] };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

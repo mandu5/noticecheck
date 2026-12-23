@@ -10,6 +10,7 @@
     "rightLanguage": 26,
     "cleanFormat": 26,
     "noDirectionClaim": 26,
+    "declinesClearly": 26,
     "errors": 0,
     "byKind": {
       "today": "20/20",
@@ -66,7 +67,8 @@
         "input": 2082,
         "output": 173
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "0-en",
@@ -112,7 +114,8 @@
         "input": 2053,
         "output": 178
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "0-ko-no-direction",
@@ -160,7 +163,8 @@
         "input": 2095,
         "output": 230
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "1-ko",
@@ -206,7 +210,8 @@
         "input": 2082,
         "output": 174
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "1-en",
@@ -252,7 +257,8 @@
         "input": 2053,
         "output": 185
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "2-ko",
@@ -298,7 +304,8 @@
         "input": 2082,
         "output": 173
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "2-en",
@@ -344,7 +351,8 @@
         "input": 2053,
         "output": 159
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "2-ko-tomorrow",
@@ -390,7 +398,8 @@
         "input": 2074,
         "output": 168
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "2-en-tomorrow",
@@ -436,7 +445,8 @@
         "input": 2059,
         "output": 163
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "3-ko",
@@ -484,7 +494,8 @@
         "input": 2128,
         "output": 269
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "3-en",
@@ -532,7 +543,8 @@
         "input": 2099,
         "output": 224
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "4-ko",
@@ -578,7 +590,8 @@
         "input": 2133,
         "output": 284
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "4-en",
@@ -624,7 +637,8 @@
         "input": 2104,
         "output": 303
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "5-ko",
@@ -670,7 +684,8 @@
         "input": 2082,
         "output": 174
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "5-en",
@@ -716,7 +731,8 @@
         "input": 2053,
         "output": 159
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "5-en-no-direction",
@@ -764,7 +780,8 @@
         "input": 2079,
         "output": 222
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "6-ko",
@@ -810,7 +827,8 @@
         "input": 2082,
         "output": 172
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "6-en",
@@ -856,7 +874,8 @@
         "input": 2053,
         "output": 171
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "7-ko",
@@ -902,7 +921,8 @@
         "input": 2082,
         "output": 174
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "7-en",
@@ -948,7 +968,8 @@
         "input": 2053,
         "output": 163
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "7-ko-tomorrow",
@@ -994,7 +1015,8 @@
         "input": 2074,
         "output": 172
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "7-en-tomorrow",
@@ -1040,7 +1062,8 @@
         "input": 2059,
         "output": 163
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "8-ko",
@@ -1088,7 +1111,8 @@
         "input": 2128,
         "output": 275
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "8-en",
@@ -1136,7 +1160,8 @@
         "input": 2099,
         "output": 237
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "9-ko",
@@ -1182,7 +1207,8 @@
         "input": 2133,
         "output": 356
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     },
     {
       "id": "9-en",
@@ -1228,7 +1254,8 @@
         "input": 2104,
         "output": 273
       },
-      "direction": []
+      "direction": [],
+      "decline": []
     }
   ]
 }

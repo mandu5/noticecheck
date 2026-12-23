@@ -10,6 +10,7 @@
     "rightLanguage": 25,
     "cleanFormat": 25,
     "noDirectionClaim": 25,
+    "declinesClearly": 25,
     "errors": 0,
     "byKind": {
       "today": "14/14",
@@ -71,7 +72,8 @@
       "usage": {
         "input": 2296,
         "output": 237
-      }
+      },
+      "decline": []
     },
     {
       "id": "6703-samseong-en",
@@ -120,7 +122,8 @@
       "usage": {
         "input": 2280,
         "output": 231
-      }
+      },
+      "decline": []
     },
     {
       "id": "6703-samseong-ko-april",
@@ -171,7 +174,8 @@
       "usage": {
         "input": 2350,
         "output": 285
-      }
+      },
+      "decline": []
     },
     {
       "id": "6703-t1-ko",
@@ -220,7 +224,8 @@
       "usage": {
         "input": 2284,
         "output": 229
-      }
+      },
+      "decline": []
     },
     {
       "id": "6703-t1-en",
@@ -269,7 +274,8 @@
       "usage": {
         "input": 2286,
         "output": 237
-      }
+      },
+      "decline": []
     },
     {
       "id": "6703-t1-en-2025",
@@ -319,7 +325,8 @@
       "usage": {
         "input": 2267,
         "output": 236
-      }
+      },
+      "decline": []
     },
     {
       "id": "6703-isu-ko",
@@ -363,7 +370,8 @@
       "usage": {
         "input": 2302,
         "output": 326
-      }
+      },
+      "decline": []
     },
     {
       "id": "6703-isu-en",
@@ -407,7 +415,8 @@
       "usage": {
         "input": 2293,
         "output": 305
-      }
+      },
+      "decline": []
     },
     {
       "id": "6703-shindong-ko",
@@ -456,7 +465,8 @@
       "usage": {
         "input": 2286,
         "output": 231
-      }
+      },
+      "decline": []
     },
     {
       "id": "6703-shindong-en",
@@ -505,7 +515,8 @@
       "usage": {
         "input": 2271,
         "output": 227
-      }
+      },
+      "decline": []
     },
     {
       "id": "6701-cityhall-ko",
@@ -556,7 +567,8 @@
       "usage": {
         "input": 2308,
         "output": 248
-      }
+      },
+      "decline": []
     },
     {
       "id": "6701-cityhall-en",
@@ -607,7 +619,8 @@
       "usage": {
         "input": 2284,
         "output": 240
-      }
+      },
+      "decline": []
     },
     {
       "id": "6701-cityhall-ko-april",
@@ -658,7 +671,8 @@
       "usage": {
         "input": 2381,
         "output": 311
-      }
+      },
+      "decline": []
     },
     {
       "id": "6701-t1-ko",
@@ -709,7 +723,8 @@
       "usage": {
         "input": 2291,
         "output": 239
-      }
+      },
+      "decline": []
     },
     {
       "id": "6702-seoul-ko",
@@ -760,7 +775,8 @@
       "usage": {
         "input": 2349,
         "output": 295
-      }
+      },
+      "decline": []
     },
     {
       "id": "6702-seoul-en",
@@ -810,7 +826,8 @@
       "usage": {
         "input": 2236,
         "output": 234
-      }
+      },
+      "decline": []
     },
     {
       "id": "6702-seoul-en-april",
@@ -861,7 +878,8 @@
       "usage": {
         "input": 2346,
         "output": 289
-      }
+      },
+      "decline": []
     },
     {
       "id": "6702-t1-en",
@@ -911,7 +929,8 @@
       "usage": {
         "input": 2249,
         "output": 209
-      }
+      },
+      "decline": []
     },
     {
       "id": "l4-north-ko",
@@ -960,7 +979,8 @@
       "usage": {
         "input": 2292,
         "output": 389
-      }
+      },
+      "decline": []
     },
     {
       "id": "l4-north-en",
@@ -1009,7 +1029,8 @@
       "usage": {
         "input": 2289,
         "output": 237
-      }
+      },
+      "decline": []
     },
     {
       "id": "l4-south-ko",
@@ -1058,7 +1079,8 @@
       "usage": {
         "input": 2428,
         "output": 467
-      }
+      },
+      "decline": []
     },
     {
       "id": "l4-first-south-en",
@@ -1107,7 +1129,8 @@
       "usage": {
         "input": 2278,
         "output": 325
-      }
+      },
+      "decline": []
     },
     {
       "id": "l4-nodir-ko",
@@ -1157,7 +1180,8 @@
       "usage": {
         "input": 2308,
         "output": 330
-      }
+      },
+      "decline": []
     },
     {
       "id": "l4-nodir-en",
@@ -1207,7 +1231,8 @@
       "usage": {
         "input": 2300,
         "output": 251
-      }
+      },
+      "decline": []
     },
     {
       "id": "l4-south-en-dec4",
@@ -1252,7 +1277,8 @@
       "usage": {
         "input": 2313,
         "output": 361
-      }
+      },
+      "decline": []
     }
   ]
 }
